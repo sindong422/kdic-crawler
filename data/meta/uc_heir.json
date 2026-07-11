@@ -1,0 +1,29 @@
+{
+  "page_id": "uc_heir",
+  "parent_doc_id": "uc_heir",
+  "business_function": "고객 미수령금 신청",
+  "sub_category": "미수령금 통합조회/신청 > 상속인 금융거래조회",
+  "title": "상속인 금융거래조회",
+  "summary": "상속인이 사망예금자(피상속인) 명의 미수령금·채무정보를 조회하는 상속인 금융거래조회 서비스 안내 — 접수처, 제공 정보(거래 금융회사명·미수령금 잔액 구간·파산재단 연락처), 정확한 금액은 파산재단·케이알앤씨 담당자 확인 필요.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSystHrpeHistInq/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "미수령금 통합조회/신청",
+    "상속인 금융거래조회"
+  ],
+  "required": false,
+  "note": "사망자(피상속인) 미수령금을 상속인이 조회하는 서비스",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T10:42:34+09:00",
+  "http_status": 200,
+  "raw_sha1": "37d33656a39d4f98c7ede6cd4979c55d7a30f481",
+  "content_sha1": "869f9b18c577baabb3cb2a9f4eef551cf5caf9d9",
+  "char_count": 1230,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

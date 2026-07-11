@@ -1,0 +1,30 @@
+{
+  "page_id": "ms_proc",
+  "parent_doc_id": "ms_proc",
+  "business_function": "예금보험금 안내",
+  "sub_category": "예금보험금 신청 절차 > 예금보험금 신청절차",
+  "title": "예금보험금 신청절차",
+  "summary": "보험사고(1종: 지급정지, 2종: 인·허가 취소·청산·파산선고) 발생부터 예금보험금 지급공고(일간지·홈페이지 게재, 우편물·휴대폰 문자 안내), 신청, 지급까지의 절차를 단계별로 설명한다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/DpsmIbamtAplyProc/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "예금보험금 안내",
+    "예금보험금 신청 절차",
+    "예금보험금 신청절차"
+  ],
+  "required": true,
+  "note": "예솜24 2.2 신청 절차 항목과 개념 일치 / 지급공고~지급까지 절차 설명",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T10:42:27+09:00",
+  "http_status": 200,
+  "raw_sha1": "9c88900af41032636844f6cbe17bde0209ac2108",
+  "content_sha1": "482f620baac887ba01718c3df025aa6b397d1613",
+  "char_count": 1231,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

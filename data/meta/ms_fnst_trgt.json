@@ -1,0 +1,29 @@
+{
+  "page_id": "ms_fnst_trgt",
+  "parent_doc_id": "ms_fnst_trgt",
+  "business_function": "예금보험금 안내",
+  "sub_category": "예금보험금 안내 > 보험금 지급대상 금융회사",
+  "title": "보험금 지급대상 금융회사",
+  "summary": "예금보험금 지급대상 금융회사를 금융권역·회사명으로 검색하는 동적 조회 화면(적재 제외, 링크 안내용). 예금보험금 지급은 지급 개시일로부터 5년간 가능하다는 안내를 포함한다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystBamtGiveTrgtFnst.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "예금보험금 안내",
+    "보험금 지급대상 금융회사"
+  ],
+  "required": false,
+  "note": "파산금융회사별 지급대상 검색",
+  "content_type": "search_ui",
+  "ingest": true,
+  "collected_at": "2026-07-11T10:42:29+09:00",
+  "http_status": 200,
+  "raw_sha1": "790042104096556dbe42f1dff6b89e7cb339183c",
+  "content_sha1": "1a05664bae803d22bf9d9e25d3fe0ce7db5f5663",
+  "char_count": 1061,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

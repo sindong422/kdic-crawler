@@ -1,0 +1,37 @@
+{
+  "page_id": "uc_intro",
+  "parent_doc_id": "uc_intro",
+  "business_function": "고객 미수령금 신청",
+  "sub_category": "미수령금통합신청 > 소개와 신청방법 안내 > 안내",
+  "title": "안내",
+  "summary": "미수령금의 종류(예금보험금·개산지급금·정산금·가지급금·파산배당금) 정의와 신청 방법 안내 — 온라인은 금융안심포털 통합 확인·신청(모바일 가능), 오프라인은 전국 지급대행점 방문 통합신청.",
+  "source_url": "https://fins.kdic.or.kr/ua/aplygudn/NramtItgrAplyItrdMthdGudn/selectScrn.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "미수령금통합신청",
+    "소개와 신청방법 안내",
+    "안내"
+  ],
+  "required": true,
+  "note": "예솜24 기능3 및 3.1·3.2와 개념 일치 / 미수령금 종류, 온·오프라인 신청방법",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T10:42:33+09:00",
+  "http_status": 200,
+  "raw_sha1": "b21cb13aab72a1cd1342f78f924e381318f72fb1",
+  "content_sha1": "c17cf3e72b807d3c50408b21e4bc1685fb5de321",
+  "char_count": 978,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "지급대행점 조회하기",
+      "url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystBamtGiveInq.do"
+    },
+    {
+      "text": "구비서류 바로가기",
+      "url": "https://www.kdic.or.kr/sp/dpstrprot/DpsmIbamtAplyPossDcmnt/selectScrn.do"
+    }
+  ]
+}

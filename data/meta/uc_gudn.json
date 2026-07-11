@@ -1,0 +1,29 @@
+{
+  "page_id": "uc_gudn",
+  "parent_doc_id": "uc_gudn",
+  "business_function": "고객 미수령금 신청",
+  "sub_category": "미수령금 통합조회/신청 > 고객미수령금",
+  "title": "고객미수령금",
+  "summary": "고객 미수령금의 정의(부실화된 금융회사의 예금자 등이 찾아가지 않은 금액)와 종류(예금보험금·파산배당금·개산지급금 정산금), 파산 금융회사 정보 검색, 전국 지급대행점 통합신청('16.10월부터) 안내 페이지.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSystNramtInqAplyNramtGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "미수령금 통합조회/신청",
+    "고객미수령금"
+  ],
+  "required": true,
+  "note": "예솜24 기능3 대표항목과 제목·개념 일치 / 미수령금 정의, 인터넷·방문 신청 방법",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T10:42:31+09:00",
+  "http_status": 200,
+  "raw_sha1": "9cf5650450034a8ee23339dbe538563439deeb29",
+  "content_sha1": "300d06fd1203ac4bb512ebff4d40454a1130e625",
+  "char_count": 712,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

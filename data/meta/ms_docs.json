@@ -1,0 +1,120 @@
+{
+  "page_id": "ms_docs",
+  "parent_doc_id": "ms_docs",
+  "business_function": "예금보험금 안내",
+  "sub_category": "예금보험금 안내 > 신청시 구비서류",
+  "title": "신청시 구비서류",
+  "summary": "예금보험금 신청 시 신청인 유형별(본인·대리인·군복무·미성년자·사망 상속·국외거주) 구비서류를 안내하고, 지급청구 및 동의서·위임장·친권자합의서 등 서식 5종을 HWP·PDF로 제공한다. 3백만 원 이하 소액 상속은 상속인 1인 간편 지급 신청이 가능하다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/DpsmIbamtAplyPossDcmnt/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "예금보험금 안내",
+    "신청시 구비서류"
+  ],
+  "required": true,
+  "note": "예솜24 2.1 신청서류 항목과 개념 일치 / 본인·대리인·미성년자 등 신청인 유형별 구비서류 안내",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T10:42:25+09:00",
+  "http_status": 200,
+  "raw_sha1": "e30d455bb6430792e74dfac13dbd0e35a6e3182d",
+  "content_sha1": "68fa0c167f01ab09d15afca170fc24572933179c",
+  "char_count": 2401,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [
+    {
+      "idx": 0,
+      "label": "예금보험금 등 지급청구 및 동의서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob+nMcaFP0xOfmFe+tg3MI+TMjUQJWrE6yuK9Lkn5l2wmw==",
+      "enc_name": "dXgE8yoJ5j48Sv8WiRfCO4UeFlWQnqi1zKW1jO/V62U7zge6TjHzV/dQciIxVg2QLmMCz5hN11C8AKUh/4jDrA==",
+      "file_name": "예금보험금 등 지급청구 및 동의서.hwp",
+      "bytes": 49152,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 1,
+      "label": "예금보험금 등 지급청구 및 동의서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob+nMcaFP0xOfmFe+tg3MI+TsskNb/lGb+f9Kj4AwpxKuQ==",
+      "enc_name": "dXgE8yoJ5j48Sv8WiRfCO4UeFlWQnqi1zKW1jO/V62Vi4L6dJMDfowgjWM4RHY7ixyWrjipKJR1mf/HQipfXmw==",
+      "file_name": "예금보험금 등 지급청구 및 동의서.pdf",
+      "bytes": 84885,
+      "format": "pdf"
+    },
+    {
+      "idx": 2,
+      "label": "위임장",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob8Ekl/dUrI3jS2kYwPIgPNvfGo45R0SHY8aLo8SxS0KqA==",
+      "enc_name": "yA5FrfZGDL1Y0omvuXm0mQ==",
+      "file_name": "위임장.hwp",
+      "bytes": 42496,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 3,
+      "label": "위임장",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob8Ekl/dUrI3jS2kYwPIgPNvklWdjIyyv1dD4qN6yh60CA==",
+      "enc_name": "/aYVEkOYYc/c4rxo7EsyiQ==",
+      "file_name": "위임장.pdf",
+      "bytes": 64282,
+      "format": "pdf"
+    },
+    {
+      "idx": 4,
+      "label": "친권자합의서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob8dBW55qhYqgOFGkJ/huSiwk46dKzkBeLobZLrKzovyVQ==",
+      "enc_name": "y+8mJYix5SRdUoa/CM7fp4Sa6fSBSnD2r/+poEXdZQs=",
+      "file_name": "친권자합의서.hwp",
+      "bytes": 44544,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 5,
+      "label": "친권자합의서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob8dBW55qhYqgOFGkJ/huSiw6HuARYhq8TcfOOdtodKF3A==",
+      "enc_name": "y+8mJYix5SRdUoa/CM7fp01GeABD5wwFfn89Vt5iJVA=",
+      "file_name": "친권자합의서.pdf",
+      "bytes": 71886,
+      "format": "pdf"
+    },
+    {
+      "idx": 6,
+      "label": "지분신고서 및 수령권한 위임 동의서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob+txF7jKZa8BSPGDvkRTl5OJ7jvB8ZlK5M6jXFiAT1aMg==",
+      "enc_name": "zC2C+1vAhfyorI6lizf+b/fzEn/QyXb2Uqfg736RkqHQDwx//ZQsJkw2Hlh3tDnq9dflNwlREMggJWyFILe6OQ==",
+      "file_name": "지분신고서 및 수령권한 위임 동의서.hwp",
+      "bytes": 54784,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 7,
+      "label": "지분신고서 및 수령권한 위임 동의서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob+txF7jKZa8BSPGDvkRTl5OURMrmo2C13TTUj+P1NA0jg==",
+      "enc_name": "zC2C+1vAhfyorI6lizf+b/fzEn/QyXb2Uqfg736RkqHQDwx//ZQsJkw2Hlh3tDnqJdUtULJobWdDOlpNdUYHlQ==",
+      "file_name": "지분신고서 및 수령권한 위임 동의서.pdf",
+      "bytes": 93429,
+      "format": "pdf"
+    },
+    {
+      "idx": 8,
+      "label": "손해담보 약정서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob8Pj7M5UCyA104GEBqvMObcTuQ15/r/qrmlF/4kDypPBw==",
+      "enc_name": "Pz+/lqpfEAZmH/sP5rL/Ag+4cTLYymHm7r1gUHWIVLA=",
+      "file_name": "손해담보 약정서.hwp",
+      "bytes": 39936,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 9,
+      "label": "손해담보 약정서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3RS+2c3PHlq3bUe3v38Vob8Pj7M5UCyA104GEBqvMObc0mbletjtSZs76KdiLiVBkQ==",
+      "enc_name": "Pz+/lqpfEAZmH/sP5rL/Ap8P49joIGfKZc1jTwyH9bk=",
+      "file_name": "손해담보 약정서.pdf",
+      "bytes": 55999,
+      "format": "pdf"
+    }
+  ],
+  "external_links": []
+}
