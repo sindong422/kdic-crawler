@@ -17,13 +17,18 @@
   "note": "예솜24 기능2 대표항목과 개념 일치 / 가지급금·개산지급금 정의",
   "content_type": "content",
   "ingest": true,
-  "collected_at": "2026-07-11T10:42:28+09:00",
+  "collected_at": "2026-07-11T21:14:10+09:00",
   "http_status": 200,
-  "raw_sha1": "172dc657e3c6b9f274fb3a30bee7f2baf2575b2a",
-  "content_sha1": "d472373c881a30715abc86a298678320bb7ac8fc",
-  "char_count": 2403,
+  "raw_sha1": "3c5d7aa450cfcee46a17d3d6fe45ed6299f84223",
+  "content_sha1": "e1fd72fe47786a461cfc6a4495ce6e90aa494c7a",
+  "char_count": 2431,
   "table_count": 0,
   "image_count": 0,
   "attachments": [],
-  "external_links": []
+  "external_links": [
+    {
+      "text": "예금보험금/개산지급금/가지급금 신청 바로가기",
+      "url": "https://fins.kdic.or.kr/mm/lgn/selectNonMbrLgn.do"
+    }
+  ]
 }

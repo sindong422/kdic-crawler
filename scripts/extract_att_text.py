@@ -7,15 +7,64 @@ kordoc 은 표 구조까지 마크다운으로 복원하므로 이걸로 통일�
 한글 파일명은 NFC/NFD 정규화 차이로 open() 이 깨지므로 os.listdir() 이 준 실제 이름을 그대로 쓴다.
 """
 import os
+import re
 import subprocess
 import sys
 import unicodedata
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 KORDOC = ROOT.parent / "node_modules" / ".bin" / "kordoc"
 PREFERENCE = [".hwp", ".hwpx", ".pdf", ".docx", ".doc", ".xlsx", ".xls"]
+
+HTML_TABLE = re.compile(r"<table[\s\S]*?</table>", re.I)
+
+
+def _md_table(html):
+    """kordoc 이 복잡한 표를 HTML 로 내보낼 때가 있다. 마크다운 표로 바꾼다.
+
+    안 그러면 청크에 <table><tr><th> 태그가 그대로 섞여 임베딩 품질이 떨어진다(실측).
+    crawler.table_to_md 와 같은 방식이지만, 여기선 rowspan/colspan 을 펼쳐야 한다.
+    """
+    soup = BeautifulSoup(html, "lxml")
+    table = soup.find("table")
+    if not table:
+        return ""
+    grid, spans = [], {}          # spans: (row, col) -> 값 (rowspan 이월분)
+    for r, tr in enumerate(table.find_all("tr")):
+        row, c = [], 0
+        while (r, c) in spans:    # 위 행에서 내려온 rowspan 자리 먼저 채운다
+            row.append(spans.pop((r, c))); c += 1
+        for cell in tr.find_all(["th", "td"]):
+            txt = re.sub(r"\s+", " ", cell.get_text(" ", strip=True)).replace("|", "\\|")
+            cs, rs = int(cell.get("colspan", 1) or 1), int(cell.get("rowspan", 1) or 1)
+            for _ in range(cs):
+                row.append(txt)
+                for extra in range(1, rs):
+                    spans[(r + extra, c)] = txt
+                c += 1
+            while (r, c) in spans:
+                row.append(spans.pop((r, c))); c += 1
+        if row:
+            grid.append(row)
+    if not grid:
+        return ""
+    w = max(len(x) for x in grid)
+    grid = [x + [""] * (w - len(x)) for x in grid]
+    out = ["| " + " | ".join(grid[0]) + " |", "|" + "---|" * w]
+    out += ["| " + " | ".join(x) + " |" for x in grid[1:]]
+    return "\n".join(out)
+
+
+def clean(md):
+    """kordoc 산출물에서 HTML 표를 마크다운으로 치환하고, 남은 태그를 정리한다."""
+    md = HTML_TABLE.sub(lambda m: "\n" + _md_table(m.group(0)) + "\n", md)
+    md = re.sub(r"<br\s*/?>", " ", md, flags=re.I)
+    md = re.sub(r"</?[a-zA-Z][^>]*>", "", md)     # 남은 짝 없는 태그 제거
+    return re.sub(r"\n{3,}", "\n\n", md).strip()
 
 
 def pick(names):
@@ -48,7 +97,7 @@ def main():
         for name in pick(names):
             src = page_dir / name
             r = subprocess.run([str(KORDOC), str(src)], capture_output=True)  # 진행로그는 stderr
-            md = unicodedata.normalize("NFC", r.stdout.decode("utf-8", "replace")).strip()
+            md = clean(unicodedata.normalize("NFC", r.stdout.decode("utf-8", "replace")))
             if r.returncode != 0 or not md:
                 print(f"  !! {page_dir.name}/{name}: rc={r.returncode} {r.stderr.decode()[:120]}")
                 continue

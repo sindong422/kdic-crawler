@@ -18,13 +18,22 @@
   "note": "예솜24 2.2 신청 절차 항목과 개념 일치 / 지급공고~지급까지 절차 설명",
   "content_type": "content",
   "ingest": true,
-  "collected_at": "2026-07-11T10:42:27+09:00",
+  "collected_at": "2026-07-11T21:14:09+09:00",
   "http_status": 200,
-  "raw_sha1": "9c88900af41032636844f6cbe17bde0209ac2108",
-  "content_sha1": "482f620baac887ba01718c3df025aa6b397d1613",
-  "char_count": 1231,
+  "raw_sha1": "255cc2772699db2950a60570b8e8c42decc10451",
+  "content_sha1": "9dd2e6ac680dcc36e327a2088eb36ce2e6ccbfb1",
+  "char_count": 1246,
   "table_count": 0,
   "image_count": 0,
   "attachments": [],
-  "external_links": []
+  "external_links": [
+    {
+      "text": "예금지급시스템(https://fins.kdic.or.kr)",
+      "url": "https://fins.kdic.or.kr"
+    },
+    {
+      "text": "예금보험금/개산지급금/가지급금 신청 바로가기",
+      "url": "https://fins.kdic.or.kr/ua/itgraply/selectItgrInqDsctn.do"
+    }
+  ]
 }

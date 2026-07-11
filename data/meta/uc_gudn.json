@@ -17,13 +17,30 @@
   "note": "예솜24 기능3 대표항목과 제목·개념 일치 / 미수령금 정의, 인터넷·방문 신청 방법",
   "content_type": "content",
   "ingest": true,
-  "collected_at": "2026-07-11T10:42:31+09:00",
+  "collected_at": "2026-07-11T21:14:13+09:00",
   "http_status": 200,
-  "raw_sha1": "9cf5650450034a8ee23339dbe538563439deeb29",
-  "content_sha1": "300d06fd1203ac4bb512ebff4d40454a1130e625",
-  "char_count": 712,
+  "raw_sha1": "c27c75c423eec84364f402e7e4fa81316d1dd3c6",
+  "content_sha1": "7f962a84049c8c76d470fbcdafe13fbf064a944d",
+  "char_count": 728,
   "table_count": 0,
   "image_count": 0,
   "attachments": [],
-  "external_links": []
+  "external_links": [
+    {
+      "text": "파산금융기관 정보 검색",
+      "url": "https://www.kdic.or.kr/sp/sprtfund/selectBkrpFndtPsta.do"
+    },
+    {
+      "text": "지급대행점 조회하기",
+      "url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystBamtGiveInq.do"
+    },
+    {
+      "text": "구비서류 바로가기",
+      "url": "https://www.kdic.or.kr/sp/dpstrprot/DpsmIbamtAplyPossDcmnt/selectScrn.do"
+    },
+    {
+      "text": "미수령금 통합신청시스템 바로가기",
+      "url": "https://fins.kdic.or.kr/ua/aplygudn/NramtItgrAplyItrdMthdGudn/selectScrn.do"
+    }
+  ]
 }

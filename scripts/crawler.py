@@ -30,6 +30,8 @@ HEADERS = {
 }
 DELAY_SEC = 1.0
 DOWNLOAD_RE = re.compile(r"gfn_downloadFile\s*\(\s*'([^']*)'\s*,\s*'([^']*)'\s*\)")
+# 신청·조회 버튼은 href 가 아니라 onclick="gfn_openUrl('https://…')" 안에 URL 이 있다
+OPENURL_RE = re.compile(r"gfn_openUrl\s*\(\s*'([^']+)'")
 
 # 헤더/푸터 크롬. div.contents 안쪽까지 섞여 들어오므로 '정확일치'로만 지운다.
 # 정확일치로만 지우는 이유: "예솜이 : ..." 같은 캐릭터 대사는 진짜 콘텐츠라 부분일치로 지우면 오제거된다.
@@ -44,8 +46,12 @@ NOISE_EXACT = {
 # 레이아웃 마커: camelCase 클래스명이 텍스트로 노출되는 케이스 (lineBox, topTit 등)
 NOISE_LINE = re.compile(r"^[a-z][a-zA-Z0-9_]*[A-Z][a-zA-Z0-9_]*$")
 
-# 모든 페이지 푸터에 붙는 크롬 링크. 정확일치로만 제외해 본문 교차참조 링크는 살린다.
-NOISE_URLS = {"http://www.kdic30th.kr", "https://www.kdic.or.kr/sp/main.do"}
+# 모든 페이지 헤더/푸터에 붙는 크롬 링크. 정확일치로만 제외해 본문 교차참조 링크는 살린다.
+NOISE_URLS = {
+    "http://www.kdic30th.kr",
+    "https://www.kdic.or.kr/sp/main.do",
+    "https://www.kdic.or.kr/en/main.do",     # 헤더의 ENG 전환 버튼
+}
 
 
 def now_iso():
@@ -86,17 +92,56 @@ def table_to_md(table):
 
 
 # ------------------------------------------------------- DOM → 텍스트 (결정론)
+# 헤딩·절 제목. 실측(8페이지)으로 확인한 실제 태그만 쓴다:
+#   dt          = 아코디언 제목 24개 ("01 예금자 본인이 찾을 경우" 등) ← 신청인 유형이 여기 있다
+#   h3.imgTit   = 절 제목 15개 ("예금보험금이란?" 등)
+#   h4          = 하위 절 제목
+# strong 은 크롬("예솜이")이 섞여 있어 제외. 추측으로 셀렉터를 넣으면 아무것도 못 잡는다(실제로 겪음).
+HEADING_SEL = "h2, h3, h4, h5, dt"
+HEADING_SKIP = {"퀵메뉴"}          # sr-only 접근성 헤딩 등 크롬
+
+
+def mark_headings(body):
+    """헤딩·아코디언 제목을 '## 제목' 한 줄로 치환한다.
+
+    원문 글자를 지우지 않는다 — 제목 텍스트는 그대로 두고 '## ' 마커만 앞에 붙인다
+    (아코디언 버튼 텍스트 '열기/닫기'만 뗀다. 이건 콘텐츠가 아니라 UI 조작 버튼이다).
+    이 마커가 있어야 chunker 가 절 경계로 자르고 청크마다 어느 절 얘긴지 프리픽스를 달 수 있다.
+    이걸 안 하면 '01 본인 / 02 대리인' 구분이 청크 경계와 어긋나 엉뚱한 신청인 서류를 답하게 된다.
+
+    주의: h.insert(0, "## ") 로 하면 get_text("\\n") 가 '## ' 를 별도 줄로 떼어놔서 무용지물이다(실측).
+    반드시 요소를 통째로 한 줄 문자열로 치환해야 한다.
+    """
+    for h in body.select(HEADING_SEL):
+        txt = re.sub(r"\s+", " ", h.get_text(" ", strip=True)).strip()
+        txt = re.sub(r"\s*(열기|닫기)$", "", txt).strip()
+        if txt and txt not in HEADING_SKIP:
+            h.replace_with(NavigableString(f"\n## {txt}\n"))
+    return body
+
+
 def node_to_text(body):
     body = copy.copy(body)
     for tag in body(["script", "style", "noscript"]):
         tag.decompose()
+    for img in body.find_all("img"):                       # 이미지: alt 가 있으면 정보다 (장식은 alt="")
+        alt = (img.get("alt") or "").strip()
+        img.replace_with(NavigableString(f"\n[그림: {alt}]\n" if alt else ""))
+    for m in body.find_all(["video", "iframe"]):           # 영상: 있다는 사실 + 주소만 (자막 생성 안 함)
+        src = (m.get("src") or "").strip()
+        m.replace_with(NavigableString(f"\n[영상: {src}]\n" if src else "\n[영상 있음]\n"))
     for table in body.find_all("table"):
         table.replace_with(NavigableString("\n\n" + table_to_md(table) + "\n\n"))
+    mark_headings(body)
     return body.get_text("\n", strip=True)
 
 
 def collapse(text):
-    """공백 정리 + 레이아웃 마커 제거 + 헤더/푸터 크롬 정확일치 제거."""
+    """공백 정리 + 레이아웃 마커 제거 + 헤더/푸터 크롬 정확일치 제거.
+
+    '## 헤딩' 앞에 빈 줄을 넣어 절 경계를 만든다. 이 사이트 HTML 은 문단 구분이 없어
+    그냥 두면 빈 줄이 하나도 안 생기고, 그러면 청킹이 500자 지점에서 단어 중간을 자른다(실측).
+    """
     kept = []
     for raw in text.split("\n"):
         line = re.sub(r"[ \t\xa0]+", " ", raw).strip()
@@ -105,6 +150,10 @@ def collapse(text):
             continue
         if line in NOISE_EXACT or NOISE_LINE.match(line):
             continue
+        if line.startswith("## "):
+            line = re.sub(r"\s*(열기|닫기)$", "", line)     # 아코디언 버튼 텍스트가 제목 뒤에 붙는다
+            if kept and kept[-1] != "":
+                kept.append("")                             # 절 경계 = 빈 줄
         kept.append(line)
     out = "\n".join(kept)
     return re.sub(r"\n{3,}", "\n\n", out).strip()
@@ -146,19 +195,32 @@ def extract_attachments(body, html):
 
 
 def extract_external_links(body, base_url):
-    """다른 호스트로 나가는 링크. www↔fins 교차참조는 실제 콘텐츠이므로 남긴다."""
-    host = urlparse(base_url).netloc
+    """이용자가 '다음에 갈 곳'(신청·조회 화면, 관련 안내) 링크.
+
+    a[href] 만 보면 안 된다 — 이 사이트의 신청·조회 버튼은 onclick="gfn_openUrl('https://fins…')"
+    형태라 href 가 javascript:void(0) 다. 실측 8페이지에서 이 방식 URL 8개를 전부 놓치고 있었다.
+    "어디서 신청하나요"가 최빈 질문인데 그 URL 이 데이터에 없으면 챗봇이 링크를 지어낸다.
+
+    같은 호스트 링크도 남긴다 — 챗봇에겐 '다음 화면'이 같은 사이트인지 아닌지가 중요하지 않다.
+    """
     seen, out = set(), []
+
+    def add(text, raw):
+        url = urljoin(base_url, raw.strip())
+        p = urlparse(url)
+        if p.scheme not in ("http", "https") or url in seen or url in NOISE_URLS or url == base_url:
+            return
+        seen.add(url)
+        out.append({"text": (text or "")[:80], "url": url})
+
     for a in body.select("a[href]"):
         href = a["href"].strip()
-        if href.startswith(("#", "javascript:", "mailto:", "tel:")):
-            continue
-        url = urljoin(base_url, href)
-        p = urlparse(url)
-        if p.scheme not in ("http", "https") or p.netloc == host or url in seen or url in NOISE_URLS:
-            continue
-        seen.add(url)
-        out.append({"text": _cell(a)[:80], "url": url})
+        if not href.startswith(("#", "javascript:", "mailto:", "tel:")):
+            add(_cell(a), href)
+
+    for node in body.select("[onclick]"):                     # gfn_openUrl('https://...')
+        for raw in OPENURL_RE.findall(node.get("onclick", "")):
+            add(_cell(node), raw)
     return out
 
 

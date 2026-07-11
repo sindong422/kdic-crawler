@@ -17,13 +17,18 @@
   "note": "사망자(피상속인) 미수령금을 상속인이 조회하는 서비스",
   "content_type": "content",
   "ingest": true,
-  "collected_at": "2026-07-11T10:42:34+09:00",
+  "collected_at": "2026-07-11T21:14:17+09:00",
   "http_status": 200,
-  "raw_sha1": "37d33656a39d4f98c7ede6cd4979c55d7a30f481",
-  "content_sha1": "869f9b18c577baabb3cb2a9f4eef551cf5caf9d9",
-  "char_count": 1230,
+  "raw_sha1": "68b72d738089a5519dad011dd92172cf5940e9af",
+  "content_sha1": "9bf3cda9c1d6bad9a1ec97d3c0e777d2518206a7",
+  "char_count": 1245,
   "table_count": 0,
   "image_count": 0,
   "attachments": [],
-  "external_links": []
+  "external_links": [
+    {
+      "text": "상속인 금융거래 조회 바로가기",
+      "url": "https://fins.kdic.or.kr/hr/hrpefnc/selectHrpeFncDlngInq.do"
+    }
+  ]
 }
