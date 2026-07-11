@@ -16,7 +16,7 @@ RAG 적재 단계로 넘긴다. HTML→텍스트 변환에 LLM을 쓰지 않는�
 | 수집 페이지 | **36** (6개 업무 전량) — 전 페이지 적재·요약 태깅 |
 | FAQ 게시판 | 5곳 65건 수집 (D5 확정 2026-07-11) → 중복 제거 후 고유 58건 |
 | 첨부파일 | 10 다운로드 · 5 텍스트 추출 (HWP·PDF 중복 제거) |
-| 청크 | **660** (본문 242 / 첨부 337 / 안내 22 / 검색화면 1 / FAQ 58) |
+| 청크 | **709** (본문 246 / 첨부 337 / 안내 22 / 조회레코드 45 / FAQ 58 / 검색화면 1) |
 | 평가 Q&A | **281건** (큐레이션 231 + FAQ 50), 근거검증 **100%** · 역할 축 검증 99건 |
 | E2E 검증 | **PASS 22 / WARN 1 / FAIL 0** (WARN 은 원본 콘텐츠 문제 — 아래 공유사항 1) |
 | 원문 충실도 검수 | 안정성 8/8 · 무오염 0건 · 무누락(크롬만 제거) · 첨부 재다운로드 10/10 일치 |
@@ -39,7 +39,8 @@ cd scripts
 ../.venv/bin/python crawler.py              # 2. 크롤 + 결정론적 HTML→텍스트
 ../.venv/bin/python fetch_attachments.py    # 3. 첨부 다운로드 (매직넘버 검증)
 ../.venv/bin/python extract_att_text.py     # 4. 첨부 텍스트 추출 (kordoc)
-../.venv/bin/python faq_crawler.py faq_nramt faq_msdr faq_top10 faq_lblt faq_cncm  # 4.5 FAQ 게시판 (D5 확정됨)
+../.venv/bin/python faq_crawler.py faq_nramt faq_msdr faq_top10 faq_lblt faq_cncm  # 4.5 FAQ 게시판
+../.venv/bin/python fetch_dyntable.py        # 4.6 동적 조회표 (지급대상 금융회사 45행)
 ../.venv/bin/python chunker.py              # 5. 청킹 + 코퍼스 (FAQ 자동 합류·중복 제거)
 ../.venv/bin/python testset_build.py        # 6. 평가 Q&A 근거검증
 ../.venv/bin/python update_pipeline.py snapshot   # 7. 갱신 baseline
@@ -89,9 +90,9 @@ cd scripts
 
 ```
 scripts/   inventory · check_robots · probe_structure · crawler
-           fetch_attachments · extract_att_text · faq_crawler · chunker
+           fetch_attachments · extract_att_text · faq_crawler · fetch_dyntable · chunker
            testset_build · update_pipeline · verify · fidelity_check · rag_probe
-data/      raw_html/ text/ meta/ attachments/ att_text/ faq/(faq_crawler 산출)
+data/      raw_html/ text/ meta/ attachments/ att_text/ faq/ dyn/(조회표 레코드)
            corpus.jsonl chunks.jsonl testset.jsonl testset_curated.json(평가셋 빌드 입력)
            snapshot.json changed.json(check 산출·apply 입력)
 docs/      검색범위 정의서 · 메타데이터 스키마 · 갱신 데모 · 작업 방법 보고서 · 데이터 품질 이슈

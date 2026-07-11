@@ -120,15 +120,25 @@ def mark_headings(body):
     return body
 
 
-def node_to_text(body):
+def node_to_text(body, base_url=""):
+    """DOM → 텍스트. 이미지·영상은 '있다는 사실 + 절대 주소'로 남긴다.
+
+    base_url 이 필요한 이유: src 가 "/assets/images/ci.mp4" 같은 상대경로라
+    그대로 두면 챗봇이 사용자에게 줘도 열리지 않는다(실측). 반드시 절대 URL 로 바꾼다.
+    """
     body = copy.copy(body)
     for tag in body(["script", "style", "noscript"]):
         tag.decompose()
     for img in body.find_all("img"):                       # 이미지: alt 가 있으면 정보다 (장식은 alt="")
         alt = (img.get("alt") or "").strip()
-        img.replace_with(NavigableString(f"\n[그림: {alt}]\n" if alt else ""))
-    for m in body.find_all(["video", "iframe"]):           # 영상: 있다는 사실 + 주소만 (자막 생성 안 함)
-        src = (m.get("src") or "").strip()
+        src = urljoin(base_url, (img.get("src") or "").strip()) if img.get("src") else ""
+        if alt:
+            body_txt = f"\n[그림: {alt}" + (f" | {src}]" if src else "]") + "\n"
+            img.replace_with(NavigableString(body_txt))
+        else:
+            img.replace_with(NavigableString(""))
+    for m in body.find_all(["video", "iframe"]):           # 영상: 존재 + 주소만 (자막·STT 는 범위 밖)
+        src = urljoin(base_url, (m.get("src") or "").strip()) if m.get("src") else ""
         m.replace_with(NavigableString(f"\n[영상: {src}]\n" if src else "\n[영상 있음]\n"))
     for table in body.find_all("table"):
         table.replace_with(NavigableString("\n\n" + table_to_md(table) + "\n\n"))
@@ -260,7 +270,7 @@ def render(page, session):
             f"{page['id']}: 본문 컨테이너({selector}) 없음 — "
             f"probe_structure.py {page['id']} 로 후보를 확인하고 인벤토리에 body_selector 를 지정하세요"
         )
-    return r, soup, body, collapse(node_to_text(body))
+    return r, soup, body, collapse(node_to_text(body, page["url"]))
 
 
 def crawl(page, session, force=False):

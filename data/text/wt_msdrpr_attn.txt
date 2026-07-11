@@ -36,7 +36,7 @@
 
 ## 착오송금반환지원 신청절차
 총 4개의 절차로 신청서를 작성하여 주십시오.
-[그림: 신청대상 여부 확인]
-[그림: 정보입력]
-[그림: 전자서명]
-[그림: 신청완료]
+[그림: 신청대상 여부 확인 | https://fins.kdic.or.kr/assets/images/img-irBa0000m1-01.png]
+[그림: 정보입력 | https://fins.kdic.or.kr/assets/images/img-irBa0000m1-02.png]
+[그림: 전자서명 | https://fins.kdic.or.kr/assets/images/img-irBa0000m1-03.png]
+[그림: 신청완료 | https://fins.kdic.or.kr/assets/images/img-irBa0000m1-04.png]

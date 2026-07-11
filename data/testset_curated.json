@@ -1189,7 +1189,7 @@
   {
     "question": "글로 읽는 것보다 설명 영상 같은 걸로 보고 싶은데 그런 게 올라와 있나요?",
     "answer": "네, 해당 페이지에는 제도 소개 안내영상이 제공되고 있습니다.",
-    "evidence": "## 제도 소개 안내영상\n[영상: /assets/images/ci.mp4]",
+    "evidence": "## 제도 소개 안내영상\n[영상: https://www.kdic.or.kr/assets/images/ci.mp4]",
     "source_file": "data/text/wt_itrd.txt",
     "category": "주의사항",
     "role_axis": "",

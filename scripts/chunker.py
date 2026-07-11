@@ -180,6 +180,30 @@ def main():
                 "text": g,
             })
 
+    # 동적 조회표 (fetch_dyntable.py 산출물). 표 1행 = 1청크.
+    # 왜 1행 1청크인가: "토마토2저축은행 지급대상인가요? 연락처는요?" 같은 조회형 질문은
+    # 회사 단위로 검색돼야 맞다. 표 전체를 한 청크로 넣으면 특정 회사 질의에 안 걸린다.
+    dyn_dir = DATA / "dyn"
+    if dyn_dir.exists():
+        for fp in sorted(dyn_dir.glob("*.jsonl")):
+            for line in fp.read_text(encoding="utf-8").splitlines():
+                r = json.loads(line)
+                text = "\n".join(f"{k}: {v}" for k, v in r["fields"].items() if v)
+                chunks.append({
+                    "chunk_id": f"{r['page_id']}::record::{r['record_id']}",
+                    "parent_doc_id": r["page_id"],
+                    "business_function": r["business_function"],
+                    "sub_category": r["sub_category"],
+                    "title": r["title"],
+                    "source_url": r["source_url"],
+                    "source_type": "record",
+                    "unit_title": next(iter(r["fields"].values()), ""),
+                    "seq": 0,
+                    "char_count": len(text),
+                    "collected_at": r["collected_at"],   # 조회 데이터는 시점이 특히 중요
+                    "text": text,
+                })
+
     # FAQ 게시판 (faq_crawler.py 산출물이 있으면 Q&A 1건 = 1청크로 합류)
     # TOP10 게시판은 업무별 게시판의 최다조회 항목 모음이라 질문이 중복된다
     # → 질문 기준 dedupe, 알파벳 순회로 업무별 게시판이 먼저 남는다 (faq_top10 이 마지막)
