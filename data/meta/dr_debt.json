@@ -1,0 +1,79 @@
+{
+  "page_id": "dr_debt",
+  "parent_doc_id": "dr_debt",
+  "business_function": "채무조정 안내",
+  "sub_category": "지원자금관리 > 부채증명원/금융거래정보신청",
+  "title": "부채증명원/금융거래정보신청",
+  "summary": "파산금융회사 채무자의 부채증명원·금융거래정보 발급 신청 방법(인터넷·방문), 구비서류, 교부 방법을 안내하고 신청 서식을 제공한다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndDebtDlngAplyGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부채증명원/금융거래정보신청"
+  ],
+  "required": false,
+  "note": "공식 증명서 발급 절차",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:25:09+09:00",
+  "http_status": 200,
+  "raw_sha1": "bc8bf35788cde69cfda616af6aa3756da6d02060",
+  "content_sha1": "1d900ff83373baef355326c9ff384a32a427b160",
+  "char_count": 1097,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [
+    {
+      "idx": 0,
+      "label": "방문 신청 시",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3Zgp3LeBelnr3f7RWPzh422izJy8yULHNXlvNNxr73Yuy+Q0ImuXrZGTzSXfFfImcQ==",
+      "enc_name": "aT895kugvMDZx5vH6LWFoK9RBF8sWOt9rMBMYvIRySPCzm988toSL9/iwsFAgi6M",
+      "file_name": "부채증명원 발급신청서.hwp",
+      "bytes": 14336,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 1,
+      "label": "금융거래정보 발급신청서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3chVXK//fAAesMzAta1YFtUxqGm+Twe9rZKBa/KGO6BhvLYjoAdGSx2awJ3tDR23Jwnk/wmxbAxIW2wrGYJyj8c=",
+      "enc_name": "lrORylGlqUswt9N3XfP9pNYJBSRy0EhF4XgZQYve5BoRHZg0txPShR2Ghq1xpnCK",
+      "file_name": "금융거래정보 발급신청서.hwp",
+      "bytes": 14848,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 2,
+      "label": "대리인 방문",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3UrI1INCELbGy7jd4UB4eKEqtFsUVAf96/aqAiP3LOBU+lkGnbAFprRnmfz9e34+0orua0g+05423qUYepxkozc=",
+      "enc_name": "fi9xmlQvAzCXJs1+F6KQ4UCxRtWwr/SLpkoMOd3FJH0Zh/wrR8SezGPLrvnMSPqS",
+      "file_name": "대리인 부채증명원 발급신청서.hwp",
+      "bytes": 14336,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 3,
+      "label": "금융거래정보 발급신청서",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3UrI1INCELbGy7jd4UB4eKEIVcQ3SPzHMAnrFvNZw+klkuzHo9kHjSw8uQYJO5pXr7hvjCd4Xy+Sdn6NpnLhQYA=",
+      "enc_name": "+Qi8edBn/QVz8W0mS8CvPtyJJTwYrCmNf9na+R7G113kFgFM03cUOJmF4P+OL2dSus8lQcjqB3QN6dpUBVcO6A==",
+      "file_name": "대리인 금융거래정보 발급신청서.hwp",
+      "bytes": 14848,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 4,
+      "label": "위임장",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3UrI1INCELbGy7jd4UB4eKGpNYtL+//QgjRShTE4sYAJEDFii7jQhQ8qGEUWhejcKw==",
+      "enc_name": "0eqcSLo2ZFpR6wfAdHIqQhorEEiHzlLwubxYlPSuzf0=",
+      "file_name": "대리인 위임장.hwp",
+      "bytes": 11264,
+      "format": "hwp/ole"
+    }
+  ],
+  "external_links": [
+    {
+      "text": "부채증명원/금융거래정보 신청하기",
+      "url": "https://fins.kdic.or.kr/mm/lgn/selectNonMbrLgn.do"
+    }
+  ]
+}

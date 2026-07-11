@@ -1,0 +1,58 @@
+{
+  "page_id": "dp_fnst",
+  "parent_doc_id": "dp_fnst",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 보호대상 > 금융회사 > 개요",
+  "title": "보호대상 금융회사 개요",
+  "summary": "보호대상 금융회사 종류(은행·보험·투자매매중개업자·종금사·상호저축은행)와 부보금융회사 수를 기준일과 함께 표로 제공한다. 농수협 지역조합·신협·새마을금고는 비대상임을 명시한다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystProtSumr.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "보호대상",
+    "금융회사",
+    "개요"
+  ],
+  "required": true,
+  "note": "예솜24 1.1 보호 대상 금융회사",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:39+09:00",
+  "http_status": 200,
+  "raw_sha1": "c5c519c08f1d5458a84ed3819a99c499bb3d5580",
+  "content_sha1": "93449636eea286d15ae5ae752f31ddfe19f88db2",
+  "char_count": 1223,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [
+    {
+      "idx": 0,
+      "label": "엑셀 다운받기",
+      "enc_path": "V+13S4VUod7BED7OA2bFHaOsOoYpEqSk1rT1UwcjwQIsK+qehqnKhigaTSdPMKxEnqfT3tG6l7WMmUQhaDAUbaDg5hVr3U6mnMHMJOrsyLs=",
+      "enc_name": "Xqp2uD2fF68hNQysnA3+08TCIPieizUaFkXS5VhDnJ+ZU8KS0jR+zJoAytpWz/nlEZohtTBuLTSZoizo3lu2twGhQMGOMERUWdJZuF3eYUzDIgr6Uv4+2hujH33In3VJ",
+      "file_name": "(붙임) 부보금융회사 변동 현황(26년 1분기 기준)_홈페이지 공시.xlsx",
+      "bytes": 44300,
+      "format": "zip(hwpx/xlsx/docx)"
+    },
+    {
+      "idx": 1,
+      "label": "엑셀 다운받기",
+      "enc_path": "V+13S4VUod7BED7OA2bFHQmILOrUoAcbbVw3ts1Rkv3GPIrfdAlGzJGYAkclAJ4quWzxPCvVWf5mVOHidEiyUltJgBZCrFcGdKAVfb5eN8g=",
+      "enc_name": "Xqp2uD2fF68hNQysnA3+04CoVBYM3LJbFkzhc+6JSwdVRUNkqrmICVjnKk4DyW7mDIvJQcyr12hTjPviKgbd/d8WG6dsgOwPAGw5owdMM1q4Gm0bY6D0KwC5OhyRD/b4",
+      "file_name": "(붙임) 부보금융회사 목록(26년 1분기 기준)_홈페이지 공시.xlsx",
+      "bytes": 776790,
+      "format": "zip(hwpx/xlsx/docx)"
+    },
+    {
+      "idx": 2,
+      "label": "한글 다운받기",
+      "enc_path": "V+13S4VUod7BED7OA2bFHdxUSnF6W7MK+cdWN8htNnhqt4vAJ9YZ+gatnzqHYBcJTQDang5tf5L53+mKIHWRMxhQrKP1XxeA9H2RyYgnxbQ=",
+      "enc_name": "Xqp2uD2fF68hNQysnA3+04CoVBYM3LJbFkzhc+6JSwdVRUNkqrmICVjnKk4DyW7mDIvJQcyr12hTjPviKgbd/a5LCRt+3un3diS6yKIHKak4NJDlSFZSoN622cWu2w/W",
+      "file_name": "(붙임) 부보금융회사 목록(26년 1분기 기준)_홈페이지 공시.docx",
+      "bytes": 78846,
+      "format": "zip(hwpx/xlsx/docx)"
+    }
+  ],
+  "external_links": []
+}

@@ -1,0 +1,28 @@
+{
+  "page_id": "wt_itrd",
+  "parent_doc_id": "wt_itrd",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금 반환지원제도 > 착오송금반환지원 제도란",
+  "title": "착오송금반환지원 제도란",
+  "summary": "잘못 보낸 돈을 최소 비용으로 되찾도록 돕는 제도의 취지를 소개하는 페이지. 본문 텍스트는 짧고 제도 소개 안내영상이 콘텐츠의 중심이다.",
+  "source_url": "https://www.kdic.or.kr/sp/kmrs/kmrsItrd/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "착오송금 반환지원제도",
+    "착오송금반환지원 제도란"
+  ],
+  "required": true,
+  "note": "예솜24 기능4 대표항목 (영상 데이터)",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:45+09:00",
+  "http_status": 200,
+  "raw_sha1": "7da8b6764867ef4d34f5d4118dceb772c1377e78",
+  "content_sha1": "ee26210e4d1525a3a3ff431b063348c541d21f87",
+  "char_count": 177,
+  "table_count": 0,
+  "image_count": 1,
+  "attachments": [],
+  "external_links": []
+}

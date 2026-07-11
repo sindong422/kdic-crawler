@@ -1,0 +1,28 @@
+{
+  "page_id": "dp_faq_page",
+  "parent_doc_id": "dp_faq_page",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 예금자보호제도 FAQ",
+  "title": "예금자보호제도 FAQ",
+  "summary": "예금보호한도 1억원 상향 시행일, 별도 신청 불필요, 예금-대출 상계 계산 사례, 퇴직연금·연금저축 별도한도 등 17개 문답을 담은 아코디언 FAQ.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSystFaq/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "예금자보호제도 FAQ"
+  ],
+  "required": false,
+  "note": "2025년 한도 상향 등 최신 FAQ",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:42+09:00",
+  "http_status": 200,
+  "raw_sha1": "36ac8db348454da50536abd195da390b2b40712d",
+  "content_sha1": "e80b349ec6810aac8d11631ab9790d63107ae17f",
+  "char_count": 4101,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

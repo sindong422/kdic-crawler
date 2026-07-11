@@ -1,0 +1,28 @@
+{
+  "page_id": "wt_trgt",
+  "parent_doc_id": "wt_trgt",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금 반환지원제도 > 착오송금반환지원 신청대상",
+  "title": "착오송금반환지원 신청대상",
+  "summary": "신청 가능 금액한도(건당 5만원~1억원)와 신청기한(착오송금일로부터 1년), 제외사유를 안내한다.",
+  "source_url": "https://www.kdic.or.kr/sp/kmrs/kmrsItrdAplyTrgt/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "착오송금 반환지원제도",
+    "착오송금반환지원 신청대상"
+  ],
+  "required": false,
+  "note": "금액한도·기한·제외사유",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:49+09:00",
+  "http_status": 200,
+  "raw_sha1": "44c63133072a1c1a4a102aa3e3a3dc21c1a1e692",
+  "content_sha1": "e6292e7a542f34c7bfe81d4913fd3d11f5e73010",
+  "char_count": 432,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

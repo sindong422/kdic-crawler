@@ -1,0 +1,29 @@
+{
+  "page_id": "dr_krnc",
+  "parent_doc_id": "dr_krnc",
+  "business_function": "채무조정 안내",
+  "sub_category": "채무조정 (케이알앤씨)",
+  "title": "채무조정 (KR&C)",
+  "summary": "케이알앤씨(KR&C) 인수채권 채무자의 채무조정 신청불가 사유, 구비서류, 감면율(주채무자·보증채무자별), 타기관 비교표를 담는다. 문의처가 파산재단과 다르다.",
+  "source_url": "https://www.kdic.or.kr/di/relsite/PbcrKrncLblarb/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "예금보험공사",
+    "관련사이트",
+    "케이알앤씨",
+    "채무조정"
+  ],
+  "required": true,
+  "note": "KR&C 채무자 대상, 문의처가 다름",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:25:04+09:00",
+  "http_status": 200,
+  "raw_sha1": "11f91695e96d3b6d2469b6806370dc0124b8437b",
+  "content_sha1": "9bcf4e550a35f96ed6b9d6ef1049b582ada8e847",
+  "char_count": 1976,
+  "table_count": 2,
+  "image_count": 2,
+  "attachments": [],
+  "external_links": []
+}

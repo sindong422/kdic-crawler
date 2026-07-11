@@ -1,0 +1,37 @@
+{
+  "page_id": "wt_aply",
+  "parent_doc_id": "wt_aply",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금 반환지원제도 > 착오송금반환지원 신청방법",
+  "title": "착오송금반환지원 신청방법",
+  "summary": "인터넷 신청(공동인증서)과 방문 신청 방법, 접수처를 안내한다.",
+  "source_url": "https://www.kdic.or.kr/sp/kmrs/kmrsItrdAplyMthd/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "착오송금 반환지원제도",
+    "착오송금반환지원 신청방법"
+  ],
+  "required": true,
+  "note": "예솜24 4.2 신청방법",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:47+09:00",
+  "http_status": 200,
+  "raw_sha1": "767daeb13c25ab1d88689c173577d2b9925f8dc0",
+  "content_sha1": "33369a1a122f36b0ded4d4d7a89775ed1fb72c5b",
+  "char_count": 253,
+  "table_count": 0,
+  "image_count": 2,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "온라인 신청 사이트 : fins.kdic.or.kr (상단 아이콘 클릭 시 사이트 연결) 접속방법 : PC (모바일은 추후 지원 예정) 준비물 ",
+      "url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsStutChc/selectScrn.do"
+    },
+    {
+      "text": "방문 신청 주소 : 서울시 중구 청계천로 30 1층 (상단 아이콘 클릭시 지도 연결) 연락처 : 1588-0037 준비물 : 신분증, 이체(송금",
+      "url": "https://www.kdic.or.kr/di/pbcritrd/PbcrPath/selectScrn.do"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "page_id": "wt_qlfc",
+  "parent_doc_id": "wt_qlfc",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금반환지원 > 착오송금인 > 반환지원 신청하기 > 신청대상여부 확인",
+  "title": "신청대상여부 확인",
+  "summary": "착오송금인이 반환지원 신청 대상인지 항목별로 자가진단하는 화면.",
+  "source_url": "https://fins.kdic.or.kr/ir/msdrpr/selectAplyQlfcIdntyRslt.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "착오송금반환지원",
+    "착오송금인",
+    "반환지원 신청하기",
+    "신청대상여부 확인"
+  ],
+  "required": true,
+  "note": "7개 항목 자가진단",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:25:00+09:00",
+  "http_status": 200,
+  "raw_sha1": "29154394739e83afaceb887f87c7a4f2ada251f4",
+  "content_sha1": "9547f382d3b25a9689e934121d763f7d381b8ace",
+  "char_count": 1115,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

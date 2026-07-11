@@ -86,17 +86,238 @@ PAGES = [
         "summary": "상속인이 사망예금자(피상속인) 명의 미수령금·채무정보를 조회하는 상속인 금융거래조회 서비스 안내 — 접수처, 제공 정보(거래 금융회사명·미수령금 잔액 구간·파산재단 연락처), 정확한 금액은 파산재단·케이알앤씨 담당자 확인 필요."
     },
 
-    # ──────────────────────────────────────────────────────────────
-    # 병합 충돌 방지: 각자 자기 업무 섹션 '안에만' 추가하세요 (온보딩 가이드 STEP 1)
-    # ──────────────────────────────────────────────────────────────
+    # === 1. 예금자보호제도 (담당: 이예주) ===
+    {
+        "id": "dp_protlmts", "business": "예금자보호제도",
+        "sub_category": "예금자보호제도 > 보호한도",
+        "title": "보호한도",
+        "url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSystProtLmts/selectScrn.do",
+        "required": True, "note": "예솜24 1.3 보호한도 항목",
+        "summary": "예금자 1인당 보호한도(원금+소정이자 1억원)와 초과금액 비보호 원칙, 대출 상계 규정, 별도한도(DC·IRP·연금저축·사고보험금 각 1억원)를 설명한다.",
+    },
+    {
+        "id": "dp_syst", "business": "예금자보호제도",
+        "sub_category": "예금자보호제도 > 예금자보호제도",
+        "title": "예금자보호제도",
+        "url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSyst/selectScrn.do",
+        "required": True, "note": "예솜24 기능1 대표항목",
+        "summary": "예금보험공사가 보험료를 적립해 두었다가 금융회사 대신 예금을 지급하는 공적보험의 원리와 구조를 설명한다.",
+    },
+    {
+        "id": "dp_fnst", "business": "예금자보호제도",
+        "sub_category": "예금자보호제도 > 보호대상 > 금융회사 > 개요",
+        "title": "보호대상 금융회사 개요",
+        "url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystProtSumr.do",
+        "required": True, "note": "예솜24 1.1 보호 대상 금융회사",
+        "summary": "보호대상 금융회사 종류(은행·보험·투자매매중개업자·종금사·상호저축은행)와 부보금융회사 수를 기준일과 함께 표로 제공한다. 농수협 지역조합·신협·새마을금고는 비대상임을 명시한다.",
+    },
+    {
+        "id": "dp_prdct", "business": "예금자보호제도",
+        "sub_category": "예금자보호제도 > 보호대상 > 금융상품 > 개요",
+        "title": "보호대상 금융상품 개요",
+        "url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystProtTrgtPrdctSumr.do",
+        "required": True, "note": "예솜24 1.2 보호 대상 금융상품",
+        "summary": "업권별 보호·비보호 금융상품을 표로 구분한다. CD·RP·펀드·ELS·증권사 CMA 등 비보호 상품과 종금사 CMA 등 보호 상품이 갈린다.",
+    },
+    {
+        "id": "dp_faq_page", "business": "예금자보호제도",
+        "sub_category": "예금자보호제도 > 예금자보호제도 FAQ",
+        "title": "예금자보호제도 FAQ",
+        "url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSystFaq/selectScrn.do",
+        "required": False, "note": "2025년 한도 상향 등 최신 FAQ",
+        "summary": "예금보호한도 1억원 상향 시행일, 별도 신청 불필요, 예금-대출 상계 계산 사례, 퇴직연금·연금저축 별도한도 등 17개 문답을 담은 아코디언 FAQ.",
+    },
+    {
+        "id": "dp_ovrs", "business": "예금자보호제도",
+        "sub_category": "예금자보호제도 > 예금자보호한도(해외)",
+        "title": "예금자보호한도(해외)",
+        "url": "https://www.kdic.or.kr/di/bzpblnt/selectPbcrPblntProtLmtsOvrs.do",
+        "required": False, "note": "해외 비교 자료",
+        "summary": "한국·미국·캐나다·일본·영국·독일의 예금보호한도와 1인당 GDP 대비 배율을 비교한 표. 기준시점과 출처(IMF)가 명시돼 있다.",
+    },
 
-    # === 1. 예금자보호제도 (담당: 이예주) — 여기에 추가 ===
+    # === 4. 착오송금 반환 신청 (담당: 장정훈·홍주영) ===
+    {
+        "id": "wt_itrd", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금 반환지원제도 > 착오송금반환지원 제도란",
+        "title": "착오송금반환지원 제도란",
+        "url": "https://www.kdic.or.kr/sp/kmrs/kmrsItrd/selectScrn.do",
+        "required": True, "note": "예솜24 기능4 대표항목 (영상 데이터)",
+        "summary": "잘못 보낸 돈을 최소 비용으로 되찾도록 돕는 제도의 취지를 소개하는 페이지. 본문 텍스트는 짧고 제도 소개 안내영상이 콘텐츠의 중심이다.",
+    },
+    {
+        "id": "wt_proc", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금 반환지원제도 > 착오송금반환지원 절차",
+        "title": "착오송금반환지원 절차",
+        "url": "https://www.kdic.or.kr/sp/kmrs/kmrsItrdProc/selectScrn.do",
+        "required": True, "note": "예솜24 4.1 반환지원 절차",
+        "summary": "신청 → 연락처 확보 → 자진반환 권유 → 지급명령 회수 → 비용 차감 후 반환의 5단계 절차를 설명한다.",
+    },
+    {
+        "id": "wt_aply", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금 반환지원제도 > 착오송금반환지원 신청방법",
+        "title": "착오송금반환지원 신청방법",
+        "url": "https://www.kdic.or.kr/sp/kmrs/kmrsItrdAplyMthd/selectScrn.do",
+        "required": True, "note": "예솜24 4.2 신청방법",
+        "summary": "인터넷 신청(공동인증서)과 방문 신청 방법, 접수처를 안내한다.",
+    },
+    {
+        "id": "wt_trgt", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금 반환지원제도 > 착오송금반환지원 신청대상",
+        "title": "착오송금반환지원 신청대상",
+        "url": "https://www.kdic.or.kr/sp/kmrs/kmrsItrdAplyTrgt/selectScrn.do",
+        "required": False, "note": "금액한도·기한·제외사유",
+        "summary": "신청 가능 금액한도(건당 5만원~1억원)와 신청기한(착오송금일로부터 1년), 제외사유를 안내한다.",
+    },
+    {
+        "id": "wt_stut", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금반환지원 > 소개와 방법안내 > 상황선택",
+        "title": "상황선택 (착오송금인 / 수취인)",
+        "url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsStutChc/selectScrn.do",
+        "required": True, "note": "착오송금인/수취인 분기 진입화면",
+        "summary": "돈을 잘못 보낸 착오송금인과 모르는 돈을 받은 수취인을 구분해 각기 다른 메뉴로 안내하는 진입 화면. 두 입장의 절차가 완전히 다르다.",
+    },
+    {
+        "id": "wt_gvbk_proc", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금반환지원 > 소개와 방법안내 > 반환지원절차",
+        "title": "반환지원절차",
+        "url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsGvbkSprtProc/selectScrn.do",
+        "required": True, "note": "5단계 절차 스토리텔링",
+        "summary": "신청부터 잔액 반환까지 5단계 절차를 단계별로 설명한다.",
+    },
+    {
+        "id": "wt_docs_msdrpr", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금반환지원 > 소개와 방법안내 > 구비서류안내 > 착오송금인",
+        "title": "구비서류안내 - 착오송금인",
+        "url": "https://fins.kdic.or.kr/ir/aplygudn/MsdrprPossDcmntGudn/selectScrn.do",
+        "required": True, "note": "송금인 유형별 구비서류 + 서식 첨부",
+        "summary": "착오송금인의 신청 유형별(본인·대리인, 개인·법인·미성년·군복무·해외거주) 구비서류를 표로 정리하고 신청서·위임장 등 서식을 제공한다.",
+    },
+    {
+        "id": "wt_docs_addrse", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금반환지원 > 소개와 방법안내 > 구비서류안내 > 착오송금수취인",
+        "title": "구비서류안내 - 착오송금수취인",
+        "url": "https://fins.kdic.or.kr/ir/aplygudn/MsdrAddrsePossDcmntGudn/selectScrn.do",
+        "required": True, "note": "수취인 이의제기·이체수수료 환급 서식",
+        "summary": "착오송금 수취인의 이의제기서와 이체수수료 환급신청서 등 서식과 구비서류를 안내한다.",
+    },
+    {
+        "id": "wt_msdrpr_attn", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금반환지원 > 착오송금인 > 유의사항",
+        "title": "착오송금인 유의사항",
+        "url": "https://fins.kdic.or.kr/ir/msdrpr/MsdrprAttnMttr/selectScrn.do",
+        "required": True, "note": "신청대상·제외사유·비용률",
+        "summary": "착오송금인의 신청 대상 금액·기간, 제외 대상(보이스피싱 등), 회수 관련 비용률 예시, 계약 해제 시 비용 부담을 안내한다.",
+    },
+    {
+        "id": "wt_addrse_attn", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금반환지원 > 착오송금수취인 > 유의사항",
+        "title": "착오송금수취인 유의사항",
+        "url": "https://fins.kdic.or.kr/ir/addrse/AddrseAttnMttr/selectScrn.do",
+        "required": True, "note": "자진반환 기한·이의제기·수수료 환급",
+        "summary": "수취인의 자진반환 기한(양도통지문 송달 후 2주), 이의제기 방법, 이체수수료 환급 절차, 미반환 시 지급명령·강제집행 절차를 안내한다.",
+    },
+    {
+        "id": "wt_law", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금반환지원 > 소개와 방법안내 > 관련법령 및 규정",
+        "title": "관련법령 및 규정",
+        "url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsRelLawoRgul/selectScrn.do",
+        "required": True, "note": "예금자보호법·규정·시행세칙",
+        "summary": "착오송금 반환지원의 근거가 되는 예금자보호법과 관련 규정·시행세칙을 안내한다.",
+    },
+    {
+        "id": "wt_vst", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금반환지원 > 소개와 방법안내 > 방문접수안내",
+        "title": "방문접수안내",
+        "url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsVstRcptGudn/selectScrn.do",
+        "required": True, "note": "예솜24 4.4 방문 신청",
+        "summary": "방문 접수 절차와 운영시간, 본사 주소를 안내한다.",
+    },
+    {
+        "id": "wt_qlfc", "business": "착오송금 반환 신청",
+        "sub_category": "착오송금반환지원 > 착오송금인 > 반환지원 신청하기 > 신청대상여부 확인",
+        "title": "신청대상여부 확인",
+        "url": "https://fins.kdic.or.kr/ir/msdrpr/selectAplyQlfcIdntyRslt.do",
+        "required": True, "note": "7개 항목 자가진단",
+        "summary": "착오송금인이 반환지원 신청 대상인지 항목별로 자가진단하는 화면.",
+    },
 
-    # === 4. 착오송금 반환 신청 (담당: 장정훈·홍주영) — 여기에 추가 ===
+    # === 5. 채무조정 안내 (담당: 장희원) ===
+    {
+        "id": "dr_syst", "business": "채무조정 안내",
+        "sub_category": "채무조정 재기지원 > 채무조정제도",
+        "title": "채무조정제도",
+        "url": "https://www.kdic.or.kr/rb/lbltajmt/LbltAjmtSprtLbltAjmtSyst/selectScrn.do",
+        "required": True, "note": "예솜24 기능5 대표항목",
+        "summary": "파산재단 채무자의 채무조정 신청자격·구비서류·신청 불가 사유, 감면율, 신속채무조정(Fast-Track), 상환 유예 제도를 안내한다.",
+    },
+    {
+        "id": "dr_inq", "business": "채무조정 안내",
+        "sub_category": "채무조정 재기지원 > 채무정보 조회 & 상담신청",
+        "title": "채무정보 조회 & 상담신청",
+        "url": "https://www.kdic.or.kr/rb/lbltajmt/LbltAjmtSprtLbltInfoInqDscsnAply/selectScrn.do",
+        "required": True, "note": "예솜24 5.2 채무 확인 방법",
+        "summary": "본인인증으로 파산금융회사·케이알앤씨 채무 여부를 온라인 확인하고 상담을 신청하는 방법을 안내한다.",
+    },
+    {
+        "id": "dr_krnc", "business": "채무조정 안내",
+        "sub_category": "채무조정 (케이알앤씨)",
+        "title": "채무조정 (KR&C)",
+        "url": "https://www.kdic.or.kr/di/relsite/PbcrKrncLblarb/selectScrn.do",
+        "required": True, "note": "KR&C 채무자 대상, 문의처가 다름",
+        "summary": "케이알앤씨(KR&C) 인수채권 채무자의 채무조정 신청불가 사유, 구비서류, 감면율(주채무자·보증채무자별), 타기관 비교표를 담는다. 문의처가 파산재단과 다르다.",
+    },
+    {
+        "id": "dr_cred", "business": "채무조정 안내",
+        "sub_category": "채무조정 재기지원 > 신용회복 지원",
+        "title": "신용회복 지원",
+        "url": "https://www.kdic.or.kr/rb/lbltajmt/LbltAjmtSprtCredRcvrySprt/selectScrn.do",
+        "required": False, "note": "신용회복위원회 협약 채널",
+        "summary": "신용회복위원회를 통한 신용회복 지원 제도와 변제유예·취소 조건을 안내한다.",
+    },
+    {
+        "id": "dr_br", "business": "채무조정 안내",
+        "sub_category": "채무조정 재기지원 > 파산면책",
+        "title": "파산면책",
+        "url": "https://www.kdic.or.kr/rb/lbltajmt/LbltAjmtSprtPsnBr/selectScrn.do",
+        "required": False, "note": "법원 개인파산 절차",
+        "summary": "법원을 통한 개인파산·면책 절차와 신청서 양식 입수처를 안내한다.",
+    },
+    {
+        "id": "dr_rg", "business": "채무조정 안내",
+        "sub_category": "채무조정 재기지원 > 개인회생",
+        "title": "개인회생",
+        "url": "https://www.kdic.or.kr/rb/lbltajmt/LbltAjmtSprtPsnRg/selectScrn.do",
+        "required": False, "note": "법원 개인회생 절차",
+        "summary": "법원을 통한 개인회생 절차(3~5년 분할상환)를 안내한다.",
+    },
+    {
+        "id": "dr_debt", "business": "채무조정 안내",
+        "sub_category": "지원자금관리 > 부채증명원/금융거래정보신청",
+        "title": "부채증명원/금융거래정보신청",
+        "url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndDebtDlngAplyGudn/selectScrn.do",
+        "required": False, "note": "공식 증명서 발급 절차",
+        "summary": "파산금융회사 채무자의 부채증명원·금융거래정보 발급 신청 방법(인터넷·방문), 구비서류, 교부 방법을 안내하고 신청 서식을 제공한다.",
+    },
 
-    # === 5. 채무조정 안내 (담당: 장희원) — 여기에 추가 ===
-
-    # === 6. 은닉재산 신고 (담당: 장희원) — 여기에 추가 ===
+    # === 6. 은닉재산 신고 (담당: 장희원) ===
+    {
+        "id": "hd_dclr", "business": "은닉재산 신고",
+        "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 은닉재산신고 > 신고센터",
+        "title": "은닉재산 신고센터",
+        "url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndCncmDclrGudn/selectScrn.do",
+        "required": True, "note": "예솜24 기능6 대표항목",
+        "summary": "금융부실관련자 은닉재산 신고 대상과 포상금 산정기준(최대 30억원), 신고 채널(전화·이메일·인터넷·우편·방문), 처리 절차와 비밀보장 원칙, 신고 사례와 운영현황을 안내한다.",
+    },
+    {
+        "id": "hd_illegal", "business": "은닉재산 신고",
+        "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 불법행위신고 > 신고센터 소개",
+        "title": "불법행위 신고센터 소개",
+        "url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndIvsfalUnrlIlglDclrGudn/selectScrn.do",
+        "required": False, "note": "은닉재산과 별개 제도 (연락처·서식 다름)",
+        "summary": "금융회사 부실관련자의 횡령·배임 등 불법행위 신고 접수 채널과 신고서 양식을 안내한다. 은닉재산 신고와는 별개 제도로 연락처가 다르다.",
+    },
 ]
+
 
 # robots 차단 판정은 check_robots.py 의 is_blocked() 를 사용한다 (RobotFileParser 기반 실구현).

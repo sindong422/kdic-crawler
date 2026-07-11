@@ -1,0 +1,30 @@
+{
+  "page_id": "dp_prdct",
+  "parent_doc_id": "dp_prdct",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 보호대상 > 금융상품 > 개요",
+  "title": "보호대상 금융상품 개요",
+  "summary": "업권별 보호·비보호 금융상품을 표로 구분한다. CD·RP·펀드·ELS·증권사 CMA 등 비보호 상품과 종금사 CMA 등 보호 상품이 갈린다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystProtTrgtPrdctSumr.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "보호대상",
+    "금융상품",
+    "개요"
+  ],
+  "required": true,
+  "note": "예솜24 1.2 보호 대상 금융상품",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:41+09:00",
+  "http_status": 200,
+  "raw_sha1": "e23ea0af953e899c893fcfd1e02a35311a8a94ce",
+  "content_sha1": "15a4658afed52c1fda4267bf2cb2b0f9de58260c",
+  "char_count": 2367,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

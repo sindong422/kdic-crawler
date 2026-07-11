@@ -1,0 +1,35 @@
+{
+  "page_id": "hd_dclr",
+  "parent_doc_id": "hd_dclr",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 은닉재산신고 > 신고센터",
+  "title": "은닉재산 신고센터",
+  "summary": "금융부실관련자 은닉재산 신고 대상과 포상금 산정기준(최대 30억원), 신고 채널(전화·이메일·인터넷·우편·방문), 처리 절차와 비밀보장 원칙, 신고 사례와 운영현황을 안내한다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndCncmDclrGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실관련자 은닉재산신고",
+    "신고센터"
+  ],
+  "required": true,
+  "note": "예솜24 기능6 대표항목",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:25:10+09:00",
+  "http_status": 200,
+  "raw_sha1": "53e4e1d5f21d6aa27a63690acb6eb7c495480177",
+  "content_sha1": "efcfa9ce89f41f6d62c0cdf1f0899cb597c81f82",
+  "char_count": 2564,
+  "table_count": 3,
+  "image_count": 3,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "신고 및 조회 바로가기",
+      "url": "https://www.kdic.or.kr/sp/sprtfund/SprtCncmDclrInqGudn/selectScrn.do"
+    }
+  ]
+}

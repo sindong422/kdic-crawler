@@ -1,0 +1,33 @@
+{
+  "page_id": "dr_inq",
+  "parent_doc_id": "dr_inq",
+  "business_function": "채무조정 안내",
+  "sub_category": "채무조정 재기지원 > 채무정보 조회 & 상담신청",
+  "title": "채무정보 조회 & 상담신청",
+  "summary": "본인인증으로 파산금융회사·케이알앤씨 채무 여부를 온라인 확인하고 상담을 신청하는 방법을 안내한다.",
+  "source_url": "https://www.kdic.or.kr/rb/lbltajmt/LbltAjmtSprtLbltInfoInqDscsnAply/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "채무조정 재기지원",
+    "채무정보 조회 ＆ 상담신청"
+  ],
+  "required": true,
+  "note": "예솜24 5.2 채무 확인 방법",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:25:02+09:00",
+  "http_status": 200,
+  "raw_sha1": "74029c7a649196efb7ed158c36d1b03d88cb290a",
+  "content_sha1": "2f28c56d038a9cff9c4a421439075ec31b4ec5c2",
+  "char_count": 340,
+  "table_count": 0,
+  "image_count": 1,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "채무정보 조회하기",
+      "url": "https://fins.kdic.or.kr/lb/lbltinfo/selectLbltInfoInq.do"
+    }
+  ]
+}

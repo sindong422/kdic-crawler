@@ -1,0 +1,37 @@
+{
+  "page_id": "wt_law",
+  "parent_doc_id": "wt_law",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금반환지원 > 소개와 방법안내 > 관련법령 및 규정",
+  "title": "관련법령 및 규정",
+  "summary": "착오송금 반환지원의 근거가 되는 예금자보호법과 관련 규정·시행세칙을 안내한다.",
+  "source_url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsRelLawoRgul/selectScrn.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "착오송금반환지원",
+    "소개와 방법안내",
+    "관련법령 및 규정"
+  ],
+  "required": true,
+  "note": "예금자보호법·규정·시행세칙",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:57+09:00",
+  "http_status": 200,
+  "raw_sha1": "8d2cadeac6f761f2d62539295b972fa661bb5b12",
+  "content_sha1": "f8164c5f700ad07375a8f23dc0eca36d045e6158",
+  "char_count": 310,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "바로가기",
+      "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsId=001537&ancYnChk=0#0000"
+    },
+    {
+      "text": "바로가기",
+      "url": "https://www.law.go.kr/lsInfoP.do?lsId=004223&ancYnChk=0#0000"
+    }
+  ]
+}

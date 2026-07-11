@@ -1,0 +1,49 @@
+{
+  "page_id": "hd_illegal",
+  "parent_doc_id": "hd_illegal",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 불법행위신고 > 신고센터 소개",
+  "title": "불법행위 신고센터 소개",
+  "summary": "금융회사 부실관련자의 횡령·배임 등 불법행위 신고 접수 채널과 신고서 양식을 안내한다. 은닉재산 신고와는 별개 제도로 연락처가 다르다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndIvsfalUnrlIlglDclrGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실관련자 불법행위신고",
+    "신고센터 소개"
+  ],
+  "required": false,
+  "note": "은닉재산과 별개 제도 (연락처·서식 다름)",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:25:12+09:00",
+  "http_status": 200,
+  "raw_sha1": "5bd0fb52f9032d1763171a3b61e06aae83d59d50",
+  "content_sha1": "da10d93373141af6fa06b8eafefe7c72f3df5d53",
+  "char_count": 336,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [
+    {
+      "idx": 0,
+      "label": "신고서 다운로드(한글양식)",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3chVXK//fAAesMzAta1YFtUJ8JsQ9ixEjBFWsy0afCf4rwWTmjqP1mK4OECWQdt12BbE2D4ssj4W18AleELRZ3E=",
+      "enc_name": "/cuP+2xRKwONKzaTbrHbSkX8I2YLYe3kcGrQhu6o4xrpjdx4680tGtemLgQjT6x9liR/z5TxImW24eoW6vp9+g==",
+      "file_name": "금융부실관련자 불법행위 신고서.hwp",
+      "bytes": 37888,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 1,
+      "label": "신고서 다운로드(워드양식)",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3chVXK//fAAesMzAta1YFtUJ8JsQ9ixEjBFWsy0afCf4rwWTmjqP1mK4OECWQdt12F2/OP4g4V6jirKYbzY/snM=",
+      "enc_name": "/cuP+2xRKwONKzaTbrHbSkX8I2YLYe3kcGrQhu6o4xpuvTvvQBplxv3Eb9Wae5TNwzQL7v7eOYKTZZWDg8/IoQ==",
+      "file_name": "금융부실관련자 불법행위 신고서.doc",
+      "bytes": 54272,
+      "format": "hwp/ole"
+    }
+  ],
+  "external_links": []
+}

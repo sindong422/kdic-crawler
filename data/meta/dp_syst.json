@@ -1,0 +1,28 @@
+{
+  "page_id": "dp_syst",
+  "parent_doc_id": "dp_syst",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 예금자보호제도",
+  "title": "예금자보호제도",
+  "summary": "예금보험공사가 보험료를 적립해 두었다가 금융회사 대신 예금을 지급하는 공적보험의 원리와 구조를 설명한다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSyst/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "예금자보호제도"
+  ],
+  "required": true,
+  "note": "예솜24 기능1 대표항목",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:38+09:00",
+  "http_status": 200,
+  "raw_sha1": "f001cae6d1c2306b1e8f0138f906b599495a4587",
+  "content_sha1": "dd15fb173002700d06cf2021d215cc293e2901f7",
+  "char_count": 770,
+  "table_count": 0,
+  "image_count": 1,
+  "attachments": [],
+  "external_links": []
+}

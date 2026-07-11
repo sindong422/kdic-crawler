@@ -1,0 +1,33 @@
+{
+  "page_id": "dr_cred",
+  "parent_doc_id": "dr_cred",
+  "business_function": "채무조정 안내",
+  "sub_category": "채무조정 재기지원 > 신용회복 지원",
+  "title": "신용회복 지원",
+  "summary": "신용회복위원회를 통한 신용회복 지원 제도와 변제유예·취소 조건을 안내한다.",
+  "source_url": "https://www.kdic.or.kr/rb/lbltajmt/LbltAjmtSprtCredRcvrySprt/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "채무조정 재기지원",
+    "신용회복 지원"
+  ],
+  "required": false,
+  "note": "신용회복위원회 협약 채널",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:25:05+09:00",
+  "http_status": 200,
+  "raw_sha1": "4a3760c648692edf838fa84f4a73ec6e38d557cd",
+  "content_sha1": "e6b7dc432e1c2824fe60a32032e652b295377992",
+  "char_count": 2493,
+  "table_count": 1,
+  "image_count": 2,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "https://www.ccrs.or.kr",
+      "url": "https://www.ccrs.or.kr"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "page_id": "wt_stut",
+  "parent_doc_id": "wt_stut",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금반환지원 > 소개와 방법안내 > 상황선택",
+  "title": "상황선택 (착오송금인 / 수취인)",
+  "summary": "돈을 잘못 보낸 착오송금인과 모르는 돈을 받은 수취인을 구분해 각기 다른 메뉴로 안내하는 진입 화면. 두 입장의 절차가 완전히 다르다.",
+  "source_url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsStutChc/selectScrn.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "착오송금반환지원",
+    "소개와 방법안내",
+    "상황선택"
+  ],
+  "required": true,
+  "note": "착오송금인/수취인 분기 진입화면",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:50+09:00",
+  "http_status": 200,
+  "raw_sha1": "7ca71177062b1853d73653dde7b519d871f24a63",
+  "content_sha1": "d64deea4014810094ac78db490b908a783e7363c",
+  "char_count": 125,
+  "table_count": 0,
+  "image_count": 6,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "신청자격 확인",
+      "url": "https://fins.kdic.or.kr/ir/msdrpr/selectAplyQlfcIdntyRslt.do"
+    },
+    {
+      "text": "바로 신청",
+      "url": "https://fins.kdic.or.kr/ir/msdrpr/selectAplyQlfcIdntyChc.do"
+    },
+    {
+      "text": "이의제기",
+      "url": "https://fins.kdic.or.kr/ir/addrse/selectPrtsList.do"
+    },
+    {
+      "text": "채무잔액 확인",
+      "url": "https://fins.kdic.or.kr/ir/addrse/selectLbltBlncIdntyList.do"
+    },
+    {
+      "text": "이체수수료 환급신청",
+      "url": "https://fins.kdic.or.kr/ir/addrse/selectTracFeeRmbrAplyList.do"
+    },
+    {
+      "text": "반환 확인",
+      "url": "https://fins.kdic.or.kr/ir/addrse/selectGvbkIdntyList.do"
+    }
+  ]
+}

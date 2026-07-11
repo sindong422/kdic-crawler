@@ -121,13 +121,16 @@ def main():
         # 응답 시뮬레이션 번들: 필터 ON top-3 청크 + top-1 의 부모 페이지 전문 (Parent-Child)
         top3 = [chunks[i] for _, i in ranked_on[:3]]
         parent_id = top3[0]["parent_doc_id"]
+        # FAQ 청크의 부모는 게시판 id 라 meta/text 에 없다 → 청크 자체를 부모 문맥으로 쓴다
+        parent_summary = pages[parent_id].get("summary", "") if parent_id in pages else ""
+        parent_text = texts.get(parent_id, top3[0]["text"])
         bundles.append({
             "qa_id": qa["qa_id"], "question": qa["question"],
             "gold_answer": qa["answer"], "gold_evidence": qa["evidence"],
             "gold_page": gold, "source_url": qa["source_url"],
             "retrieved_parent": parent_id,
-            "parent_summary": pages[parent_id].get("summary", ""),
-            "parent_text": texts[parent_id],
+            "parent_summary": parent_summary,
+            "parent_text": parent_text,
             "chunks": [{"chunk_id": c["chunk_id"], "text": c["text"]} for c in top3],
         })
 

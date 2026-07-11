@@ -1,0 +1,28 @@
+{
+  "page_id": "dr_rg",
+  "parent_doc_id": "dr_rg",
+  "business_function": "채무조정 안내",
+  "sub_category": "채무조정 재기지원 > 개인회생",
+  "title": "개인회생",
+  "summary": "법원을 통한 개인회생 절차(3~5년 분할상환)를 안내한다.",
+  "source_url": "https://www.kdic.or.kr/rb/lbltajmt/LbltAjmtSprtPsnRg/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "채무조정 재기지원",
+    "개인회생"
+  ],
+  "required": false,
+  "note": "법원 개인회생 절차",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:25:08+09:00",
+  "http_status": 200,
+  "raw_sha1": "5d43c3e0d3fc99326bce003b2f41c63b0f1675ee",
+  "content_sha1": "5ffdc5bce09d52574ba8c3756137034fd85d7697",
+  "char_count": 2152,
+  "table_count": 3,
+  "image_count": 1,
+  "attachments": [],
+  "external_links": []
+}

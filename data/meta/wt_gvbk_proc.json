@@ -1,0 +1,28 @@
+{
+  "page_id": "wt_gvbk_proc",
+  "parent_doc_id": "wt_gvbk_proc",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금반환지원 > 소개와 방법안내 > 반환지원절차",
+  "title": "반환지원절차",
+  "summary": "신청부터 잔액 반환까지 5단계 절차를 단계별로 설명한다.",
+  "source_url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsGvbkSprtProc/selectScrn.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "착오송금반환지원",
+    "소개와 방법안내",
+    "반환지원절차"
+  ],
+  "required": true,
+  "note": "5단계 절차 스토리텔링",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:51+09:00",
+  "http_status": 200,
+  "raw_sha1": "c83e58e32608e81e9d0b756604f8edc3509c5a3d",
+  "content_sha1": "8d40c492c3360cdd9e1be1108951225d9ae80e34",
+  "char_count": 2671,
+  "table_count": 0,
+  "image_count": 19,
+  "attachments": [],
+  "external_links": []
+}

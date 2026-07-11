@@ -1,0 +1,37 @@
+{
+  "page_id": "wt_addrse_attn",
+  "parent_doc_id": "wt_addrse_attn",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금반환지원 > 착오송금수취인 > 유의사항",
+  "title": "착오송금수취인 유의사항",
+  "summary": "수취인의 자진반환 기한(양도통지문 송달 후 2주), 이의제기 방법, 이체수수료 환급 절차, 미반환 시 지급명령·강제집행 절차를 안내한다.",
+  "source_url": "https://fins.kdic.or.kr/ir/addrse/AddrseAttnMttr/selectScrn.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "착오송금반환지원",
+    "착오송금수취인",
+    "유의사항"
+  ],
+  "required": true,
+  "note": "자진반환 기한·이의제기·수수료 환급",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:56+09:00",
+  "http_status": 200,
+  "raw_sha1": "ff8300f7a92c5fbf218ac7cea2ba02c5df601b0e",
+  "content_sha1": "27acc4832b1d042c44399c9874d18b2e43dff3f9",
+  "char_count": 707,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "방문접수 안내",
+      "url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsVstRcptGudn/selectScrn.do"
+    },
+    {
+      "text": "구비서류 안내",
+      "url": "https://fins.kdic.or.kr/ir/aplygudn/MsdrAddrsePossDcmntGudn/selectScrn.do"
+    }
+  ]
+}

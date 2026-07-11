@@ -1,0 +1,28 @@
+{
+  "page_id": "wt_msdrpr_attn",
+  "parent_doc_id": "wt_msdrpr_attn",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금반환지원 > 착오송금인 > 유의사항",
+  "title": "착오송금인 유의사항",
+  "summary": "착오송금인의 신청 대상 금액·기간, 제외 대상(보이스피싱 등), 회수 관련 비용률 예시, 계약 해제 시 비용 부담을 안내한다.",
+  "source_url": "https://fins.kdic.or.kr/ir/msdrpr/MsdrprAttnMttr/selectScrn.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "착오송금반환지원",
+    "착오송금인",
+    "유의사항"
+  ],
+  "required": true,
+  "note": "신청대상·제외사유·비용률",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:55+09:00",
+  "http_status": 200,
+  "raw_sha1": "1e49eff3eecfb20f6d6a071cd336a55b8798e8a1",
+  "content_sha1": "6983b9c5f0011238ea4299aadddc2aba3886a07e",
+  "char_count": 2563,
+  "table_count": 2,
+  "image_count": 4,
+  "attachments": [],
+  "external_links": []
+}

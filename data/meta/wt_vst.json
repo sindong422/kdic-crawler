@@ -1,0 +1,47 @@
+{
+  "page_id": "wt_vst",
+  "parent_doc_id": "wt_vst",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금반환지원 > 소개와 방법안내 > 방문접수안내",
+  "title": "방문접수안내",
+  "summary": "방문 접수 절차와 운영시간, 본사 주소를 안내한다.",
+  "source_url": "https://fins.kdic.or.kr/ir/aplygudn/MtrsVstRcptGudn/selectScrn.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "착오송금반환지원",
+    "소개와 방법안내",
+    "방문접수안내"
+  ],
+  "required": true,
+  "note": "예솜24 4.4 방문 신청",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:58+09:00",
+  "http_status": 200,
+  "raw_sha1": "fbbb9b671ca55ad5151dc9bac6f9ac519a8784f9",
+  "content_sha1": "8bbec30a0b17cde6a62971b3e358c4854d33ee3d",
+  "char_count": 714,
+  "table_count": 0,
+  "image_count": 5,
+  "attachments": [
+    {
+      "idx": 1,
+      "label": "HWP 신청서 다운로드",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aKBGpesQ6zYz3niIEhOkstmofBKi8Rl4AJGkE5DwEM+/Zo7JnKGyITTi2pk2zes5A==",
+      "enc_name": "nXSt084EYAk4T4YesCDLOivGXiLBTSa6hfOm9wilHZo=",
+      "file_name": "01_신청서양식.hwp",
+      "bytes": 81408,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 2,
+      "label": "PDF 신청서 다운로드",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aKBGpesQ6zYz3niIEhOkstTzqcEGILdLWW6hqKWNkRFzF3lZwWGzTQnmL4bl6XExQ==",
+      "enc_name": "nXSt084EYAk4T4YesCDLOs35KTL5gtf6OZoupkkvFGY=",
+      "file_name": "01_신청서양식.pdf",
+      "bytes": 269730,
+      "format": "pdf"
+    }
+  ],
+  "external_links": []
+}

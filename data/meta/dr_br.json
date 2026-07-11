@@ -1,0 +1,33 @@
+{
+  "page_id": "dr_br",
+  "parent_doc_id": "dr_br",
+  "business_function": "채무조정 안내",
+  "sub_category": "채무조정 재기지원 > 파산면책",
+  "title": "파산면책",
+  "summary": "법원을 통한 개인파산·면책 절차와 신청서 양식 입수처를 안내한다.",
+  "source_url": "https://www.kdic.or.kr/rb/lbltajmt/LbltAjmtSprtPsnBr/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "채무조정 재기지원",
+    "파산면책"
+  ],
+  "required": false,
+  "note": "법원 개인파산 절차",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:25:06+09:00",
+  "http_status": 200,
+  "raw_sha1": "f04fc29f7ed5323502a5892f4d8d5ed22bb69ff4",
+  "content_sha1": "eba2fdb591d868d389302d12a1a373f4991acd15",
+  "char_count": 3109,
+  "table_count": 0,
+  "image_count": 1,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "(링크)",
+      "url": "https://www.seoulbar.or.kr/site/lawyer/LawyerGaeInPaSanList.do"
+    }
+  ]
+}

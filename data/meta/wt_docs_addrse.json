@@ -1,0 +1,75 @@
+{
+  "page_id": "wt_docs_addrse",
+  "parent_doc_id": "wt_docs_addrse",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금반환지원 > 소개와 방법안내 > 구비서류안내 > 착오송금수취인",
+  "title": "구비서류안내 - 착오송금수취인",
+  "summary": "착오송금 수취인의 이의제기서와 이체수수료 환급신청서 등 서식과 구비서류를 안내한다.",
+  "source_url": "https://fins.kdic.or.kr/ir/aplygudn/MsdrAddrsePossDcmntGudn/selectScrn.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "착오송금반환지원",
+    "소개와 방법안내",
+    "구비서류안내",
+    "착오송금수취인"
+  ],
+  "required": true,
+  "note": "수취인 이의제기·이체수수료 환급 서식",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:54+09:00",
+  "http_status": 200,
+  "raw_sha1": "01379a47af8b3d436dd30a6c947816123f0d655b",
+  "content_sha1": "08313f9077859d7f8add657ff89d1bcc08ad9779",
+  "char_count": 689,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [
+    {
+      "idx": 0,
+      "label": "착오송금액 반환 요구에 대한 이의 제기 (착오송금 수취인)",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3QUSQhaAlwr1SVnk1pnnSUqxJSrWHATAcPiLkrXE0j/To0ufnRHmTj+Q0pTzOAtV8m5HBEGnvnntTu100BS1u+f1KIRbjf8rEiWvqPXYXlc/",
+      "enc_name": "o/da/qDDRIKmO0a7NWTtnAErJuV2NyYCDV3rWyHwq/2eowoHbBAdM7eSgNutp6NKQ+WYwocMOBL/QhiRi6xdnXMvzgwcfC4q2nnGwu1utD4=",
+      "file_name": "10_착오송금액반환요구에대한 이의제기서양식.hwp",
+      "bytes": 15360,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 1,
+      "label": "착오송금액 반환 요구에 대한 이의 제기 (착오송금 수취인)",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3QUSQhaAlwr1SVnk1pnnSUqxJSrWHATAcPiLkrXE0j/To0ufnRHmTj+Q0pTzOAtV8m5HBEGnvnntTu100BS1u+eJAxLEcDLi6+DGN0/JvY5Q",
+      "enc_name": "o/da/qDDRIKmO0a7NWTtnAErJuV2NyYCDV3rWyHwq/2eowoHbBAdM7eSgNutp6NK7GTl4b6x2BnvkNt0bT330+uIqGfstg3g0BQTGsk2aSo=",
+      "file_name": "10_착오송금액반환요구에대한 이의제기서양식.pdf",
+      "bytes": 80953,
+      "format": "pdf"
+    },
+    {
+      "idx": 2,
+      "label": "착오송금액 반환 관련 이체수수료 환급신청 (착오송금 수취인)",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3Z5APoenGByPhGKavSj7+FQEUO2UOcLHM9IT80D8Xp2XX11jFDeOsD/J4f+4uUtw7B4W8FrmKowtFNa8GgxsIcaV5WRCYIzAfYuAQhW1+zrgFi5MQEg0cOkk0zQD4JIDmg==",
+      "enc_name": "nsgJvkNncJTvpMEvnFKyFTaogfA3w97/99Gfs2VVJXCX7mn1AY8LxcF0T0ZZ+Wq5vypejk1T38KDpmVHEaOHiGdHyJ60Q8354vBpEdFGPuE=",
+      "file_name": "11_착오송금액반환관련 이체수수료환급신청서양식.hwp",
+      "bytes": 14848,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 3,
+      "label": "착오송금액 반환 관련 이체수수료 환급신청 (착오송금 수취인)",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3Z5APoenGByPhGKavSj7+FQEUO2UOcLHM9IT80D8Xp2XX11jFDeOsD/J4f+4uUtw7B4W8FrmKowtFNa8GgxsIcahndRMPRaoKyU9LNesUC71MnN6cj4ojr/Moy0Z+cEyug==",
+      "enc_name": "nsgJvkNncJTvpMEvnFKyFTaogfA3w97/99Gfs2VVJXCX7mn1AY8LxcF0T0ZZ+Wq5vypejk1T38KDpmVHEaOHiMDsJJRm+3u4gZjwNvgbDi8=",
+      "file_name": "11_착오송금액반환관련 이체수수료환급신청서양식.pdf",
+      "bytes": 81424,
+      "format": "pdf"
+    }
+  ],
+  "external_links": [
+    {
+      "text": "착오송금인",
+      "url": "https://fins.kdic.or.kr/ir/aplygudn/MsdrprPossDcmntGudn/selectScrn.do"
+    },
+    {
+      "text": "Adobe Reader 바로가기",
+      "url": "https://acrobat.adobe.com/kr/ko/"
+    }
+  ]
+}

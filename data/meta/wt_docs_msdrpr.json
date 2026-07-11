@@ -1,0 +1,291 @@
+{
+  "page_id": "wt_docs_msdrpr",
+  "parent_doc_id": "wt_docs_msdrpr",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금반환지원 > 소개와 방법안내 > 구비서류안내 > 착오송금인",
+  "title": "구비서류안내 - 착오송금인",
+  "summary": "착오송금인의 신청 유형별(본인·대리인, 개인·법인·미성년·군복무·해외거주) 구비서류를 표로 정리하고 신청서·위임장 등 서식을 제공한다.",
+  "source_url": "https://fins.kdic.or.kr/ir/aplygudn/MsdrprPossDcmntGudn/selectScrn.do",
+  "host": "fins.kdic.or.kr",
+  "breadcrumb": [
+    "착오송금반환지원",
+    "소개와 방법안내",
+    "구비서류안내",
+    "착오송금인"
+  ],
+  "required": true,
+  "note": "송금인 유형별 구비서류 + 서식 첨부",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:52+09:00",
+  "http_status": 200,
+  "raw_sha1": "4fa7e163dbb3c54d6596597c971f0c8268e06345",
+  "content_sha1": "5f353fc3fef2d4609df965a68ef18ac9bb555d11",
+  "char_count": 3635,
+  "table_count": 5,
+  "image_count": 0,
+  "attachments": [
+    {
+      "idx": 0,
+      "label": "본인",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aKBGpesQ6zYz3niIEhOkstmofBKi8Rl4AJGkE5DwEM+/Zo7JnKGyITTi2pk2zes5A==",
+      "enc_name": "nXSt084EYAk4T4YesCDLOivGXiLBTSa6hfOm9wilHZo=",
+      "file_name": "01_신청서양식.hwp",
+      "bytes": 81408,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 1,
+      "label": "본인",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aKBGpesQ6zYz3niIEhOkstTzqcEGILdLWW6hqKWNkRFzF3lZwWGzTQnmL4bl6XExQ==",
+      "enc_name": "nXSt084EYAk4T4YesCDLOs35KTL5gtf6OZoupkkvFGY=",
+      "file_name": "01_신청서양식.pdf",
+      "bytes": 269730,
+      "format": "pdf"
+    },
+    {
+      "idx": 2,
+      "label": "본인",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aj1gXUMMZP6+bxffBCjoIDkZXAzjtY05OoQTtCftlWzWQuHwT2jwiOqd3Vq7es039HrZmYLP28B9ThhOyJkLNc=",
+      "enc_name": "XLWUP1jSNysgHYwaaSCxhseX2pVIEyiqDzf7yvpGv7umpaCfRp4j/uj+DlDy40QbUyWhPFBCRBOePsbiKUVckw==",
+      "file_name": "02_금융거래정보 제공 요구(동의)서.hwp",
+      "bytes": 62976,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 3,
+      "label": "본인",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aj1gXUMMZP6+bxffBCjoIDkZXAzjtY05OoQTtCftlWzWQuHwT2jwiOqd3Vq7es035zF+UtB1Rg3fmci0URAja0=",
+      "enc_name": "XLWUP1jSNysgHYwaaSCxhseX2pVIEyiqDzf7yvpGv7so0sILLKITCKHlqui8NwJJJv8u0K53EMmTn9bSFEKymw==",
+      "file_name": "02_금융거래정보 제공 요구(동의)서.pdf",
+      "bytes": 64866,
+      "format": "pdf"
+    },
+    {
+      "idx": 4,
+      "label": "본인",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aKBGpesQ6zYz3niIEhOksuqavwklxTwYoUNKDqOuvZtX+fJhtfY4SYLZuJZknNsdA==",
+      "enc_name": "l0vJdda8vCP9SKiwfRUEoDShd5A7t7z1j86kTFEFEKc=",
+      "file_name": "01_신청서샘플_본인.pdf",
+      "bytes": 280314,
+      "format": "pdf"
+    },
+    {
+      "idx": 5,
+      "label": "채권양도 통지 위임장",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3Y6NCwfjipXBKGIEGBtIJmza/qoT2W31dviEKwoTXv/pMHJ76yCCTyj0Cet0eaCRW2SS9LIGhYiUOEFP6lVEVc4=",
+      "enc_name": "D9OkNAfvUoUPcGWaK9DFK4iYuElnRROvc4qc0BzcxIwUjQ9XYWmje3lSzR7fUSMK",
+      "file_name": "03_채권양도통지 위임장 양식.hwp",
+      "bytes": 66048,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 6,
+      "label": "채권양도 통지 위임장",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3Y6NCwfjipXBKGIEGBtIJmza/qoT2W31dviEKwoTXv/pMHJ76yCCTyj0Cet0eaCRWwv13ZjfB/Z1ppW8ycZd9x0=",
+      "enc_name": "D9OkNAfvUoUPcGWaK9DFK4iYuElnRROvc4qc0BzcxIxD8HxnPaPCsmaqj3YzHR4f",
+      "file_name": "03_채권양도통지 위임장 양식.pdf",
+      "bytes": 185151,
+      "format": "pdf"
+    },
+    {
+      "idx": 7,
+      "label": "대리인",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aKBGpesQ6zYz3niIEhOkstmofBKi8Rl4AJGkE5DwEM+/Zo7JnKGyITTi2pk2zes5A==",
+      "enc_name": "nXSt084EYAk4T4YesCDLOivGXiLBTSa6hfOm9wilHZo=",
+      "file_name": "01_신청서양식.hwp",
+      "bytes": 81408,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 8,
+      "label": "대리인",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aKBGpesQ6zYz3niIEhOkstTzqcEGILdLWW6hqKWNkRFzF3lZwWGzTQnmL4bl6XExQ==",
+      "enc_name": "nXSt084EYAk4T4YesCDLOs35KTL5gtf6OZoupkkvFGY=",
+      "file_name": "01_신청서양식.pdf",
+      "bytes": 269730,
+      "format": "pdf"
+    },
+    {
+      "idx": 9,
+      "label": "대리인",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aKBGpesQ6zYz3niIEhOksuXFCw/UGELjJG6HalhiZ2eaF3I2kX2ZpdhT8YoDQb6aw==",
+      "enc_name": "l0vJdda8vCP9SKiwfRUEoOznKRw+eqJYPqug96iw62qxQ3TpOtvFiZdatV1uew0a",
+      "file_name": "01_신청서샘플_대리인.pdf",
+      "bytes": 281797,
+      "format": "pdf"
+    },
+    {
+      "idx": 10,
+      "label": "착오송금인의 인감 날인된 금융 거래정보제공요구(동의)서 이체확인증 등 관련자료 송금계좌 정보 수취계좌 정보 (금융회사, 계좌번호 및 예금주) 송금일시(시간포함) 수수료 확인 가능한 자료",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aj1gXUMMZP6+bxffBCjoIDkZXAzjtY05OoQTtCftlWzWQuHwT2jwiOqd3Vq7es039HrZmYLP28B9ThhOyJkLNc=",
+      "enc_name": "XLWUP1jSNysgHYwaaSCxhseX2pVIEyiqDzf7yvpGv7umpaCfRp4j/uj+DlDy40QbUyWhPFBCRBOePsbiKUVckw==",
+      "file_name": "02_금융거래정보 제공 요구(동의)서.hwp",
+      "bytes": 62976,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 11,
+      "label": "착오송금인의 인감 날인된 금융 거래정보제공요구(동의)서 이체확인증 등 관련자료 송금계좌 정보 수취계좌 정보 (금융회사, 계좌번호 및 예금주) 송금일시(시간포함) 수수료 확인 가능한 자료",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3aj1gXUMMZP6+bxffBCjoIDkZXAzjtY05OoQTtCftlWzWQuHwT2jwiOqd3Vq7es035zF+UtB1Rg3fmci0URAja0=",
+      "enc_name": "XLWUP1jSNysgHYwaaSCxhseX2pVIEyiqDzf7yvpGv7so0sILLKITCKHlqui8NwJJJv8u0K53EMmTn9bSFEKymw==",
+      "file_name": "02_금융거래정보 제공 요구(동의)서.pdf",
+      "bytes": 64866,
+      "format": "pdf"
+    },
+    {
+      "idx": 12,
+      "label": "착오송금인의 인감 날인된 착오송금 반환지원 신청 등 위임장 스캔파일",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3eM6PP8wOHP8YFoHKcr+tAw0b+XDtiQ16viRKTb6Oa3PYr9Ou+trqUALF4rRjyV0VYh+gyNCYLkpmWB23eDenxEWzUonRPf7qD43ZxeSJLeS",
+      "enc_name": "2/KX5BRC6PAouEnHfREcK4xiIv9sTWJ8/s4gHK4Mf4yc0ZkOKawBd+N3XidFefVHuAcoPK93b+KXKEIDUk7Mng==",
+      "file_name": "04_착오송금반환지원 신청등위임장양식.hwp",
+      "bytes": 58880,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 13,
+      "label": "착오송금인의 인감 날인된 착오송금 반환지원 신청 등 위임장 스캔파일",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3eM6PP8wOHP8YFoHKcr+tAw0b+XDtiQ16viRKTb6Oa3PYr9Ou+trqUALF4rRjyV0VTI7vODkmiE3ygrzaDN+/kRFFFt+50xvc3fqsXc1rtSl",
+      "enc_name": "2/KX5BRC6PAouEnHfREcK4xiIv9sTWJ8/s4gHK4Mf4yc0ZkOKawBd+N3XidFefVH75wYk7jQwcyAmfQ7c5O74A==",
+      "file_name": "04_착오송금반환지원 신청등위임장양식.pdf",
+      "bytes": 145498,
+      "format": "pdf"
+    },
+    {
+      "idx": 14,
+      "label": "착오송금인의 인감 날인된 착오송금 반환지원 신청 등 위임장 스캔파일",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3Y6NCwfjipXBKGIEGBtIJmza/qoT2W31dviEKwoTXv/pMHJ76yCCTyj0Cet0eaCRW2SS9LIGhYiUOEFP6lVEVc4=",
+      "enc_name": "D9OkNAfvUoUPcGWaK9DFK4iYuElnRROvc4qc0BzcxIwUjQ9XYWmje3lSzR7fUSMK",
+      "file_name": "03_채권양도통지 위임장 양식.hwp",
+      "bytes": 66048,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 15,
+      "label": "착오송금인의 인감 날인된 착오송금 반환지원 신청 등 위임장 스캔파일",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3Y6NCwfjipXBKGIEGBtIJmza/qoT2W31dviEKwoTXv/pMHJ76yCCTyj0Cet0eaCRWwv13ZjfB/Z1ppW8ycZd9x0=",
+      "enc_name": "D9OkNAfvUoUPcGWaK9DFK4iYuElnRROvc4qc0BzcxIxD8HxnPaPCsmaqj3YzHR4f",
+      "file_name": "03_채권양도통지 위임장 양식.pdf",
+      "bytes": 185151,
+      "format": "pdf"
+    },
+    {
+      "idx": 16,
+      "label": "미성년자를 대리하는 경우 친권자 합의서 파일 업로드 친권자 혹은 후견인임을 증명하는 서류 (가족관계증명서 및 미성년자 기준 기본증명서(상세)등) ※ 미성년자의 대리는 친권자 또는 후견인만가능",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3U3rIs+vbKSOWuODeUZwsNVWDFGRJl8c9a8Gg+tZuFc6/ZlDfB8Jbcs7MWrNuxbebQ==",
+      "enc_name": "T8QOC1tUUUgetsK5cWRQ4MjQk6V1cMENwP4KgK+pDfs=",
+      "file_name": "05_친권합의서양식.hwp",
+      "bytes": 16384,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 17,
+      "label": "미성년자를 대리하는 경우 친권자 합의서 파일 업로드 친권자 혹은 후견인임을 증명하는 서류 (가족관계증명서 및 미성년자 기준 기본증명서(상세)등) ※ 미성년자의 대리는 친권자 또는 후견인만가능",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3U3rIs+vbKSOWuODeUZwsNVWDFGRJl8c9a8Gg+tZuFc64GvKc40hwoar8AqheyPFMg==",
+      "enc_name": "T8QOC1tUUUgetsK5cWRQ4APcfZEphqZSfL4D7mEWpLQ=",
+      "file_name": "05_친권합의서양식.pdf",
+      "bytes": 113622,
+      "format": "pdf"
+    },
+    {
+      "idx": 18,
+      "label": "착오송금 반환지원 신청 철회",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3ShTIYD79DikpTXjUNYHZo7UIAW93te3/W6SiXWOv6aCR4Vum28KcacrnO8XOYaTJQ==",
+      "enc_name": "wSJ103rRena664/Fjpo34/65p2JRxzQmIlWd69SUhdY=",
+      "file_name": "06_취소신청서양식.hwp",
+      "bytes": 14336,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 19,
+      "label": "착오송금 반환지원 신청 철회",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3ShTIYD79DikpTXjUNYHZo7UIAW93te3/W6SiXWOv6aCs2bDYsznZyaD0gp8DQfHcQ==",
+      "enc_name": "wSJ103rRena664/Fjpo343Tr4siCA7CTn+MgccHw1Fc=",
+      "file_name": "06_취소신청서양식.pdf",
+      "bytes": 67943,
+      "format": "pdf"
+    },
+    {
+      "idx": 20,
+      "label": "부당이득반환채권 매입계약 해제 신청",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3YQe90zl2/5z7lXeOvRYyHYUBnVOWEpYwZsrymEmleDt3UhIho7PjTkDYl2NJ7jYOTN1nN710aMucEZekDPyg24=",
+      "enc_name": "hBTwQFZQ6x/tDKD6xiZKgjwWLKdyj7Mhj+/KvPuVKf5RDBreqcMGFZ8flXnQQgvT",
+      "file_name": "07_매입계약해제신청서양식.hwp",
+      "bytes": 14336,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 21,
+      "label": "부당이득반환채권 매입계약 해제 신청",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3YQe90zl2/5z7lXeOvRYyHYUBnVOWEpYwZsrymEmleDtg+GFx47FCZv14AdjRxUtLSzYgC5oQmwx2MQ1jfMPe0Y=",
+      "enc_name": "hBTwQFZQ6x/tDKD6xiZKgjwWLKdyj7Mhj+/KvPuVKf6xeaP329gBRnQkmHYVci3d",
+      "file_name": "07_매입계약해제신청서양식.pdf",
+      "bytes": 79021,
+      "format": "pdf"
+    },
+    {
+      "idx": 22,
+      "label": "반환금 수령계좌 변경",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3Xvv+2caQ3YkXyfb1mOEB4UqcQpLPmlYW9nwleaFsNr3us6jjXV8E1dQYD+5Ek23iz1MJhPntb4FQqeF7lJlKpQ=",
+      "enc_name": "fzMju8uoXXDqhF0Rbr0ao3aNY7Ar2DO0VveP7GveLEPW4LGMxYH0h1qCuItfD/56",
+      "file_name": "08_수령계좌변경신청서양식.hwp",
+      "bytes": 15360,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 23,
+      "label": "반환금 수령계좌 변경",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3Xvv+2caQ3YkXyfb1mOEB4UqcQpLPmlYW9nwleaFsNr3LS5UkFxx0G8wO+/25npHSK/BSiKQfG6nC8OmJN5MA0E=",
+      "enc_name": "fzMju8uoXXDqhF0Rbr0ao3aNY7Ar2DO0VveP7GveLEOolYMIQbyQWpG9FzTXTMLg",
+      "file_name": "08_수령계좌변경신청서양식.pdf",
+      "bytes": 76220,
+      "format": "pdf"
+    },
+    {
+      "idx": 24,
+      "label": "대리인 변경",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3QEDBcKcQXEeQNSDgh3ZjiTNgXkmHm5TgHgcdMko1KsqVRC2dqQxZENiGX3ECHC7fw==",
+      "enc_name": "jRiixEAKoPpe1/PioMzlLrmHnFDQplSpuhCSoUajMnv0QWTZ0iEzpGT1qxoAMY53",
+      "file_name": "09_위임해지통지서양식.hwp",
+      "bytes": 36864,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 25,
+      "label": "대리인 변경",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3QEDBcKcQXEeQNSDgh3ZjiTNgXkmHm5TgHgcdMko1KsqMQtneL86+AnoltPEACpM7A==",
+      "enc_name": "jRiixEAKoPpe1/PioMzlLs0MI0uUi03efBbYW3ndQ7g4VCCaugFRbzpekvzXGJf1",
+      "file_name": "09_위임해지통지서양식.pdf",
+      "bytes": 100956,
+      "format": "pdf"
+    },
+    {
+      "idx": 26,
+      "label": "대리인 변경",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3eM6PP8wOHP8YFoHKcr+tAw0b+XDtiQ16viRKTb6Oa3PYr9Ou+trqUALF4rRjyV0VYh+gyNCYLkpmWB23eDenxEWzUonRPf7qD43ZxeSJLeS",
+      "enc_name": "2/KX5BRC6PAouEnHfREcK4xiIv9sTWJ8/s4gHK4Mf4yc0ZkOKawBd+N3XidFefVHuAcoPK93b+KXKEIDUk7Mng==",
+      "file_name": "04_착오송금반환지원 신청등위임장양식.hwp",
+      "bytes": 58880,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 27,
+      "label": "대리인 변경",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3eM6PP8wOHP8YFoHKcr+tAw0b+XDtiQ16viRKTb6Oa3PYr9Ou+trqUALF4rRjyV0VTI7vODkmiE3ygrzaDN+/kRFFFt+50xvc3fqsXc1rtSl",
+      "enc_name": "2/KX5BRC6PAouEnHfREcK4xiIv9sTWJ8/s4gHK4Mf4yc0ZkOKawBd+N3XidFefVH75wYk7jQwcyAmfQ7c5O74A==",
+      "file_name": "04_착오송금반환지원 신청등위임장양식.pdf",
+      "bytes": 145498,
+      "format": "pdf"
+    }
+  ],
+  "external_links": [
+    {
+      "text": "착오송금수취인",
+      "url": "https://fins.kdic.or.kr/ir/aplygudn/MsdrAddrsePossDcmntGudn/selectScrn.do"
+    },
+    {
+      "text": "Adobe Reader 바로가기",
+      "url": "https://acrobat.adobe.com/kr/ko/"
+    }
+  ]
+}

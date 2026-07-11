@@ -1,0 +1,30 @@
+{
+  "page_id": "dp_ovrs",
+  "parent_doc_id": "dp_ovrs",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 예금자보호한도(해외)",
+  "title": "예금자보호한도(해외)",
+  "summary": "한국·미국·캐나다·일본·영국·독일의 예금보호한도와 1인당 GDP 대비 배율을 비교한 표. 기준시점과 출처(IMF)가 명시돼 있다.",
+  "source_url": "https://www.kdic.or.kr/di/bzpblnt/selectPbcrPblntProtLmtsOvrs.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "예금보험공사",
+    "경영공시",
+    "자체공시",
+    "예금자보호제도(일반)",
+    "예금자보호한도(해외)"
+  ],
+  "required": false,
+  "note": "해외 비교 자료",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-11T23:24:43+09:00",
+  "http_status": 200,
+  "raw_sha1": "45435661c095d739a7e29c0f47a9940c7b656b69",
+  "content_sha1": "6485f067ee2ef4c468898304cfd6845071dddcf7",
+  "char_count": 458,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

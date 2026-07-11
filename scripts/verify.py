@@ -116,10 +116,14 @@ def main():
         check("평가셋 존재", False, "testset.jsonl 없음 — testset_build.py 실행 필요")
 
     print("\n== 원본 콘텐츠 품질 (파서 문제 아님) ==")
+    # '예금보호한도' 를 말하는 페이지에서만 본다 — 은닉재산 포상금 같은 무관한 금액은 제외
+    LIMIT_CTX = re.compile(r"보호한도|예금보호|보호됩니다|보호받")
     amounts = {}
     for pid, m in metas.items():
         t = (DATA / "text" / f"{pid}.txt").read_text(encoding="utf-8")
-        found = set(re.findall(r"\d+천만원|\d+억원", t))
+        if not LIMIT_CTX.search(t):
+            continue
+        found = {a for a in re.findall(r"\d+천만원|\d+억원", t) if a in ("5천만원", "1억원")}
         if found:
             amounts[pid] = sorted(found)
     limits = {a for v in amounts.values() for a in v}
