@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 from inventory import PAGES
@@ -79,18 +80,22 @@ def main():
             if "file_name" not in a:
                 check(f"{pid} 첨부 다운로드 누락", False, str(a["idx"]))
     att_files = list((DATA / "attachments").rglob("*")) if (DATA / "attachments").exists() else []
-    n_att = sum(len(m["attachments"]) for m in metas.values())
-    check("첨부 파일 실제 저장", len([f for f in att_files if f.is_file()]) == n_att, f"{n_att}개")
+    n_link = sum(len(m["attachments"]) for m in metas.values())
+    # 같은 서식이 표의 여러 행에서 링크될 수 있다 → 기대 파일 수는 '유니크 파일명' 기준
+    n_file = sum(
+        len({a["file_name"] for a in m["attachments"] if "file_name" in a}) for m in metas.values()
+    )
+    check("첨부 파일 실제 저장", len([f for f in att_files if f.is_file()]) == n_file,
+          f"{n_file}개 (첨부 링크 {n_link}개)")
     n_att_text = len(list((DATA / "att_text").rglob("*.md"))) if (DATA / "att_text").exists() else 0
     # 기대 추출 수 = 서식(base 이름) 단위 유니크 수. 같은 서식이 HWP·PDF 로 중복 제공되면 1개만 추출된다.
-    import unicodedata
     expected_att_text = sum(
         len({unicodedata.normalize("NFC", Path(a["file_name"]).stem)
              for a in m["attachments"] if "file_name" in a})
         for m in metas.values()
     )
     check("첨부 텍스트 추출(서식 단위 중복제거 후)", n_att_text == expected_att_text,
-          f"{n_att_text}/{expected_att_text} (다운로드 {n_att}개)")
+          f"{n_att_text}/{expected_att_text} (파일 {n_file}개)")
 
     print("\n== 평가셋 ==")
     ts_path = DATA / "testset.jsonl"

@@ -41,9 +41,21 @@ def resolve(path):
 
 
 def source_text(path):
+    """근거 대조용 원문. .jsonl 은 JSON 이스케이프 상태라 파싱해서 값만 이어붙인다
+    (그냥 파일 문자열로 대조하면 답변에 큰따옴표가 있을 때 \\" 때문에 매칭이 깨진다)."""
     if path not in _cache:
         p = resolve(path)
-        _cache[path] = norm(p.read_text(encoding="utf-8")) if p.exists() else None
+        if not p.exists():
+            _cache[path] = None
+        elif p.suffix == ".jsonl":
+            vals = []
+            for line in p.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    vals += [str(v) for v in r.values() if isinstance(v, str)]
+            _cache[path] = norm(" \n ".join(vals))
+        else:
+            _cache[path] = norm(p.read_text(encoding="utf-8"))
     return _cache[path]
 
 

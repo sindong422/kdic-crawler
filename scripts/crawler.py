@@ -67,7 +67,7 @@ def table_to_md(table):
     for tr in table.select("tr"):
         cells = []
         for c in tr.find_all(["th", "td"], recursive=False):
-            # ponytail: colspan 만 펼친다. rowspan 은 이 사이트 표에 없어 무시.
+            # colspan 만 펼친다. rowspan 은 이 사이트 표에 없어 무시.
             span = int(c.get("colspan", 1) or 1)
             cells.extend([_cell(c)] * span)
         if cells:
@@ -99,7 +99,7 @@ def collapse(text):
     """공백 정리 + 레이아웃 마커 제거 + 헤더/푸터 크롬 정확일치 제거."""
     kept = []
     for raw in text.split("\n"):
-        line = re.sub(r"[ \t ]+", " ", raw).strip()
+        line = re.sub(r"[ \t\xa0]+", " ", raw).strip()
         if not line:
             kept.append("")
             continue

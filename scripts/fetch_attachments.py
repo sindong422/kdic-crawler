@@ -64,8 +64,18 @@ def main():
         s = requests.Session()
         s.get(meta["source_url"], headers=HEADERS, timeout=30)  # 세션 쿠키 확보
 
+        # 같은 서식이 표의 여러 행에서 링크되는 페이지가 있다(구비서류 안내 등).
+        # 같은 토큰은 한 번만 받고 나머지 항목엔 결과만 복사한다 — 중복 다운로드 방지.
+        done = {}
         for att in atts:
             total += 1
+            key = (att["enc_path"], att["enc_name"])
+            if key in done:
+                att.update(done[key])
+                ok += 1
+                print(f"  == {meta['page_id']}[{att['idx']:>2}] 중복 링크 — 재사용        {done[key]['file_name']}")
+                continue
+
             url = f"https://{host}{ENDPOINT[host]}"
             r = s.post(
                 url,
@@ -79,15 +89,15 @@ def main():
                 print(f"  !! {meta['page_id']}[{att['idx']}] status={r.status_code} bytes={len(r.content)} {kind}")
                 continue
             (outdir / fname).write_bytes(r.content)
-            att["file_name"] = fname
-            att["bytes"] = len(r.content)
-            att["format"] = kind
+            info = {"file_name": fname, "bytes": len(r.content), "format": kind}
+            att.update(info)
+            done[key] = info
             ok += 1
             print(f"  OK {meta['page_id']}[{att['idx']:>2}] {len(r.content):>8,}B {kind:<18} {fname}")
             time.sleep(0.5)
 
         mp.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n첨부 {ok}/{total} 다운로드 (매직넘버 검증 통과)")
+    print(f"\n첨부 링크 {ok}/{total} 처리 (매직넘버 검증 통과, 중복 링크는 재사용)")
 
 
 if __name__ == "__main__":
