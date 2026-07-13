@@ -205,7 +205,8 @@ def ask(retr, question, top_k=5, mode="hybrid", use_llm=True, force_role=None, u
             "answer": text, "citations": citations, "caveats": caveats,
             "complaint_guide": complaint,
             "chunks": [{"chunk_id": c["chunk_id"], "score": s, "source_type": c["source_type"],
-                        "page_id": c["parent_doc_id"], "text": c["text"]} for s, c in hits]}
+                        "page_id": c["parent_doc_id"], "title": c["title"],
+                        "unit_title": c.get("unit_title", ""), "text": c["text"]} for s, c in hits]}
 
 
 def _extractive(question, hits, role_note):

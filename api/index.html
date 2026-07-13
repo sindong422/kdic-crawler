@@ -40,7 +40,7 @@
   details { margin-top:12px; font-size:13px; }
   summary { cursor:pointer; color:var(--muted); }
   .chunk { border-top:1px solid var(--line); padding:8px 0; }
-  .chunk .h { font-family:ui-monospace,monospace; font-size:11.5px; color:var(--muted); }
+  .chunk .h { font-size:12.5px; font-weight:600; color:var(--muted); }
   .chunk p { margin:4px 0 0; white-space:pre-wrap; max-height:8em; overflow:auto; }
   footer { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px; }
   .bar { max-width:780px; margin:0 auto; display:flex; gap:8px; }
@@ -74,6 +74,17 @@ const EXAMPLES = [
   "은닉재산 신고하면 포상금 얼마나 받나요?",
 ];
 const CAVEAT_LABEL = { stt: "자동 인식 자막 주의", time: "시점 주의", asof: "데이터 기준일" };
+const SRC_LABEL = { page: "본문", attachment: "첨부 서식", faq: "FAQ", record: "조회 데이터",
+                    guide: "안내", page_intro: "안내문", video_transcript: "영상 자막" };
+
+// 근거 텍스트 표시용 정리 — 원문 데이터는 그대로, 화면에서만 다듬는다.
+// 빈 표 행(| | | |)·표 구분선(|---|)을 지우고, 마크다운 헤딩 기호를 뗀다.
+function tidy(t) {
+  return t.split("\n")
+    .filter(l => !(l.includes("|") && /^[\s|:\-]+$/.test(l)))
+    .map(l => l.replace(/^#{1,4}\s*/, "").replace(/\|(\s*\|)+/g, "|"))
+    .join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 const log = document.getElementById("log");
 const qi = document.getElementById("q");
 const send = document.getElementById("send");
@@ -180,8 +191,8 @@ function render(d) {
   if ((d.chunks || []).length) {
     h += `<details><summary>검색된 근거 보기 (${d.chunks.length}건)</summary>` +
       d.chunks.map(c => `<div class="chunk">
-        <div class="h">${esc(c.chunk_id)} · score ${c.score.toFixed(4)} · ${esc(c.source_type)}</div>
-        <p>${esc(c.text)}</p></div>`).join("") + `</details>`;
+        <div class="h" title="${esc(c.chunk_id)} · score ${c.score.toFixed(4)}">${esc(SRC_LABEL[c.source_type] || c.source_type)} · ${esc(c.title)}${c.unit_title && c.unit_title !== c.title ? " — " + esc(c.unit_title) : ""}</div>
+        <p>${esc(tidy(c.text))}</p></div>`).join("") + `</details>`;
   }
   return h;
 }
