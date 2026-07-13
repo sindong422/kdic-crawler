@@ -16,6 +16,7 @@
 """
 import ast
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -48,6 +49,16 @@ PAGE_DIRS = ["att_text", "attachments"]
 
 def _now():
     return datetime.now().strftime("%Y%m%d_%H%M%S")
+
+
+# page_id·백업 stamp 는 파일 경로에 그대로 들어간다. "../" 가 섞이면 backup/ 밖을
+# 읽거나 data/ 밖을 지우는 경로 탐색이 되므로, 경로를 만들기 전에 형식부터 막는다.
+_SAFE_ID = re.compile(r"^[A-Za-z0-9_-]+$")
+
+
+def _check_id(value: str, kind: str = "page_id") -> None:
+    if not _SAFE_ID.fullmatch(value or ""):
+        raise ValueError(f"잘못된 {kind}: {value!r} (영숫자·_·- 만 허용)")
 
 
 # ------------------------------------------------------------------ 인벤토리 (ast 수술)
@@ -85,6 +96,7 @@ def _lit(v: Any) -> str:
 
 def inv_add(entry: Dict[str, Any], inv: Path = INVENTORY) -> None:
     """PAGES 의 닫는 대괄호 바로 앞에 항목을 끼워 넣는다."""
+    _check_id(entry["id"])
     if any(e["id"] == entry["id"] for e in inv_entries(inv)):
         raise ValueError(f"이미 인벤토리에 있는 page_id: {entry['id']}")
     src = inv_source(inv)
@@ -182,6 +194,7 @@ def backup(page_id: Optional[str] = None, data: Path = DATA,
 def restore(stamp: str, data: Path = DATA, collection: str = "main",
             inv: Path = INVENTORY) -> Dict[str, Any]:
     """backup(<stamp>) 을 되돌린다."""
+    _check_id(stamp, "stamp")
     src = (data / "backup") / stamp
     if not src.exists():
         raise ValueError(f"백업 없음: {stamp}")
@@ -240,6 +253,7 @@ def delete_page(page_id: str, data: Path = DATA, collection: str = "main",
       인벤토리를 남기면      → 다음 crawler 실행이 되살리고, verify 가 FAIL 한다
     끝나고 len(store) == chunks.jsonl 행수 를 실제로 확인해서 돌려준다.
     """
+    _check_id(page_id)
     metas = {p.stem for p in (data / "meta").glob("*.json")}
     known = {e["id"] for e in inv_entries(inv)}
     if page_id not in metas and page_id not in known:
