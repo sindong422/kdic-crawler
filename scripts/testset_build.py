@@ -50,9 +50,15 @@ def source_text(path):
         elif p.suffix == ".jsonl":
             vals = []
             for line in p.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    r = json.loads(line)
-                    vals += [str(v) for v in r.values() if isinstance(v, str)]
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                vals += [str(v) for v in r.values() if isinstance(v, str)]
+                # 동적 조회표(data/dyn/*.jsonl)는 chunker 가 "키: 값" 줄로 렌더한다.
+                # 원문 대조도 '청크에 실제로 실리는 그 형태' 로 해야 한다 —
+                # data/text 의 파이프 표 문자열로 근거를 쓰면 원문엔 있어도 청크엔 없다(실측).
+                if isinstance(r.get("fields"), dict):
+                    vals.append("\n".join(f"{k}: {v}" for k, v in r["fields"].items() if v))
             _cache[path] = norm(" \n ".join(vals))
         else:
             _cache[path] = norm(p.read_text(encoding="utf-8"))

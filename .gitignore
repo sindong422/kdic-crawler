@@ -219,3 +219,11 @@ __marimo__/
 
 # venv
 .venv/
+
+# ---- KDIC 파이프라인 ----
+# 원본 HTML·첨부 원본은 커밋하지 않는다 (용량 + 첨부 서식에 예시 개인정보가 있다).
+# 필요하면 crawler.py / fetch_attachments.py 로 다시 받으면 된다.
+data/raw_html/
+data/attachments/
+# 판본 흔들림 증거. 로컬 진단용
+data/variants/

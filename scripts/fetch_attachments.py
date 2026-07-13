@@ -7,6 +7,7 @@ gfn_downloadFile(encAtchFilePathNm, encOrgnlFileNm) 를 dev_pjm.js 에서 역해
 세션 쿠키가 필요하므로 원 페이지를 먼저 GET 한다.
 """
 import json
+import sys
 import re
 import time
 import unicodedata
@@ -50,7 +51,11 @@ def filename_from(resp, fallback):
 
 
 def main():
-    metas = sorted((DATA / "meta").glob("*.json"))
+    # 페이지를 지정하면 그것만 처리한다.
+    # 없으면 한 페이지를 갱신할 때도 전 페이지 첨부를 다시 내려받는다(실전프로젝트3에서 발견).
+    ids = set(sys.argv[1:])
+    metas = [p for p in sorted((DATA / "meta").glob("*.json"))
+             if not ids or p.stem in ids]
     total = ok = 0
     for mp in metas:
         meta = json.loads(mp.read_text(encoding="utf-8"))

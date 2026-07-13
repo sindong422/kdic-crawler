@@ -1,0 +1,35 @@
+{
+  "page_id": "dp_prdct_srch",
+  "parent_doc_id": "dp_prdct_srch",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 보호대상 > 금융상품 > 보호대상금융상품검색",
+  "title": "보호대상금융상품검색",
+  "summary": "부보금융회사별 보호금융상품 목록을 금융권역(은행·종금·보험·저축은행·신협)·회사명·상품명으로 검색하는 화면이다. 목록은 금융회사가 제출한 보호금융상품등록부를 바탕으로 작성돼 착오·오류가 있을 수 있고 기준일 이후 신규 판매 상품은 검색되지 않을 수 있다. 정부·지자체·한국은행·금융감독원·예금보험공사·부보금융회사가 가입한 상품과 법인 보험계약은 비보호이며, 변액보험은 최저보증 보험금·특약만 보호(사고보험금 별도), 확정급여형(DB) 퇴직연금 편입 상품은 비보호라고 명시한다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystProtTrgtPrdctSrchList.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "보호대상",
+    "금융상품",
+    "보호대상금융상품검색"
+  ],
+  "required": true,
+  "note": "'내 상품이 보호되나요' 조회 화면. 개요(dp_prdct)만으론 개별 상품 질의에 못 답한다",
+  "content_type": "search_ui",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:53:47+09:00",
+  "http_status": 200,
+  "raw_sha1": "cfe6af54eee166f2518e964692088a8999eb9a3f",
+  "content_sha1": "4c1cd2eea0cbcd106ebf5d848119b09181ff43d3",
+  "char_count": 1220,
+  "table_count": 2,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "#ARTCLNKGADDR",
+      "url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystProtTrgtPrdctSrchList.do#ARTCLNKGADDR"
+    }
+  ]
+}

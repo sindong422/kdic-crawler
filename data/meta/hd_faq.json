@@ -1,0 +1,35 @@
+{
+  "page_id": "hd_faq",
+  "parent_doc_id": "hd_faq",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 은닉재산신고 > FAQ",
+  "title": "은닉재산 신고 FAQ",
+  "summary": "은닉재산 신고에 관한 12개 문답을 담는다. 부실관련자·은닉재산의 정의(본인 명의 국내 부동산은 은닉재산이 아님), 처리 3단계(신고접수→조사 및 회수→포상금 지급, 최고 30억원), 실명확인 때문에 전화신고는 불가(상담만 가능), 금액과 무관하게 신고 가능, 중복신고 반려, 재외국민·외국인 신고 가능, 익명·가명 신고는 가능하나 포상금 미지급을 설명한다. 포상금 지급기준표(회수기여금액 5억원 이하 20%, 5억~20억원 1억원+초과액 15%, 20억~100억원 3.25억원+초과액 10%, 100억원 초과 11.25억원+초과액 5%)와 포상 제외 사유, 상담전화 1588-0037·02-758-0102~4를 포함한다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndCncmDclrFaq/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실관련자 은닉재산신고",
+    "FAQ"
+  ],
+  "required": true,
+  "note": "은닉재산 신고 질문의 상당수가 여기 있다",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:05+09:00",
+  "http_status": 200,
+  "raw_sha1": "a6a4aa6ca73bb0dc361986c274932981b11b075c",
+  "content_sha1": "fa66763c7804b8c2a7de49a7578a2e0a25545ba8",
+  "char_count": 2792,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "http://www.kdic.or.kr",
+      "url": "https://www.kdic.or.kr"
+    }
+  ]
+}

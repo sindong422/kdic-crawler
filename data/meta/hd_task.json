@@ -1,0 +1,30 @@
+{
+  "page_id": "hd_task",
+  "parent_doc_id": "hd_task",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 책임추궁 > 부실책임조사 업무안내",
+  "title": "부실책임조사 업무안내",
+  "summary": "부실책임조사의 근거(예금자보호법 제21조의2)·목적·대상(부실관련자와 배우자·직계존비속 등 이해관계인)을 밝히고, 손해배상청구 관련 법령(상법 제399조·제401조의2·제414조, 민법 제390조·제681조·제750조·제756조제3항)과 조사 대상행위 판단기준(고의·과실에 의한 위법·위규행위와 금융회사 손실 사이에 상당한 인과관계가 있는 경우로 한정하되 투자·심사·경영판단상 재량행위는 제외)을 제시한다. 부실금융회사와 부실채무기업으로 나눈 조사·심의 단계별 절차도(예비조사·본조사·조사보고서·부실책임심의·손해배상청구·검찰 수사의뢰)와 예금자보호법 제21조의2, 시행령 제12조의4 조문을 싣는다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndIvsfalTaskGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실관련자 책임추궁",
+    "부실책임조사 업무안내"
+  ],
+  "required": true,
+  "note": "조사 절차 전반",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:15+09:00",
+  "http_status": 200,
+  "raw_sha1": "923f75b2ce015b0cad35b891c6d0e763c72e6b3a",
+  "content_sha1": "a47f2adc7bd3e1a0192a18d2de5f4786bc0c1a3a",
+  "char_count": 4375,
+  "table_count": 0,
+  "image_count": 2,
+  "attachments": [],
+  "external_links": []
+}

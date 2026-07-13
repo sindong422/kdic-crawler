@@ -1,0 +1,30 @@
+{
+  "page_id": "hd_objc_use",
+  "parent_doc_id": "hd_objc_use",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 소명 및 이의제기 > 이용안내",
+  "title": "소명 및 이의제기 이용안내",
+  "summary": "예금자보호법 제21조의2 제1항에 따른 부실책임조사와 관련해 의견을 접수하는 창구의 이용 방법을 안내한다. 조사결과와 다른 새로운 증거·자료가 있으면 증빙자료를 첨부해 소명 또는 이의제기를 할 수 있고, 등록폼에 신청 내용과 E-mail·연락처를 입력한 뒤 진행상황 조회 시 비밀유지를 위한 소명인 비밀번호를 설정하며 증거서류는 첨부파일로 등록한다. 소명신청과 이의제기신청 링크를 제공한다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndIvsfalLawsPrtsUtztnGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "소명 및 이의제기",
+    "이용안내"
+  ],
+  "required": false,
+  "note": "이의제기 이용 방법",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:22+09:00",
+  "http_status": 200,
+  "raw_sha1": "7b131678ac129e8a36e2788657d61d71f7ae72d2",
+  "content_sha1": "0318fb8a21812c018e8b98bc38adfd36fdb89c75",
+  "char_count": 1497,
+  "table_count": 0,
+  "image_count": 1,
+  "attachments": [],
+  "external_links": []
+}

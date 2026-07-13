@@ -10,6 +10,7 @@ import copy
 import hashlib
 import json
 import re
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -67,19 +68,59 @@ def _cell(td):
     return re.sub(r"\s+", " ", td.get_text(" ", strip=True)).replace("|", "\\|")
 
 
+# JS 가 채우는 빈 결과표의 셀 값. 크롤 시점엔 껍데기라 그대로 두면 거짓이 된다.
+# 실측: 은닉재산 포상금 자동계산기(hd_dclr) 가 "| 100% | 0 | 0 | 0 |" 10행을 그대로 뱉어
+#      챗봇이 "포상금 0원" 이라고 답할 수 있었다.
+PLACEHOLDER_CELL = {"", "0", "-", "0원"}
+
+
+def _is_shell_table(body):
+    """JS 가 채우기 전의 '빈 껍데기 표' 인가. body = [(원본 셀, 펼친 셀)] 데이터 행들.
+
+    행 단위로는 못 잡는다: 계산기 행은 '| 100% | 0 | 0 | 0 |' 처럼 첫 칸이 라벨이라
+    '전부 0' 규칙에 안 걸린다. 그래서 표 전체를 보되, '라벨+값' 행(원본 셀 2개 이상)만 센다 —
+    '예상실회수금액을 입력해주세요.' 같은 전체폭 병합 안내 행(원본 셀 1개)까지 값으로 세면
+    껍데기가 껍데기로 안 보인다(실측).
+    """
+    vals = [c.strip() for raw, cells in body if len(raw) > 1 for c in cells[1:]]
+    return bool(vals) and all(v in PLACEHOLDER_CELL for v in vals)
+
+
+def _is_placeholder_row(raw):
+    """같은 안내문이 여러 칸에 복사된 행 ('예상실회수금액을 입력해주세요.' × 4칸).
+
+    반드시 colspan 을 펼치기 '전' 의 원본 셀로 판정해야 한다.
+    펼친 뒤에 보면 <td colspan=4> 짜리 병합 셀 하나가 '같은 값 4개' 로 보여
+    멀쩡한 안내 행을 지운다(실측: dp_protlmts 의 계약이전 안내 행이 통째로 날아갔다).
+    """
+    v = [c.strip() for c in raw]
+    return len(v) > 1 and len(set(v)) == 1
+
+
 def table_to_md(table):
-    """<table> 을 마크다운 파이프 표로. 열 구조를 보존하는 게 목적."""
-    rows = []
+    """<table> 을 마크다운 파이프 표로. 열 구조를 보존하는 게 목적.
+
+    JS 로 채워지는 결과표는 크롤 시점에 빈 껍데기다. 그 껍데기를 그대로 실으면
+    챗봇이 '0원' 같은 없는 사실을 근거로 삼는다 → 빈 행은 버리고,
+    남는 데이터 행이 없으면 표 자체를 버린다(헤딩과 [계산하기] 버튼은 본문에 남는다).
+    """
+    rows = []            # [(원본 셀, colspan 펼친 셀)]
     for tr in table.select("tr"):
-        cells = []
+        raw, cells = [], []
         for c in tr.find_all(["th", "td"], recursive=False):
             # colspan 만 펼친다. rowspan 은 이 사이트 표에 없어 무시.
             span = int(c.get("colspan", 1) or 1)
+            raw.append(_cell(c))
             cells.extend([_cell(c)] * span)
         if cells:
-            rows.append(cells)
+            rows.append((raw, cells))
     if not rows:
         return ""
+    head = rows[0][1]
+    body = [(raw, cells) for raw, cells in rows[1:] if not _is_placeholder_row(raw)]
+    if len(rows) > 1 and (not body or _is_shell_table(body)):   # 값이 하나도 없는 표 → 버린다
+        return ""
+    rows = [head] + [cells for _, cells in body]
     width = max(len(r) for r in rows)
     rows = [r + [""] * (width - len(r)) for r in rows]
     out = ["| " + " | ".join(rows[0]) + " |", "|" + "---|" * width]
@@ -252,25 +293,100 @@ def classify(body):
 
 
 # ---------------------------------------------------------------------- 크롤
+class PageGone(Exception):
+    """사이트에서 페이지가 사라졌다 (삭제/이동)."""
+
+
+class PageBroken(Exception):
+    """페이지는 있는데 본문 컨테이너를 못 찾았다. 레이아웃 변경일 수도, 삭제일 수도 있다."""
+
+
+# 이 사이트는 없는 페이지에 404 를 안 준다. **HTTP 200 + '오류' 제목**을 준다(soft 404, 실측).
+#   존재하지 않는 www URL  → 200, <title>오류 | KDIC 예금보험공사</title>, div.contents 없음
+#   완전히 엉뚱한 경로      → 404
+# 그래서 상태코드만 보면 '삭제된 페이지' 를 영원히 못 잡는다.
+SOFT_404_TITLE = re.compile(r"^\s*오류\s*\|")
+
+
 def render(page, session):
     """페이지를 받아 (응답, soup, body, 본문텍스트) 반환. 저장은 하지 않는다.
 
     update_pipeline 의 변경 감지도 이 함수를 써야 크롤과 동일한 텍스트를 비교하게 된다.
-    본문 컨테이너는 기본 div.contents (KDIC 두 사이트 공통, 6개 업무 37페이지 실측).
+    본문 컨테이너는 기본 div.contents (KDIC 두 사이트 공통, 실측).
     구조가 다른 페이지는 인벤토리 항목에 "body_selector" 를 넣어 페이지 단위로 바꿀 수 있다.
+
+    예외를 두 가지로 나눈다 — 갱신 감지가 '삭제' 와 '레이아웃 변경' 을 구분해야 하기 때문이다.
+      PageGone   확실히 사라졌다 (404/410 또는 soft 404)
+      PageBroken 있긴 한데 본문을 못 찾았다 → 사람이 봐야 한다 (자동 삭제하면 안 된다)
     """
     selector = page.get("body_selector", "div.contents")
     r = session.get(page["url"], headers=HEADERS, timeout=30)
+    if r.status_code in (404, 410):
+        raise PageGone(f"{page['id']}: HTTP {r.status_code} — 페이지가 사라졌습니다")
     r.raise_for_status()
     r.encoding = "utf-8"
     soup = BeautifulSoup(r.text, "lxml")
+
+    title = soup.title.get_text() if soup.title else ""
+    if SOFT_404_TITLE.match(title):
+        raise PageGone(f"{page['id']}: 오류 페이지가 반환됨 (soft 404) — 페이지가 사라졌습니다")
+
     body = soup.select_one(selector)
     if body is None:
-        raise RuntimeError(
-            f"{page['id']}: 본문 컨테이너({selector}) 없음 — "
-            f"probe_structure.py {page['id']} 로 후보를 확인하고 인벤토리에 body_selector 를 지정하세요"
+        raise PageBroken(
+            f"{page['id']}: 본문 컨테이너({selector}) 없음. 레이아웃이 바뀌었거나 페이지가 사라졌습니다 — "
+            f"probe_structure.py {page['id']} 로 확인하세요"
         )
     return r, soup, body, collapse(node_to_text(body, page["url"]))
+
+
+VARIANT_TRIES = 5      # 판본이 갈릴 때 몇 번까지 다시 받아보나
+
+
+def render_stable(page, session):
+    """판본이 흔들리는 페이지를 안전하게 받는다.
+
+    이 사이트는 같은 URL 로 서로 다른 판본을 준다(실측). dp_protlmts 는 12회 중 3회가
+    갱신 전 각주("5천만원 이하 예금자는 …")를 달고 온다. 한 번만 받고 저장하면
+    운에 따라 '틀린 예금보호한도' 가 코퍼스에 들어간다 — 챗봇이 그걸 근거로 답한다.
+
+    그래서 항상 새 세션으로 한 번 더 받아 대조한다(+1 요청). 갈리면:
+      - 인벤토리에 expect(반드시 들어 있어야 할 문자열)가 있으면 → 그 판본만 채택
+      - 없으면 → 멈춘다. 어느 쪽이 맞는지는 기계가 정할 일이 아니다(사람이 원본을 봐야 한다).
+    다수결로 정하지 않는 이유: 옛 캐시 노드가 다수일 수도 있다. 다수 = 정답이 아니다.
+    """
+    r, soup, body, text = render(page, session)
+    r2, soup2, body2, text2 = render(page, requests.Session())      # 새 세션으로 재확인
+    if text == text2:
+        return r, soup, body, text
+
+    seen = {text: (r, soup, body), text2: (r2, soup2, body2)}
+    expect = page.get("expect")
+    for _ in range(VARIANT_TRIES - 2):
+        if expect and any(expect in t for t in seen):
+            break
+        time.sleep(DELAY_SEC)
+        rn, sn, bn, tn = render(page, requests.Session())
+        seen.setdefault(tn, (rn, sn, bn))
+
+    (DATA / "variants").mkdir(parents=True, exist_ok=True)          # 사람이 볼 수 있게 전부 남긴다
+    for t in seen:
+        (DATA / "variants" / f"{page['id']}_{sha1(t)[:8]}.txt").write_text(t, encoding="utf-8")
+
+    if not expect:
+        raise RuntimeError(
+            f"{page['id']}: 서버가 판본 {len(seen)}종을 서빙합니다 — 어느 쪽이 맞는지 자동으로 정할 수 없습니다.\n"
+            f"  data/variants/{page['id']}_*.txt 를 열어 diff 로 비교하고, 맞는 판본에만 있는 문자열을\n"
+            f"  인벤토리 항목에 \"expect\": \"...\" 로 넣어 주세요 (판정 근거는 주석으로 남기세요)."
+        )
+    for t, (rr, ss, bb) in seen.items():
+        if expect in t:
+            print(f"      판본 {len(seen)}종 관측 → expect 로 채택 ({sha1(t)[:8]})")
+            return rr, ss, bb, t
+    raise RuntimeError(
+        f"{page['id']}: {VARIANT_TRIES}회 받았는데 expect(\"{expect}\")가 든 판본이 한 번도 안 왔습니다.\n"
+        f"  원본이 실제로 바뀌었을 수 있습니다. data/variants/{page['id']}_*.txt 확인 후 expect 를 갱신하세요."
+    )
 
 
 def crawl(page, session, force=False):
@@ -278,7 +394,7 @@ def crawl(page, session, force=False):
     if meta_path.exists() and not force:
         return "skip"
 
-    r, soup, body, text = render(page, session)
+    r, soup, body, text = render_stable(page, session)
     html = r.text
     content_type = classify(body)
     meta = {
@@ -332,5 +448,37 @@ def main():
             time.sleep(DELAY_SEC)
 
 
+def _selftest():
+    """table_to_md 회귀 검사. 둘 다 실제로 겪은 사고다.
+
+    python3 crawler.py --selftest
+    """
+    def md(html):
+        return table_to_md(BeautifulSoup(html, "lxml").find("table"))
+
+    # 1) JS 가 채우기 전의 빈 계산기 표 → 통째로 버려야 한다.
+    #    안 버리면 챗봇이 "포상금 0원" 이라고 답한다.
+    shell = """<table><tr><th>회수기여도</th><th>포상금</th><th>원천징수</th><th>실지급액</th></tr>
+    <tr><td>100%</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>90%</td><td>0</td><td>0</td><td>0</td></tr></table>"""
+    assert md(shell) == "", md(shell)
+
+    # 2) 전체 폭을 차지하는 colspan 병합 행 → 살려야 한다.
+    #    펼친 뒤에 '같은 값 4개' 로 보고 지웠다가 dp_protlmts 안내문을 통째로 날렸다.
+    merged = """<table><tr><th>구분</th><th>내용</th></tr>
+    <tr><td colspan="2">1억원 이하 예금자는 계속 거래하실 수 있습니다.</td></tr></table>"""
+    assert "1억원 이하 예금자는 계속 거래하실 수 있습니다." in md(merged), md(merged)
+
+    # 3) 0 이 진짜 값인 통계표 → 살려야 한다 (부보금융회사 변동 현황에 0 이 실제로 있다).
+    real = """<table><tr><th>권역</th><th>신규</th><th>해산</th></tr>
+    <tr><td>은행</td><td>0</td><td>1</td></tr></table>"""
+    assert "| 은행 | 0 | 1 |" in md(real), md(real)
+
+    print("selftest OK — 빈 계산기 표 버림 / colspan 병합 행 살림 / 0 인 실제 값 살림")
+
+
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        _selftest()
+        sys.exit(0)
     main()

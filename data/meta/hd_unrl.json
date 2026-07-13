@@ -1,0 +1,40 @@
+{
+  "page_id": "hd_unrl",
+  "parent_doc_id": "hd_unrl",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 책임추궁 > 금융부실관련자 책임추궁",
+  "title": "금융부실관련자 책임추궁",
+  "summary": "예금자보호법 제21조의2에 따라 공사가 부실 금융회사의 전·현직 임직원과 부실채무기업 기업주 등에게 책임을 추궁하는 업무를 설명한다. 2008년 3월 검찰과 협조해 발족한 「금융부실책임조사본부」, 변호사 등 외부 전문가 중심의 「금융부실책임심의위원회」, 부실관련자 재산조사와 손해배상청구소송·채권보전조치, 예금자보호법 제21조의5에 따른 「정보보호심의위원회」 운영을 담는다. 자료·정보 제공요구에 대한 이의제기신청서 다운로드와 접수처(04521 서울 중구 청계천로 30 조사기획부, opinionpi@kdic.or.kr), 2024년 12월말 누적 재산조사 회수실적(국내 14,690억원, 해외 442억원, 합계 15,132억원)을 제공한다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndIvsfalUnrl/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실관련자 책임추궁",
+    "금융부실관련자 책임추궁"
+  ],
+  "required": true,
+  "note": "은닉재산 신고가 왜 필요한지의 배경 제도",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:13+09:00",
+  "http_status": 200,
+  "raw_sha1": "1b80e3bf1a3ec0bed9044544f3ac2ef493c3ba0d",
+  "content_sha1": "62b24a80feb5b91f24acbe72195b5691a8f02a15",
+  "char_count": 1544,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [
+    {
+      "idx": 0,
+      "label": "이의제기신청서 다운로드(우편,E-mail,방문접수用)",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3bzryNyeZS1doH1+To0dz6wv9P61+1+u/F8EKunO1utoW3duyd4LklDbeugTzytPiA==",
+      "enc_name": "6CzM6xdQJAXVuzU+P3uRG1p+BNhnzzUANk021lICQS4=",
+      "file_name": "이의제기 신청서.hwp",
+      "bytes": 15872,
+      "format": "hwp/ole"
+    }
+  ],
+  "external_links": []
+}

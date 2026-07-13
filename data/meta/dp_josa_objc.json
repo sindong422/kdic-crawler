@@ -1,0 +1,35 @@
+{
+  "page_id": "dp_josa_objc",
+  "parent_doc_id": "dp_josa_objc",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 부보금융회사조사 > 소명 및 이의제기 > 소명및이의제기신청",
+  "title": "부보금융회사조사 소명 및 이의제기 신청",
+  "summary": "조사대상 부보금융회사(임직원)가 조사내용에 이견이 있을 때 증빙자료를 첨부해 조사실시 부서장에게 소명·이의제기하는 절차를 안내한다. 처리절차는 신청→접수→수용여부 검토(실무회의 등)→결과통보이며 '진행상황조회'로 단계를 확인할 수 있다. 신청 채널은 인터넷(VOC 고객의 소리), 우편·방문(서울특별시 중구 청계천로 30 예금보험공사 리스크총괄부, 우편번호 04521), 팩스 02-758-0250이다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSystJosaExplPrtsAplyGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "부보금융회사조사",
+    "소명 및 이의제기",
+    "소명및이의제기신청"
+  ],
+  "required": false,
+  "note": "조사 대상 금융회사의 이의제기 절차",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:04+09:00",
+  "http_status": 200,
+  "raw_sha1": "ae8975e40199382c397668383b4a91df83e70c45",
+  "content_sha1": "6d054c037a5e4311043faf62dfab672329e6598b",
+  "char_count": 623,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "소명 및 이의제기 신청",
+      "url": "https://www.kdic.or.kr/voc/"
+    }
+  ]
+}

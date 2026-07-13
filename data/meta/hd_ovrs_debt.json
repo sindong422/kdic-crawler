@@ -1,0 +1,30 @@
+{
+  "page_id": "hd_ovrs_debt",
+  "parent_doc_id": "hd_ovrs_debt",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 은닉재산신고 > 해외 채무자 채무조정",
+  "title": "해외 채무자 채무조정",
+  "summary": "파산 저축은행 등의 주채무자·보증채무자 중 해외거주 채무자를 대상으로 연체 대출금의 원금·이자 감면, 이자율 인하, 분할상환을 지원하는 채무조정 제도를 안내한다. 신청 불가 사유 4가지(총 회수가능액이 총 채무액 이상, 재산 도피·은닉, 부실책임자로서 손해배상채무 미소멸, 이해관계자 간 분쟁), 구비서류(채무조정신청서·해제조건부 채무면제 각서·주민등록 등초본·신분증·소득증명·재산증명, 대리인은 가족관계 확인서류와 공증 위임장), 상담 연락처 82-2-758-0506·debtadjust@kdic.or.kr, 해외 취업정보(월드잡플러스·잡투게더월드 등)를 담는다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndIvsfalUnrlOvrsDbtrLblarb/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실관련자 은닉재산신고",
+    "해외 채무자 채무조정"
+  ],
+  "required": false,
+  "note": "해외 은닉재산 회수와 연계된 채무조정",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:11+09:00",
+  "http_status": 200,
+  "raw_sha1": "ede8a1040aa21e3ed17ebbc4c46cc9861bb45c36",
+  "content_sha1": "c8d2a9fb6b9786b8b0d5a8e39b5f496cd85fc0b9",
+  "char_count": 1062,
+  "table_count": 2,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

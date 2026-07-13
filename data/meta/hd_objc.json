@@ -1,0 +1,35 @@
+{
+  "page_id": "hd_objc",
+  "parent_doc_id": "hd_objc",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 소명 및 이의제기 > 소명 및 이의제기",
+  "title": "부실책임조사 소명 및 이의제기",
+  "summary": "부실책임조사 대상 부실관련자의 '소명'과 '이의제기'를 구분해 설명한다. 소명은 금융부실책임심의위원회 의결로 부실책임이 확정되기 전에 증빙자료를 첨부해 하는 것으로 실무회의 참석 소명도 가능하고, 이의제기는 부실책임 확정 후 재심의를 요구하는 것으로 위원회 심의·의결을 거쳐 수용 여부를 통지하되 새로운 주장·증거가 없으면 각하될 수 있다. 대상자(부실금융회사등의 전·현직 임직원, 상법 제401조의2 해당자, 채무 미이행 채무자 등)와 신청 방법(현장 소명, 인터넷, 우편·방문 서울 중구 청계천로 30 조사기획부 04521, 이메일 kdicinv@kdic.or.kr, 팩스 02-758-0990), 처리절차도를 담는다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndIvsfalExplObjcRaisGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "소명 및 이의제기",
+    "소명 및 이의제기"
+  ],
+  "required": false,
+  "note": "피조사자의 이의제기 절차",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:20+09:00",
+  "http_status": 200,
+  "raw_sha1": "de0d261f55bf6642ab664c1db4d2e044dd4cabf0",
+  "content_sha1": "a54511994ba31e48c36d14741f31ddd82511535a",
+  "char_count": 501,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "소명신청 하러 가기",
+      "url": "https://www.kdic.or.kr/voc/"
+    }
+  ]
+}

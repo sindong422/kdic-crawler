@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "interval_hours": 12,
+  "action": "check",
+  "last_run": "2026-07-13T07:49:43",
+  "last_summary": {
+    "counts": {
+      "pages": 1,
+      "assets": 0,
+      "flaky": 1,
+      "gone": 0,
+      "broken": 0
+    },
+    "attention_needed": true
+  }
+}

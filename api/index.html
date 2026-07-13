@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDIC 안내 챗봇</title>
+<style>
+  :root { --line:#e4e6eb; --muted:#6b7280; --bg:#f7f8fa; --blue:#1a56c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:#1b1f24; font:15px/1.6 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 18px; position:sticky; top:0; z-index:5; }
+  header h1 { margin:0; font-size:17px; }
+  header .sub { color:var(--muted); font-size:12px; margin-top:2px; }
+  main { max-width:780px; margin:0 auto; padding:18px 14px 130px; }
+  .examples { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .examples button { background:#fff; border:1px solid var(--line); border-radius:16px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .examples button:hover { border-color:var(--blue); color:var(--blue); }
+  .msg { margin-bottom:16px; }
+  .user { text-align:right; }
+  .user span { display:inline-block; background:var(--blue); color:#fff; padding:9px 14px; border-radius:14px 14px 2px 14px; max-width:85%; text-align:left; }
+  .bot { background:#fff; border:1px solid var(--line); border-radius:2px 14px 14px 14px; padding:14px 16px; }
+  .answer { white-space:pre-wrap; word-break:break-word; }
+  .answer a { color:var(--blue); }
+  .routing { font-size:12px; color:var(--muted); border-bottom:1px dashed var(--line); padding-bottom:8px; margin-bottom:10px; }
+  .routing b { color:#1b1f24; font-weight:600; }
+  .caveat { background:#fffbe6; border:1px solid #f0d98c; border-left:4px solid #e0a800; border-radius:6px; padding:10px 12px; margin-top:12px; font-size:13.5px; word-break:break-word; }
+  .caveat .k { font-weight:700; display:block; margin-bottom:2px; }
+  .roles { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .roles button { background:var(--blue); color:#fff; border:0; border-radius:8px; padding:9px 16px; font-size:14px; cursor:pointer; }
+  .roles button:hover { background:#134099; }
+  h4 { margin:18px 0 8px; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; }
+  .cite { border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin-bottom:6px; }
+  .cite a { color:var(--blue); font-size:12.5px; word-break:break-all; }
+  .cite .t { font-weight:600; font-size:14px; }
+  .badge { display:inline-block; background:#eef2f8; color:#41546f; border-radius:4px; font-size:11px; padding:1px 6px; margin-left:6px; vertical-align:1px; }
+  .guide { background:#f2f7ff; border:1px solid #c9dcfb; border-radius:8px; padding:12px 14px; margin-top:14px; }
+  .guide ul { margin:6px 0; padding-left:20px; }
+  .note { color:#8a6d3b; font-size:13px; }
+  .guide a.btn { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; border-radius:6px; padding:7px 13px; font-size:13px; margin:6px 6px 0 0; }
+  details { margin-top:12px; font-size:13px; }
+  summary { cursor:pointer; color:var(--muted); }
+  .chunk { border-top:1px solid var(--line); padding:8px 0; }
+  .chunk .h { font-family:ui-monospace,monospace; font-size:11.5px; color:var(--muted); }
+  .chunk p { margin:4px 0 0; white-space:pre-wrap; max-height:8em; overflow:auto; }
+  footer { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px; }
+  .bar { max-width:780px; margin:0 auto; display:flex; gap:8px; }
+  .bar input { flex:1; border:1px solid var(--line); border-radius:10px; padding:11px 14px; font-size:15px; }
+  .bar button { background:var(--blue); color:#fff; border:0; border-radius:10px; padding:0 20px; font-size:15px; cursor:pointer; }
+  .bar button:disabled { background:#9db3d8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>예금보험공사 안내 챗봇</h1>
+  <div class="sub" id="hp">준비 중…</div>
+</header>
+
+<main>
+  <div class="examples" id="ex"></div>
+  <div id="log"></div>
+</main>
+
+<footer><form class="bar" id="f">
+  <input id="q" placeholder="예금보험공사 업무에 대해 물어보세요" autocomplete="off">
+  <button id="send">전송</button>
+</form></footer>
+
+<script>
+const EXAMPLES = [
+  "제가 실수로 다른 계좌에 돈을 잘못 보냈어요",
+  "모르는 돈이 제 계좌로 잘못 들어왔어요",
+  "예금보호한도가 얼마인가요?",
+  "예금보험금 어디서 받나요?",
+  "은닉재산 신고하면 포상금 얼마나 받나요?",
+];
+const CAVEAT_LABEL = { stt: "자동 인식 자막 주의", time: "시점 주의", asof: "데이터 기준일" };
+const log = document.getElementById("log");
+const qi = document.getElementById("q");
+const send = document.getElementById("send");
+
+const esc = s => (s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// 최소 마크다운: **굵게** + 링크. 답변은 이 둘만 쓴다.
+const md = s => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  .replace(/(https?:\/\/[^\s)<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+
+EXAMPLES.forEach(t => {
+  const b = document.createElement("button");
+  b.textContent = t;
+  b.onclick = () => askServer(t);
+  document.getElementById("ex").appendChild(b);
+});
+
+fetch("/api/health").then(r => r.json()).then(h => {
+  document.getElementById("hp").textContent =
+    `청크 ${h.chunks.toLocaleString()}개 · ${h.model} · 생성기 ${h.llm_provider}` +
+    (h.llm_available ? "" : " (사용 불가)");
+});
+
+document.getElementById("f").onsubmit = e => {
+  e.preventDefault();
+  if (qi.value.trim()) askServer(qi.value.trim());
+};
+
+function bubble(cls, html) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.innerHTML = html;
+  log.appendChild(d);
+  d.scrollIntoView({ behavior: "smooth", block: "end" });
+  return d;
+}
+
+async function askServer(question, role) {
+  if (!role) bubble("user", `<span>${esc(question)}</span>`);
+  qi.value = "";
+  send.disabled = true;
+  const pending = bubble("bot", "검색 중…");
+  try {
+    const r = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, role: role || null }),
+    });
+    pending.innerHTML = render(await r.json());
+    pending.querySelectorAll("button.role").forEach(
+      b => b.onclick = () => askServer(question, b.dataset.role));
+  } catch (e) {
+    pending.innerHTML = "서버에 연결하지 못했습니다: " + esc(String(e));
+  }
+  pending.scrollIntoView({ behavior: "smooth", block: "end" });
+  send.disabled = false;
+  qi.focus();
+}
+
+function render(d) {
+  let h = "";
+  const rt = d.routing;
+  if (rt) h += `<div class="routing">업무 <b>${esc(rt.business_function || "미분류")}</b>
+    · 역할 <b>${esc(d.role || "미정")}</b>
+    · confidence <b>${esc(rt.confidence)}</b>
+    · 상태 <b>${esc(d.status)}</b>${d.generator ? " · 생성 <b>" + esc(d.generator) + "</b>" : ""}</div>`;
+  h += `<div class="answer">${md(d.answer)}</div>`;
+
+  // 역할 되묻기 — 이 프로젝트의 핵심. 착오송금은 보낸 사람과 받은 사람의 답이 정반대다.
+  // 되묻는 대상은 언제나 방금 한 질문이므로 버튼에 질문을 심지 않는다(따옴표 이스케이프 불필요).
+  if (d.status === "need_role") {
+    h += `<div class="roles">` + d.role_options
+      .map(o => `<button class="role" data-role="${esc(o)}">${esc(o)}</button>`)
+      .join("") + `</div>`;
+  }
+
+  (d.caveats || []).forEach(c => {
+    h += `<div class="caveat"><span class="k">⚠ ${esc(CAVEAT_LABEL[c.kind] || c.kind)}</span>${md(c.text)}</div>`;
+  });
+
+  const g = d.complaint_guide;
+  if (g && (g.forms.length || g.apply_links.length)) {
+    h += `<div class="guide"><h4 style="margin-top:0">신청 안내</h4>`;
+    if (g.forms.length) {
+      h += `<b>필요 서식</b><ul>` +
+        g.forms.map(f => `<li>${esc(f.name)} — <a href="${esc(f.page_url)}" target="_blank" rel="noopener">해당 페이지</a></li>`).join("") +
+        `</ul><div class="note">${esc(g.form_note)}</div>`;
+    }
+    if (g.apply_links.length) {
+      h += `<div style="margin-top:8px"><b>신청 페이지</b><br>` +
+        g.apply_links.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text || "바로가기")}</a>`).join("") +
+        `</div>`;
+    }
+    h += `</div>`;
+  }
+
+  if ((d.citations || []).length) {
+    h += `<h4>출처</h4>` + d.citations.map(c => `<div class="cite">
+      <div class="t">${esc(c.title)}<span class="badge">${esc(c.source_type)}</span></div>
+      ${c.breadcrumb ? `<div style="font-size:12px;color:#6b7280">${esc(c.breadcrumb)}</div>` : ""}
+      <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url)}</a></div>`).join("");
+  }
+
+  if ((d.chunks || []).length) {
+    h += `<details><summary>검색된 근거 보기 (${d.chunks.length}건)</summary>` +
+      d.chunks.map(c => `<div class="chunk">
+        <div class="h">${esc(c.chunk_id)} · score ${c.score.toFixed(4)} · ${esc(c.source_type)}</div>
+        <p>${esc(c.text)}</p></div>`).join("") + `</details>`;
+  }
+  return h;
+}
+</script>
+</body>
+</html>

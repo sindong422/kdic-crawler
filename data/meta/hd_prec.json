@@ -1,0 +1,29 @@
+{
+  "page_id": "hd_prec",
+  "parent_doc_id": "hd_prec",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실책임 관련 판례",
+  "title": "금융부실책임 관련 판례",
+  "summary": "금융부실책임 관련 판례를 금융권역(저축은행·은행·보험·금융투자업권), 판결연도(1969~2023), 부실책임 내용·키워드로 조회하는 검색 화면이다. 전체 310건이 제목·금융권역·법원명·사건번호·판결일자로 목록화돼 있으며, 임직원의 선관주의의무 위반 판단기준, 경영판단 재량 범위, 손해배상책임의 소멸시효 같은 쟁점의 대법원·고등법원 판결이 포함된다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/selectSprtFndIvsfalUnrlPrecList.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실책임 관련 판례"
+  ],
+  "required": false,
+  "note": "판례 검색 화면 (동적 조회표)",
+  "content_type": "search_ui",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:17+09:00",
+  "http_status": 200,
+  "raw_sha1": "422b6cd5118314b3a09dfd972a5898f9fa89355c",
+  "content_sha1": "5f1fbc31ede30d226fa14abcd97369f6b9770655",
+  "char_count": 1631,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

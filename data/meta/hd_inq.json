@@ -1,0 +1,39 @@
+{
+  "page_id": "hd_inq",
+  "parent_doc_id": "hd_inq",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 은닉재산신고 > 신고 및 조회",
+  "title": "은닉재산 신고 및 조회",
+  "summary": "홈페이지에서 은닉재산을 신고하고 신고내역을 조회하는 절차를 안내한다. 신고는 실명인증(간편인증 또는 휴대폰인증)→신고하기→비밀번호 입력 후 완료→접수번호 자동부여 순이고, 기존 신고 내역은 접수번호와 비밀번호를 입력해 진행상황을 조회한다. 신고 전 담당자 상담을 신청하는 링크도 제공한다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtCncmDclrInqGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실관련자 은닉재산신고",
+    "신고 및 조회"
+  ],
+  "required": true,
+  "note": "'어디서 신고하나요' 에 답할 근거",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:07+09:00",
+  "http_status": 200,
+  "raw_sha1": "349a4730eb9495e20976410cefd731587490e493",
+  "content_sha1": "d519ec02bed87b44b2bba69410389f7ba0f6284d",
+  "char_count": 296,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "은닉재산신고하기",
+      "url": "https://fins.kdic.or.kr/sp/sprtfund/selectSprtfundAply.do"
+    },
+    {
+      "text": "은닉재산신고 상담신청",
+      "url": "https://fins.kdic.or.kr/sp/sprtfund/selectSprtfundDscsnAply.do"
+    }
+  ]
+}

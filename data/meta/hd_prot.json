@@ -1,0 +1,49 @@
+{
+  "page_id": "hd_prot",
+  "parent_doc_id": "hd_prot",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 책임추궁 > 피조사자 권익보호제도 안내",
+  "title": "피조사자 권익보호제도 안내",
+  "summary": "부실책임조사를 받는 피조사자의 권익보호제도를 조사 단계별로 안내한다. 착수 시에는 천재지변·화재·질병·장기출장 등의 사유로 조사 연기를 신청할 수 있고, 진행 시에는 고령자(만 70세 이상)·미성년자(만 19세 미만)·장애인 등 사회적 약자가 신뢰관계인 동석을 신청할 수 있으며(문답조사 3일 전 신청, 1일 전 가부 통지) 변호사 입회도 가능하다. 종결 시 조사 종결 통보와 익명 만족도 설문을 실시하고, 위법·부당 조사, 고압적 행태, 불리한 진술 강요 등 8가지 행위에 대해 권익보호담당역에 구제요청을 하면 「피조사자 권익보호위원회」가 심의하며, 조사원이 배우자·8촌 이내 혈족·4촌 이내 인척이거나 이해충돌방지법상 사적이해관계자인 경우 제척·제외를 요청할 수 있다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndUnrlProtGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실관련자 책임추궁",
+    "피조사자 권익보호제도 안내"
+  ],
+  "required": false,
+  "note": "조사받는 사람의 권리 — 역할 분기(신고인 vs 피조사자)의 반대편",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:18+09:00",
+  "http_status": 200,
+  "raw_sha1": "9e9244ab5e01add048132d10075ee93e54c35b05",
+  "content_sha1": "f1ca7477377df00906ebe5c4b5cd39e80fbb1ee9",
+  "char_count": 2189,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [
+    {
+      "idx": 0,
+      "label": "신청서 다운로드(한글양식)",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3cE9ZbM7uSHvBboqsJJaSjkiIk1cxa84qK6eLtHyKSF8",
+      "enc_name": "ddSbvbZocGRxBVuKFyJQXOo9DimIDvRNoMzLIg/QEMc=",
+      "file_name": "동석신청서.hwp",
+      "bytes": 12800,
+      "format": "hwp/ole"
+    },
+    {
+      "idx": 1,
+      "label": "신청서 다운로드(한글양식)",
+      "enc_path": "0MPeNMADCMnnd9ok7g0v3R7ZBLUGbyVNHEM4n5jgnUknSGkyxRcXOKr9V9ESN+rv",
+      "enc_name": "rc1lk55uW4Uzcy8tit31wRSN3S5h+5Po1tnQ1nHoxRut810JTiiyOydz7vXKTPcvxQOyNiRK/vHSz3UaKIh75A==",
+      "file_name": "공직자의 직무 수행 관련 기피 신청서.hwp",
+      "bytes": 41472,
+      "format": "hwp/ole"
+    }
+  ],
+  "external_links": []
+}

@@ -1,0 +1,35 @@
+{
+  "page_id": "hd_dscsn",
+  "parent_doc_id": "hd_dscsn",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 소명 및 이의제기 > 상담",
+  "title": "부실책임조사 상담",
+  "summary": "부실책임조사 관련 상담을 온라인으로 접수하는 화면이다. 상담내용과 E-mail·연락처를 등록하면 이메일로 답변하며 증거서류는 첨부파일로 올릴 수 있고, 상담접수 및 처리결과는 본인 외에 비공개로 비밀이 보장된다. 상담번호는 조사 02-758-0762, 심의 02-758-0963, 소송 02-758-0471이며 소명상담·이의제기상담 신청 링크를 제공한다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/selectSprtFndIvsfalDscsnGudn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "소명 및 이의제기",
+    "상담"
+  ],
+  "required": false,
+  "note": "상담 문의처",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:24+09:00",
+  "http_status": 200,
+  "raw_sha1": "c7020c2db612ba8e04eafe3daae11c68c28bdce9",
+  "content_sha1": "735d2ef519044464b810d1a4a5a67c221e0d347d",
+  "char_count": 315,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": [
+    {
+      "text": "소명상담 신청 하러 가기",
+      "url": "https://www.kdic.or.kr/voc/"
+    }
+  ]
+}

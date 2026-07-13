@@ -24,22 +24,39 @@ from crawler import DATA, HEADERS, now_iso
 from inventory import PAGES
 
 BY_ID = {p["id"]: p for p in PAGES}
-MAX_PAGES = 20
+# 페이지네이션 상한. 20이면 200행에서 잘린다 — 지급대행점·보호대상 금융회사는 그보다 많다(실측).
+# 새 행이 안 나오면 알아서 멈추므로 넉넉히 잡는다.
+MAX_PAGES = 300
+
+
+def is_template_row(cells):
+    """JS 가 값을 채워 넣기 전의 템플릿 행인가.
+
+    실측: 보호대상금융상품검색(dp_prdct_srch)에서 '금융회사 선택' 팝업의 템플릿 표를 잡았다.
+    셀 값이 '#PRSNCONM', '#COADDR' 같은 치환 토큰이었다 — 데이터가 아니라 자리표시자다.
+    이걸 그대로 청크로 만들면 챗봇이 "은행명: #PRSNCONM" 이라고 답한다.
+    """
+    return any(c.startswith("#") or "{{" in c for c in cells)
 
 
 def parse_rows(html, selector="div.contents"):
-    """결과표를 (헤더, 행) 으로 판다. 검색 폼이 아니라 '데이터가 있는' 표를 고른다."""
+    """결과표를 (헤더, 행) 으로 판다.
+
+    '첫 번째로 헤더+행이 있는 표' 를 고르면 안 된다 — 검색 폼의 팝업 템플릿 표를 집는다(실측).
+    데이터 행(템플릿이 아닌)이 가장 많은 표를 고른다.
+    """
     body = BeautifulSoup(html, "lxml").select_one(selector)
+    best = ([], [])
     for table in body.find_all("table"):
         heads = [th.get_text(" ", strip=True) for th in table.find_all("th")]
         rows = []
         for tr in table.find_all("tr"):
             tds = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
-            if tds and len(tds) == len(heads):
+            if tds and len(tds) == len(heads) and not is_template_row(tds):
                 rows.append(dict(zip(heads, tds)))
-        if heads and rows:
-            return heads, rows
-    return [], []
+        if heads and rows and len(rows) > len(best[1]):
+            best = (heads, rows)
+    return best
 
 
 def crawl(page_id, delay=1.0):

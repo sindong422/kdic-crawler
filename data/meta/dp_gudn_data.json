@@ -1,0 +1,29 @@
+{
+  "page_id": "dp_gudn_data",
+  "parent_doc_id": "dp_gudn_data",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 표시·설명·확인 제도 > 안내자료 다운로드",
+  "title": "안내자료 다운로드",
+  "summary": "예금자보호제도 안내책자·가이드라인 등 자료 31건을 제목·소관부서·내용으로 검색해 내려받는 게시판이다. 예금자보호제도 안내자료(PDF, 2025.9), 예금보험관계 표시·설명·확인제도 가이드라인(2024.2), 예금자보호안내문(제1종·제2종) 영문 번역본, 표시·설명·확인 의무 관련 규정 일체 등이 등록돼 있고 개인·부보금융회사가 다운로드해 영업점에 비치할 수 있다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystDataDwnldList.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "표시·설명·확인 제도",
+    "안내자료 다운로드"
+  ],
+  "required": false,
+  "note": "예금자보호 안내자료 서식 제공",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:53:56+09:00",
+  "http_status": 200,
+  "raw_sha1": "f4e728da5ca72b462a9a101c35148f6532fac9c7",
+  "content_sha1": "6e176653b7c007608bd67b4cba13ae6e5ba0fe3d",
+  "char_count": 1140,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

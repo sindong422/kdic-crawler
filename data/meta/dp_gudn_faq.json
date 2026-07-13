@@ -1,0 +1,29 @@
+{
+  "page_id": "dp_gudn_faq",
+  "parent_doc_id": "dp_gudn_faq",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 표시·설명·확인 제도 > 표시·설명·확인 제도 관련 FAQ",
+  "title": "표시·설명·확인 제도 관련 FAQ",
+  "summary": "표시·설명·확인 제도에 관한 문답을 표시제도와 설명·확인제도로 나눠 담는다. 표시 대상(홍보물·통장등·계좌조회화면등), 방카슈랑스 등 위탁판매 상품의 표시 주체, 전자금융거래 시 제1종 안내문 표시, 예금자보호대상 퇴직연금 범위(확정급여형 비보호, 확정기여형·개인퇴직계좌의 금리연동형·이율보증형 보호, 실적배당형 비보호), 신상품 보호여부 사전확인 대상 3가지, 대리인·법인 고객의 설명·확인 이행, TM·전자금융거래에서의 일괄 동의, 상속·양도·명의변경 시 이행 의무 등을 다룬다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSystProtSystFaq/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "표시·설명·확인 제도",
+    "표시·설명·확인 제도 관련 FAQ"
+  ],
+  "required": false,
+  "note": "아코디언 FAQ",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:53:55+09:00",
+  "http_status": 200,
+  "raw_sha1": "6c96e0c88020b9b6c7b62cb4a3bc34e42cc0601b",
+  "content_sha1": "be8dba9dbe57844e9957c8b1a4c4491bf6531e98",
+  "char_count": 3456,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

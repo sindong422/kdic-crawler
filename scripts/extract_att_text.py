@@ -11,6 +11,8 @@ import re
 import subprocess
 import sys
 import unicodedata
+
+import pii
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -19,6 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 KORDOC = ROOT.parent / "node_modules" / ".bin" / "kordoc"
 PREFERENCE = [".hwp", ".hwpx", ".pdf", ".docx", ".doc", ".xlsx", ".xls"]
+# 문서가 아닌 첨부는 텍스트로 만들 게 없다 (예: 예금보호 로고 이미지 묶음 PROTECT_LOGO.zip)
+NON_DOC = {".zip", ".png", ".jpg", ".jpeg", ".gif", ".ai", ".psd"}
 
 HTML_TABLE = re.compile(r"<table[\s\S]*?</table>", re.I)
 
@@ -93,11 +97,15 @@ def main():
             continue
         outdir = DATA / "att_text" / page_dir.name
         outdir.mkdir(parents=True, exist_ok=True)
-        names = [n for n in os.listdir(page_dir) if not n.startswith(".")]
+        names = [n for n in os.listdir(page_dir)
+                 if not n.startswith(".") and os.path.splitext(n)[1].lower() not in NON_DOC]
         for name in pick(names):
             src = page_dir / name
             r = subprocess.run([str(KORDOC), str(src)], capture_output=True)  # 진행로그는 stderr
             md = clean(unicodedata.normalize("NFC", r.stdout.decode("utf-8", "replace")))
+            # 신청서 '샘플' 서식에 체크섬이 맞는 주민번호가 들어 있다(실측 620123-2234567).
+            # 디스크·git·청크 어디에도 남기지 않는다 — 원문 보존의 유일한 예외다(pii.py 참고).
+            md = pii.mask(md)
             if r.returncode != 0 or not md:
                 print(f"  !! {page_dir.name}/{name}: rc={r.returncode} {r.stderr.decode()[:120]}")
                 continue

@@ -1,0 +1,28 @@
+{
+  "page_id": "wt_stats",
+  "parent_doc_id": "wt_stats",
+  "business_function": "착오송금 반환 신청",
+  "sub_category": "착오송금 반환지원제도 > 착오송금반환지원 지원현황",
+  "title": "착오송금반환지원 지원현황",
+  "summary": "착오송금 반환지원제도의 '23.6월말 누적 실적을 제시한다. 신청은 23,718건·385억원(금액별 10만~50만원 미만 36.6%, 30~50대 65.1%, 수도권 53.8%, 은행→은행계좌 송금 65.1%), 반환은 7,015건·86억원이며 평균지급률 96.0%·평균소요시간 46.7일(자진반환 96.2%·41.5일, 지급명령 91.9%·148.5일)이다.",
+  "source_url": "https://www.kdic.or.kr/sp/kmrs/kmrsItrdAplyStts/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "착오송금 반환지원제도",
+    "착오송금반환지원 지원현황"
+  ],
+  "required": true,
+  "note": "'얼마나 지원됐나요' 에 답할 실적 통계",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:53:31+09:00",
+  "http_status": 200,
+  "raw_sha1": "3e20c9ef91d2a94e9725996050a882a896174a93",
+  "content_sha1": "5ecd23a141283c7adf5562d27a4d3677b7c6b074",
+  "char_count": 495,
+  "table_count": 0,
+  "image_count": 2,
+  "attachments": [],
+  "external_links": []
+}

@@ -1,0 +1,30 @@
+{
+  "page_id": "hd_illegal_faq",
+  "parent_doc_id": "hd_illegal_faq",
+  "business_function": "은닉재산 신고",
+  "sub_category": "지원자금관리 > 부실책임조사 > 금융부실관련자 불법행위신고 > FAQ",
+  "title": "불법행위 신고 FAQ",
+  "summary": "금융부실관련자 불법행위 신고에 관한 9개 문답을 담는다. 부실관련자와 이해관계인(배우자·직계존비속·전득자 등)의 정의, 불법행위의 범위(대출금 취급·사용 과정의 금융관련 법령 위반, 횡령·배임 등), 처리 절차(부실관련자 확인→공사의 부실책임조사→범죄혐의 시 검찰 수사의뢰→민사상 손해배상청구), 재외국민·외국인 신고 가능, 비밀보장, 익명·가명 신고 허용(은닉재산 신고와 달리 허용), 상담전화 02-758-0833을 안내한다.",
+  "source_url": "https://www.kdic.or.kr/sp/sprtfund/SprtFndIvsfalUnrlIlglDclrFaq/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "지원자금관리",
+    "부실책임조사",
+    "금융부실관련자 불법행위신고",
+    "FAQ"
+  ],
+  "required": true,
+  "note": "hd_illegal(불법행위 신고)의 FAQ",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:54:09+09:00",
+  "http_status": 200,
+  "raw_sha1": "77db01245ca5cdca0ae3212b9d0427f2b6772a35",
+  "content_sha1": "de557fe746b853ad180caddb54ec30a66844c893",
+  "char_count": 1263,
+  "table_count": 0,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

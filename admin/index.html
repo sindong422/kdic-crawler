@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDIC 관리자</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--fg:#e6e9ef;--dim:#8b93a7;--acc:#4c8dff;--ok:#2fbf71;--warn:#e8b339;--bad:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,"Apple SD Gothic Neo",Segoe UI,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:16px;margin:0;font-weight:600}
+h1 small{color:var(--dim);font-weight:400;margin-left:8px}
+nav{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);padding:10px 14px;cursor:pointer;font-size:14px}
+nav button.on{color:var(--fg);border-bottom-color:var(--acc)}
+main{padding:20px;max-width:1400px}
+section{display:none}section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:13px;color:var(--dim);font-weight:600;letter-spacing:.03em}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g2{grid-template-columns:1fr 1fr}
+.kpi{font-size:26px;font-weight:600}
+.kpi small{font-size:12px;color:var(--dim);font-weight:400;display:block;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:12px}
+tr.click:hover{background:#1d2029;cursor:pointer}
+input,select,textarea,button{font:inherit}
+input,select,textarea{background:#0c0e12;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:7px 9px;width:100%}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:12px;color:var(--dim);margin:8px 0 3px}
+.btn{background:var(--acc);border:0;color:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sec{background:#262b36}
+.btn.bad{background:var(--bad)}
+.btn.sm{padding:4px 9px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+pre{background:#0a0c10;border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;max-height:340px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+pre.log{max-height:420px;white-space:pre}
+.tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;background:#262b36;color:var(--dim);margin-right:4px}
+.tag.ok{background:rgba(47,191,113,.15);color:var(--ok)}
+.tag.warn{background:rgba(232,179,57,.15);color:var(--warn)}
+.tag.bad{background:rgba(229,72,77,.15);color:var(--bad)}
+.msg{padding:9px 12px;border-radius:6px;margin:6px 0;font-size:13px}
+.msg.ok{background:rgba(47,191,113,.12);border-left:3px solid var(--ok)}
+.msg.warn{background:rgba(232,179,57,.12);border-left:3px solid var(--warn)}
+.msg.bad{background:rgba(229,72,77,.12);border-left:3px solid var(--bad)}
+.bar{height:6px;background:#262b36;border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.mut{color:var(--dim)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.diff span{display:block;white-space:pre-wrap}
+.diff .add{background:rgba(47,191,113,.14);color:#8ff0b6}
+.diff .del{background:rgba(229,72,77,.14);color:#ffadaf}
+.diff .hdr{color:var(--acc)}
+.chunk{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:7px;background:#0c0e12}
+.chunk .h{font-size:11px;color:var(--dim);margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+dialog{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;max-width:1000px;width:92%;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg-h{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--panel)}
+.dlg-b{padding:16px;max-height:72vh;overflow:auto}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--dim);border-top-color:transparent;border-radius:50%;animation:s .7s linear infinite;vertical-align:-1px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>KDIC 관리자 <small>AI 서비스 · 데이터 파이프라인</small></h1>
+  <span id="hdr" class="mut mono"></span>
+</header>
+<nav>
+  <button data-t="dash" class="on">대시보드</button>
+  <button data-t="data">데이터 관리</button>
+  <button data-t="prev">처리 결과 미리보기</button>
+  <button data-t="param">파라미터 테스트</button>
+  <button data-t="pipe">변경 관리</button>
+</nav>
+<main>
+
+<!-- ============================================================ 1 대시보드 -->
+<section id="dash" class="on">
+  <div class="grid g4" id="kpis"></div>
+  <div class="grid g2">
+    <div class="card"><h3>업무별 분포</h3><div id="byBiz"></div></div>
+    <div class="card"><h3>source_type 별 청크</h3><div id="bySrc"></div></div>
+  </div>
+  <div class="card"><h3>인덱스 상태</h3><div id="idxState"></div></div>
+  <div class="card"><h3>최근 verify / coverage 결과</h3><div id="lastRuns"></div></div>
+</section>
+
+<!-- ========================================================= 2 데이터 관리 -->
+<section id="data">
+  <div class="card">
+    <div class="row">
+      <select id="fBiz" style="width:200px"><option value="">전체 업무</option></select>
+      <select id="fSrc" style="width:170px"><option value="">전체 source_type</option></select>
+      <input id="fQ" placeholder="제목·URL·본문 검색" style="flex:1;min-width:180px">
+      <button class="btn sec" id="doSearch">검색</button>
+      <button class="btn" id="goAdd">+ 신규 URL 추가</button>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>페이지 <span id="pgCount" class="mut"></span></h3>
+      <table><thead><tr><th>page_id</th><th>제목</th><th>업무</th><th>청크</th><th></th></tr></thead>
+      <tbody id="pgBody"></tbody></table>
+      <div class="row" style="margin-top:10px"><button class="btn sec sm" id="pgPrev">이전</button>
+        <span id="pgNav" class="mut"></span><button class="btn sec sm" id="pgNext">다음</button></div>
+    </div>
+    <div class="card">
+      <h3>청크 <span id="ckCount" class="mut"></span></h3>
+      <div id="ckBody"></div>
+      <div class="row" style="margin-top:10px"><button class="btn sec sm" id="ckPrev">이전</button>
+        <span id="ckNav" class="mut"></span><button class="btn sec sm" id="ckNext">다음</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================== 3 처리 결과 미리보기 -->
+<section id="prev">
+  <div class="card">
+    <h3>신규 URL — 적재 전에 파싱·청킹 결과를 확인한다</h3>
+    <div class="grid g2">
+      <div>
+        <label>URL</label><input id="nUrl" placeholder="https://www.kdic.or.kr/...">
+        <label>업무 (business_function)</label><select id="nBiz"></select>
+        <label>하위 분류 (sub_category)</label><input id="nSub" placeholder="예금자보호제도 > 보호한도">
+      </div>
+      <div>
+        <label>제목</label><input id="nTitle">
+        <label>page_id <span class="mut">(비우면 URL 에서 자동 생성)</span></label><input id="nPid">
+        <label>summary <span class="mut">(없으면 verify 가 FAIL 한다)</span></label><textarea id="nSum"></textarea>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="doPreview">미리보기 (적재 안 함)</button>
+      <button class="btn bad" id="doIngest" disabled>확인했다 — 적재</button>
+      <span id="pvState" class="mut"></span>
+    </div>
+  </div>
+  <div id="pvOut"></div>
+</section>
+
+<!-- ==================================================== 4 파라미터 테스트 -->
+<section id="param">
+  <div class="card">
+    <h3>파라미터는 반영 비용이 다른 두 종류다</h3>
+    <p class="mut" style="margin:0;font-size:13px">
+      <b>검색 시점</b> (Top-K · mode · rrf_k · 계층필터) — 인덱스를 안 건드린다 → 운영 인덱스에 즉시 질의.<br>
+      <b>적재 시점</b> (Chunk Size · overlap · 임베딩 모델) — 바꾸면 전체 재청킹·재적재(3,662청크).
+      → 같은 페이지 집합의 <b>소량 컬렉션</b>에 양쪽 다 재적재해 비교한다.
+      정답 페이지만 모으면 아무거나 찍어도 맞으므로 <b>Hard Negative</b>(타 업무의 유사 문구 페이지)를
+      원본 업무 분포대로 섞고, 그 소량이 전체를 재현하는지 <b>실제로 측정</b>한다.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>파라미터 조합</h3>
+    <div class="grid g2" id="paramForms"></div>
+  </div>
+
+  <div class="card">
+    <h3>A. 동일 질의 나란히 비교 (검색 시점 · 즉시)</h3>
+    <div class="row">
+      <input id="qTest" placeholder="예: 예금보호한도가 얼마인가요?" style="flex:1">
+      <button class="btn" id="doSearchTest">검색 비교</button>
+    </div>
+    <div id="stOut"></div>
+  </div>
+
+  <div class="card">
+    <h3>B. 테스트셋 기반 품질 비교 (+ 소량↔전체 재현성 검증)</h3>
+    <div class="row">
+      <label style="margin:0">질문 수</label><input id="evLimit" type="number" value="20" style="width:80px">
+      <label style="margin:0">Hard Negative 페이지 수</label><input id="evNeg" type="number" placeholder="자동" style="width:80px">
+      <button class="btn" id="doEval">평가 실행</button>
+      <span id="evState" class="mut"></span>
+    </div>
+    <p class="mut" style="font-size:12px;margin:6px 0 0">
+      적재 시점 파라미터(chunk_size·overlap·model)를 하나라도 채우면 소량 컬렉션을 만들어 재적재한다
+      (임베딩에 수십 초~수 분). 비우면 운영 인덱스에 그대로 질의한다(즉시).</p>
+    <div id="evOut"></div>
+  </div>
+</section>
+
+<!-- ======================================================= 5 변경 관리 -->
+<section id="pipe">
+  <div class="card">
+    <h3>변경 탐지 — 사이트가 무엇을 바꿨나</h3>
+    <div class="row">
+      <button class="btn" data-a="check">페이지 변경 확인 <span class="mut">싸다</span></button>
+      <button class="btn sec" data-a="check_assets">자산까지 확인 <span class="mut">느립니다</span></button>
+      <button class="btn sec" data-a="check_new">신규 페이지 탐색 <span class="mut">사이트 메뉴 대비</span></button>
+      <span style="flex:1"></span>
+      <button class="btn sec sm" id="reloadChg">목록 새로고침</button>
+      <span id="chgAt" class="mut"></span>
+    </div>
+    <p class="mut" style="font-size:12px;margin:8px 0 0">
+      감지 키는 본문 텍스트 해시(content_sha1)다. 원본 HTML 해시는 <span class="mono">?ver=…</span> 요청 시각이
+      박혀 있어 내용이 같아도 매번 CHANGED 가 뜬다.
+      <b>자산</b>(동적표·FAQ·영상·첨부)은 본문이 아니라 별도 파일이라 <b>재수집해야만</b> 바뀐 걸 안다 — 그래서 느리다.</p>
+  </div>
+
+  <div class="card">
+    <h3>자동 탐지 스케줄 <span class="mut" style="font-weight:400">— 탐지만 자동. 반영·삭제는 항상 사람이 합니다</span></h3>
+    <div class="row" style="align-items:center">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" id="schedOn"> 켜기
+      </label>
+      <select id="schedHours">
+        <option value="6">6시간마다</option>
+        <option value="12">12시간마다</option>
+        <option value="24" selected>24시간마다</option>
+        <option value="168">주 1회</option>
+      </select>
+      <select id="schedAction">
+        <option value="check" selected>check (페이지 + 프로브, 수십 초)</option>
+        <option value="check_assets">check --assets (전체 재수집, 수 분)</option>
+        <option value="check_new">check --new (신규 페이지 탐색)</option>
+      </select>
+      <button class="btn sm" id="schedSave">저장</button>
+      <span id="schedInfo" class="mut"></span>
+    </div>
+    <p class="mut" style="font-size:12px;margin:8px 0 0">
+      "관리자 트리거"의 실패 모드는 <b>아무도 버튼을 안 눌러 변경이 몇 주씩 방치되는 것</b>입니다.
+      스케줄러는 탐지(check)만 자동으로 돌리고, 변경이 발견되면 아래 목록에 쌓입니다.
+      apply(반영)는 스케줄할 수 없습니다 — FLAKY·GONE 같은 사람-판단 사안을 기계가 결정하면 안 됩니다.</p>
+  </div>
+
+
+  <div id="chgOut"></div>
+
+  <div class="card">
+    <h3>파이프라인</h3>
+    <div class="row">
+      <button class="btn sec" data-a="snapshot">snapshot <span class="mut">baseline 저장</span></button>
+      <button class="btn" data-a="apply">apply <span class="mut">변경분 재적재 + 인덱스 재구축</span></button>
+      <button class="btn sec" data-a="reindex">reindex <span class="mut">벡터만 재구축</span></button>
+      <button class="btn sec" data-a="verify">verify <span class="mut">정합성</span></button>
+      <button class="btn sec" data-a="coverage">coverage <span class="mut">수집 누락</span></button>
+      <button class="btn sec" data-a="fidelity">fidelity <span class="mut">원문 충실도</span></button>
+      <button class="btn sec" data-a="testset">testset <span class="mut">평가셋 재생성</span></button>
+      <span id="pipeState"></span>
+    </div>
+    <pre class="log" id="pipeLog" style="margin-top:10px">(실행 기록 없음)</pre>
+  </div>
+
+  <div class="card" id="flakyCard">
+    <h3>FLAKY — 같은 URL 로 판본 2종을 서빙하는 페이지</h3>
+    <p class="mut" style="font-size:13px;margin:0 0 10px">
+      이 사이트는 같은 URL 로 판본을 번갈아 준다(실측: dp_protlmts 를 12회 받으면 3회가 갱신 전 각주).
+      한 번만 받고 판정하면 재수집이 <b>틀린 예금보호한도</b>를 덮어쓴다. 기계가 정할 일이 아니다 —
+      두 판본을 diff 로 보고 <b>사람이 채택</b>한다. 채택하면 그 판본에만 있는 문자열이
+      inventory 의 <span class="mono">expect</span> 로 박히고, 크롤러는 그 판본만 받아들인다.</p>
+    <div class="row"><select id="vPage" style="width:240px"></select>
+      <button class="btn sec" id="doVariants">판본 보기</button></div>
+    <div id="vOut"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"><div class="dlg-h"><b id="dlgT"></b>
+  <button class="btn sec sm" onclick="dlg.close()">닫기</button></div>
+  <div class="dlg-b" id="dlgB"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=async(u,o)=>{const r=await fetch(u,o);const j=await r.json().catch(()=>({error:'응답 파싱 실패'}));
+  if(j.error) throw new Error(j.error); return j;};
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+const busy=(el,on,t)=>{el.disabled=on; el.dataset.o=el.dataset.o||el.innerHTML;
+  el.innerHTML=on?`<span class="spin"></span> ${t||'실행 중'}`:el.dataset.o;};
+let STATS={}, BIZ=[];
+
+$$('nav button').forEach(b=>b.onclick=()=>{
+  $$('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  if(b.dataset.t==='pipe'){ pollPipe(); loadChanges(); }
+});
+
+// ---------------------------------------------------------------- 대시보드
+async function loadStats(){
+  const s=await api('/api/stats'); STATS=s; BIZ=Object.keys(s.pages.by_business);
+  $('#hdr').textContent=`인덱스 ${s.index.count}청크 · ${s.index.model} (${s.index.dim}d) · 페이지 ${s.pages.total}`;
+  $('#kpis').innerHTML=[
+    ['페이지',s.pages.total,`적재대상 ${s.pages.ingest} · 인벤토리 ${s.inventory}`],
+    ['청크',s.chunks.total,`시점경고 ${s.chunks.with_time_caveat}개 부착`],
+    ['벡터',s.index.count,`${s.index.dim}차원 · ${s.index.model.split('/').pop()}`],
+    ['평가셋',s.testset,`컬렉션 ${s.collections.join(', ')}`],
+  ].map(([k,v,d])=>`<div class="card"><div class="kpi">${v}<small>${k} — ${esc(d)}</small></div></div>`).join('');
+
+  const bars=(o,tot)=>Object.entries(o).map(([k,v])=>
+    `<div style="margin-bottom:7px"><div class="row" style="justify-content:space-between">
+     <span>${esc(k)}</span><span class="mut">${v}</span></div>
+     <div class="bar"><i style="width:${100*v/tot}%"></i></div></div>`).join('');
+  $('#byBiz').innerHTML=bars(s.chunks.by_business,s.chunks.total);
+  $('#bySrc').innerHTML=bars(s.chunks.by_source_type,s.chunks.total);
+
+  const i=s.index;
+  $('#idxState').innerHTML=i.in_sync
+    ? `<div class="msg ok">인덱스와 chunks.jsonl 이 일치한다 (${i.count}청크 / ${i.vectors}벡터).</div>`
+    : `<div class="msg bad"><b>인덱스가 어긋났다.</b> chunks.jsonl 에만 있는 청크
+       ${esc(JSON.stringify(i.missing_in_index))}, 인덱스에만 남은 청크 ${esc(JSON.stringify(i.stale_in_index))}.
+       챗봇이 지워진·옛 청크를 검색한다 →
+       <span class="mono">.venv/bin/python -m rag.index</span> 로 재구축하거나 apply 를 실행하라.</div>`;
+
+  const lr=s.last_runs||{};
+  $('#lastRuns').innerHTML=Object.keys(lr).length?Object.entries(lr).map(([a,r])=>
+    `<div style="margin-bottom:8px"><span class="tag ${r.returncode===0?'ok':'bad'}">${a}</span>
+     <span class="mut">${esc(r.ended_at||'')} · rc=${r.returncode}</span>
+     <pre style="max-height:130px;margin-top:4px">${esc((r.log||[]).slice(-12).join('\n'))}</pre></div>`).join('')
+    : '<span class="mut">아직 실행 기록이 없다. 변경 관리 탭에서 verify / coverage 를 실행하라.</span>';
+
+  const opt=`<option value="">전체 업무</option>`+BIZ.map(b=>`<option>${esc(b)}</option>`).join('');
+  $('#fBiz').innerHTML=opt;
+  $('#nBiz').innerHTML=BIZ.map(b=>`<option>${esc(b)}</option>`).join('');
+  $('#fSrc').innerHTML=`<option value="">전체 source_type</option>`+
+    Object.keys(s.chunks.by_source_type).map(t=>`<option>${esc(t)}</option>`).join('');
+  $('#vPage').innerHTML=(s.variants.length?s.variants:[]).map(p=>`<option>${esc(p)}</option>`).join('')
+    || '<option value="">(관측된 판본 없음 — check 를 실행하라)</option>';
+}
+
+// ------------------------------------------------------------ 데이터 관리
+let pgP=1, ckP=1;
+const qs=o=>Object.entries(o).filter(([,v])=>v!=='' && v!=null)
+  .map(([k,v])=>`${k}=${encodeURIComponent(v)}`).join('&');
+
+async function loadPages(){
+  const d=await api('/api/pages?'+qs({business_function:$('#fBiz').value,q:$('#fQ').value,page:pgP,size:15}));
+  $('#pgCount').textContent=`${d.total}건`;
+  $('#pgNav').textContent=`${d.page} / ${d.pages||1}`;
+  $('#pgBody').innerHTML=d.items.map(p=>`<tr class="click" data-p="${esc(p.page_id)}">
+    <td class="mono">${esc(p.page_id)}${p.expect?' <span class="tag warn">expect</span>':''}</td>
+    <td>${esc(p.title)}<div class="mut" style="font-size:11px">${esc(p.sub_category)}</div></td>
+    <td>${esc(p.business_function)}</td><td>${p.chunks}</td>
+    <td><button class="btn bad sm" data-del="${esc(p.page_id)}">삭제</button></td></tr>`).join('')
+    ||'<tr><td colspan="5" class="mut">없음</td></tr>';
+  $$('#pgBody tr.click').forEach(r=>r.onclick=e=>{
+    if(e.target.dataset.del) return delPage(e.target.dataset.del);
+    showPage(r.dataset.p);});
+}
+async function loadChunks(){
+  const d=await api('/api/chunks?'+qs({business_function:$('#fBiz').value,source_type:$('#fSrc').value,
+    q:$('#fQ').value,page:ckP,size:10}));
+  $('#ckCount').textContent=`${d.total}건`;
+  $('#ckNav').textContent=`${d.page} / ${d.pages||1}`;
+  $('#ckBody').innerHTML=d.items.map(c=>`<div class="chunk">
+    <div class="h"><span class="mono">${esc(c.chunk_id)}</span>
+    <span><span class="tag">${esc(c.source_type)}</span>${c.char_count}자
+    ${c.time_caveat?'<span class="tag warn">시점경고</span>':''}</span></div>
+    ${esc(c.text.slice(0,240))}${c.text.length>240?'…':''}</div>`).join('')||'<span class="mut">없음</span>';
+}
+const reload=()=>{loadPages();loadChunks();};
+$('#doSearch').onclick=()=>{pgP=ckP=1;reload();};
+$('#fBiz').onchange=$('#fSrc').onchange=()=>{pgP=ckP=1;reload();};
+$('#fQ').onkeydown=e=>{if(e.key==='Enter'){pgP=ckP=1;reload();}};
+$('#pgPrev').onclick=()=>{if(pgP>1){pgP--;loadPages();}};
+$('#pgNext').onclick=()=>{pgP++;loadPages();};
+$('#ckPrev').onclick=()=>{if(ckP>1){ckP--;loadChunks();}};
+$('#ckNext').onclick=()=>{ckP++;loadChunks();};
+$('#goAdd').onclick=()=>$('nav button[data-t=prev]').click();
+
+async function showPage(pid){
+  const d=await api('/api/pages/'+pid);
+  $('#dlgT').textContent=`${d.meta.title} (${pid})`;
+  $('#dlgB').innerHTML=`
+    <div class="row" style="margin-bottom:10px">
+      <a href="${esc(d.meta.source_url)}" target="_blank" class="mono">${esc(d.meta.source_url)}</a>
+      <button class="btn bad sm" id="dDel">이 페이지 삭제</button></div>
+    ${d.variants.length>1?`<div class="msg warn">판본 ${d.variants.length}종이 관측됐다
+      (${d.variants.join(', ')}). 변경 관리 탭에서 diff 를 보고 채택하라.</div>`:''}
+    <h3>메타</h3><pre>${esc(JSON.stringify(d.meta,null,1))}</pre>
+    <h3 style="margin-top:14px">원문 (${d.text.length}자)</h3><pre>${esc(d.text)}</pre>
+    <h3 style="margin-top:14px">청크 ${d.chunks.length}개</h3>
+    ${d.chunks.map(c=>`<div class="chunk"><div class="h"><span class="mono">${esc(c.chunk_id)}</span>
+      <span><span class="tag">${esc(c.source_type)}</span>${c.char_count}자</span></div>
+      ${esc(c.text)}${c.time_caveat?`<div class="msg warn" style="font-size:12px">${esc(c.time_caveat)}</div>`:''}
+      </div>`).join('')}`;
+  $('#dDel').onclick=()=>{dlg.close();delPage(pid);};
+  dlg.showModal();
+}
+async function delPage(pid){
+  if(!confirm(`${pid} 를 삭제한다.\n\n청크·벡터·corpus·meta·원문·첨부·인벤토리 항목이 함께 지워진다.\n삭제 전 data/backup/ 에 백업이 만들어진다.\n\n계속?`))return;
+  try{
+    const r=await api('/api/pages/'+pid,{method:'DELETE'});
+    const i=r.integrity;
+    alert(`삭제 완료 — ${pid}\n\n`+
+      `청크 ${r.deleted.chunks} · 벡터 ${r.deleted.vectors} · corpus ${r.deleted.corpus}\n`+
+      `파일 ${r.deleted.files.join(', ')||'없음'}\n인벤토리 제거: ${r.deleted.inventory}\n\n`+
+      `정합성: ${i.ok?'OK':'실패!'}\n  인덱스 ${i.index_chunks}청크 / 벡터 ${i.index_vectors}행 / chunks.jsonl ${i.chunks_jsonl}행\n\n`+
+      `백업: ${r.backup}`);
+    loadStats(); reload();
+  }catch(e){alert('삭제 실패: '+e.message);}
+}
+
+// ------------------------------------------------------ 처리 결과 미리보기
+let PV=null;
+$('#doPreview').onclick=async e=>{
+  const b={url:$('#nUrl').value.trim(),business_function:$('#nBiz').value,
+    sub_category:$('#nSub').value.trim(),title:$('#nTitle').value.trim(),
+    page_id:$('#nPid').value.trim()||null,summary:$('#nSum').value.trim()};
+  if(!b.url) return alert('URL 을 입력하라');
+  busy(e.target,true,'수집·파싱 중'); $('#pvOut').innerHTML=''; $('#doIngest').disabled=true;
+  try{
+    const d=await post('/api/preview',b); PV={...b,page_id:d.page_id};
+    const w=d.warnings.map(x=>`<div class="msg ${x.level==='FAIL'?'bad':'warn'}"><b>${x.level}</b> ${esc(x.msg)}</div>`).join('');
+    $('#pvOut').innerHTML=`
+      <div class="card"><h3>검사 결과 — ${d.can_ingest?'<span class="tag ok">적재 가능</span>':'<span class="tag bad">적재 불가 (FAIL 해소 필요)</span>'}</h3>
+        ${w||'<div class="msg ok">경고 없음</div>'}</div>
+      <div class="card"><h3>메타데이터</h3><pre>${esc(JSON.stringify(d.meta,null,1))}</pre></div>
+      <div class="card"><h3>파싱된 본문 (${d.text.length}자)</h3><pre>${esc(d.text)}</pre></div>
+      <div class="card"><h3>청킹 결과 ${d.chunks.length}개 — 잘못 잘린 청크가 없는지 눈으로 확인하라</h3>
+        ${d.chunks.map(c=>`<div class="chunk"><div class="h"><span class="mono">${esc(c.chunk_id)}</span>
+          <span><span class="tag">${esc(c.source_type)}</span>${c.char_count}자</span></div>
+          ${esc(c.text)}${c.time_caveat?`<div class="msg warn" style="font-size:12px">${esc(c.time_caveat)}</div>`:''}
+          </div>`).join('')}</div>`;
+    $('#doIngest').disabled=!d.can_ingest;
+    $('#pvState').textContent=d.can_ingest?'확인 후 적재하라':'FAIL 을 해소해야 적재할 수 있다';
+  }catch(err){$('#pvOut').innerHTML=`<div class="msg bad">미리보기 실패: ${esc(err.message)}</div>`;}
+  busy(e.target,false);
+};
+$('#doIngest').onclick=async e=>{
+  if(!PV||!confirm(`${PV.page_id} 를 실제로 적재한다.\ninventory 추가 → 크롤 → 청킹 → 인덱스 upsert.\n\n계속?`))return;
+  busy(e.target,true,'적재 중 (크롤·청킹·임베딩)');
+  try{
+    const r=await post('/api/ingest',PV);
+    $('#pvOut').insertAdjacentHTML('afterbegin',
+      `<div class="msg ok"><b>적재 완료</b> — ${esc(r.page_id)} · 청크 ${r.chunks_added}개 추가 ·
+       인덱스 ${r.index_count}개. 백업: <span class="mono">${esc(r.backup)}</span></div>`);
+    loadStats();
+  }catch(err){$('#pvOut').insertAdjacentHTML('afterbegin',
+    `<div class="msg bad">적재 실패 (인벤토리 항목은 되돌렸다): ${esc(err.message)}</div>`);}
+  busy(e.target,false); $('#doIngest').disabled=true;
+};
+
+// -------------------------------------------------------- 파라미터 테스트
+const FIELDS=[['mode','select',['hybrid','dense','bm25']],['top_k','number',5],['rrf_k','number',60],
+  ['use_filter','select',['true','false']],['chunk_size','number',''],['overlap','number',''],
+  ['model','text','']];
+$('#paramForms').innerHTML=['a','b'].map(x=>`<div>
+  <h3 style="color:var(--acc)">파라미터 ${x.toUpperCase()}</h3>
+  ${FIELDS.map(([k,t,d])=>{
+    const it=['chunk_size','overlap','model'].includes(k);
+    const lb=`${k} ${it?'<span class="tag warn">적재 시점</span>':'<span class="tag">검색 시점</span>'}`;
+    if(t==='select')return `<label>${lb}</label><select id="p_${x}_${k}">${d.map(o=>`<option>${o}</option>`).join('')}</select>`;
+    return `<label>${lb}</label><input id="p_${x}_${k}" type="${t}" value="${d}" placeholder="${it?'비우면 운영값(500/100/e5-small)':''}">`;
+  }).join('')}</div>`).join('');
+
+function params(x){
+  const g=k=>$(`#p_${x}_${k}`).value.trim();
+  const p={mode:g('mode'),top_k:+g('top_k')||5,rrf_k:+g('rrf_k')||60,use_filter:g('use_filter')==='true'};
+  if(g('chunk_size'))p.chunk_size=+g('chunk_size');
+  if(g('overlap'))p.overlap=+g('overlap');
+  if(g('model'))p.model=g('model');
+  return p;
+}
+const pTag=p=>`${p.mode} · k=${p.top_k} · rrf=${p.rrf_k} · 필터 ${p.use_filter?'ON':'OFF'}`+
+  (p.chunk_size||p.overlap||p.model?` · <span class="tag warn">청크 ${p.chunk_size||500}/${p.overlap||100} · ${esc((p.model||'e5-small').split('/').pop())}</span>`:'');
+
+$('#doSearchTest').onclick=async e=>{
+  const q=$('#qTest').value.trim(); if(!q)return alert('질문을 입력하라');
+  busy(e.target,true);
+  try{
+    const d=await post('/api/search-test',{question:q,params_a:params('a'),params_b:params('b')});
+    const col=s=>`<div><h3>${s.k} <span class="mut">${pTag(s.p)}</span></h3>
+      ${s.hits.map(h=>`<div class="chunk"><div class="h">
+        <span class="mono">#${h.rank} ${esc(h.chunk_id)}</span><span>${h.score}</span></div>
+        <div class="mut" style="font-size:11px">${esc(h.business_function)} · ${esc(h.source_type)}${h.time_caveat?' · 시점경고':''}</div>
+        ${esc(h.text.slice(0,180))}…</div>`).join('')||'<span class="mut">결과 없음</span>'}</div>`;
+    $('#stOut').innerHTML=`
+      <div class="msg ${d.diff.top1_same?'warn':'ok'}" style="margin-top:10px">
+        업무 분류 <b>${esc(d.business_function||'미분류')}</b> · 겹침(Jaccard) <b>${d.diff.jaccard}</b> ·
+        top-1 ${d.diff.top1_same?'동일 — 이 파라미터 차이는 top-1 을 바꾸지 못했다':'다름'} ·
+        A 전용 ${d.diff.only_a.length} / B 전용 ${d.diff.only_b.length}</div>
+      <div class="grid g2">${col({k:'A',p:d.a.params,hits:d.a.hits})}${col({k:'B',p:d.b.params,hits:d.b.hits})}</div>`;
+  }catch(err){$('#stOut').innerHTML=`<div class="msg bad">${esc(err.message)}</div>`;}
+  busy(e.target,false);
+};
+
+$('#doEval').onclick=async e=>{
+  const pa=params('a'),pb=params('b');
+  const ing=['chunk_size','overlap','model'].some(k=>pa[k]||pb[k]);
+  busy(e.target,true,ing?'소량 컬렉션 재적재 + 평가':'평가 중');
+  $('#evState').textContent=ing?'적재 시점 파라미터 감지 — 재청킹·재임베딩 중 (수십 초~수 분)':'';
+  try{
+    const d=await post('/api/eval-compare',{params_a:pa,params_b:pb,
+      limit:+$('#evLimit').value||20, neg_pages:$('#evNeg').value?+$('#evNeg').value:null});
+    const M=(s,k)=>`<td>${(100*s.page_recall[k]).toFixed(1)}%</td><td>${(100*s.evidence_recall[k]).toFixed(1)}%</td>`;
+    let h=`<div class="msg ${d.mode==='search'?'ok':'warn'}" style="margin-top:10px">${esc(d.note)}</div>
+      <table style="margin-top:8px"><thead><tr><th></th><th>파라미터</th>
+        <th>페이지@1</th><th>근거@1</th><th>페이지@3</th><th>근거@3</th><th>페이지@5</th><th>근거@5</th><th>MRR</th><th>시간</th></tr></thead><tbody>
+      <tr><td><b style="color:var(--acc)">A</b></td><td>${pTag(d.a.params)}</td>
+        ${M(d.a,'@1')}${M(d.a,'@3')}${M(d.a,'@5')}<td>${d.a.mrr}</td><td class="mut">${d.a.elapsed_sec}초</td></tr>
+      <tr><td><b style="color:var(--acc)">B</b></td><td>${pTag(d.b.params)}</td>
+        ${M(d.b,'@1')}${M(d.b,'@3')}${M(d.b,'@5')}<td>${d.b.mrr}</td><td class="mut">${d.b.elapsed_sec}초</td></tr>
+      </tbody></table>
+      <div class="msg ${d.winner==='tie'?'warn':'ok'}" style="margin-top:8px">
+        질문 ${d.n_questions}건 · ΔMRR <b>${d.delta.mrr>0?'+':''}${d.delta.mrr}</b> ·
+        Δ페이지@3 <b>${d.delta['page_recall@3']>0?'+':''}${(100*d.delta['page_recall@3']).toFixed(1)}%p</b> ·
+        승자 <b>${d.winner.toUpperCase()}</b> · 결과가 뒤집힌 질문 ${d.flip_count}건</div>`;
+
+    if(d.subset){
+      h+=`<div class="card" style="margin-top:10px"><h3>소량 컬렉션 구성</h3>
+        <p class="mut" style="font-size:12px;margin:0 0 8px">${esc(d.subset.why)}</p>
+        정답 페이지 <b>${d.subset.gold_pages}</b> + Hard Negative <b>${d.subset.hard_negative_pages}</b>
+        → 청크 <b>${d.subset.built[0].chunks}</b>(A) / <b>${d.subset.built[1].chunks}</b>(B)
+        <table style="margin-top:8px"><thead><tr><th>Hard Negative 페이지</th><th>업무</th><th>유사도</th></tr></thead><tbody>
+        ${d.subset.hard_negatives.map(n=>`<tr><td>${esc(n.title)} <span class="mono mut">${esc(n.page_id)}</span></td>
+          <td>${esc(n.business_function)}</td><td>${n.sim}</td></tr>`).join('')}</tbody></table></div>`;
+      const r=d.reproducibility;
+      h+=`<div class="card"><h3>재현성 검증 — 이 소량 결과를 믿어도 되는가</h3>
+        <p class="mut" style="font-size:12px;margin:0 0 8px">${esc(r.how)}</p>
+        <table><thead><tr><th></th><th>페이지@3</th><th>근거@3</th><th>MRR</th></tr></thead><tbody>
+          <tr><td>소량 (test_base, ${r.baseline_collection.chunks}청크)</td>
+            <td>${(100*r.small.page_recall['@3']).toFixed(1)}%</td>
+            <td>${(100*r.small.evidence_recall['@3']).toFixed(1)}%</td><td>${r.small.mrr}</td></tr>
+          <tr><td>전체 (main, ${STATS.index.count}청크)</td>
+            <td>${(100*r.full.page_recall['@3']).toFixed(1)}%</td>
+            <td>${(100*r.full.evidence_recall['@3']).toFixed(1)}%</td><td>${r.full.mrr}</td></tr>
+        </tbody></table>
+        <div class="msg ${r.reproducible?'ok':'bad'}" style="margin-top:8px">
+          일치율 <b>${(100*r.agreement).toFixed(1)}%</b> ·
+          역순위 상관(Pearson) <b>${r.rr_pearson===null?'정의 불가(값이 모두 동일)':r.rr_pearson}</b><br>${esc(r.verdict)}
+          ${r.disagreed.length?`<div class="mut mono" style="margin-top:4px">불일치: ${esc(r.disagreed.join(', '))}</div>`:''}
+        </div></div>`;
+    }
+    if(d.flips.length) h+=`<div class="card"><h3>결과가 뒤집힌 질문</h3><table>
+      <thead><tr><th>질문</th><th>A</th><th>B</th></tr></thead><tbody>${d.flips.map(f=>
+      `<tr><td>${esc(f.question)}</td><td>${f.a?'적중':'실패'}</td><td>${f.b?'적중':'실패'}</td></tr>`).join('')}
+      </tbody></table></div>`;
+    $('#evOut').innerHTML=h;
+  }catch(err){$('#evOut').innerHTML=`<div class="msg bad">${esc(err.message)}</div>`;}
+  busy(e.target,false); $('#evState').textContent='';
+};
+
+// ------------------------------------------------------------ 변경 관리
+const ASK={
+  apply:'apply 는 변경된 페이지·자산을 재수집해 덮어쓰고, 재청킹 + 벡터 인덱스를 재구축한다.\nFLAKY 페이지는 자동 제외된다.\n\n계속?',
+  check_assets:'동적표(300 POST) · FAQ 게시판 · 영상 자막을 전부 다시 받아 비교한다.\n\n느립니다 (수 분).\n\n계속?',
+  reindex:'벡터 인덱스(main)를 전체 재구축한다. 임베딩에 수 분 걸린다.\n\n계속?',
+  testset:'평가셋을 다시 만든다 (data/testset.jsonl 덮어쓰기).\n\n계속?',
+};
+$$('[data-a]').forEach(b=>b.onclick=async()=>{
+  const a=b.dataset.a;
+  if(ASK[a]&&!confirm(ASK[a]))return;
+  try{ await post('/api/pipeline/'+a); pollPipe(); }
+  catch(e){ alert(e.message); }
+});
+let timer=null;
+async function pollPipe(){
+  clearTimeout(timer);
+  const s=await api('/api/pipeline/status');
+  $('#pipeState').innerHTML=s.status==='running'
+    ? `<span class="spin"></span> <b>${esc(s.action)}</b> 실행 중`
+    : (s.action?`<span class="tag ${s.returncode===0?'ok':'bad'}">${esc(s.action)} ${s.status} (rc=${s.returncode})</span>`:'');
+  $('#pipeLog').textContent=s.log.length?s.log.join('\n'):'(실행 기록 없음)';
+  $('#pipeLog').scrollTop=$('#pipeLog').scrollHeight;
+  if(s.status==='running') timer=setTimeout(pollPipe,1200);
+  else { loadStats(); loadChanges(); }
+}
+
+// ①~⑥ 변경 유형별 섹션. check 가 남긴 changed.json 이 소스다.
+const card=(n,t,c,body,hint)=>`<div class="card"><h3>${n} ${t}
+  <span class="tag ${c&&(n==='③'||n==='④')?'bad':c?'warn':'ok'}">${c}건</span></h3>
+  ${hint?`<p class="mut" style="font-size:12px;margin:0 0 8px">${hint}</p>`:''}
+  ${c?body:'<span class="mut">없음</span>'}</div>`;
+
+async function loadChanges(){
+  let d; try{ d=await api('/api/changes'); }catch(e){ return; }
+  const c=d.counts;
+  $('#chgAt').textContent=d.checked_at?`마지막 check: ${d.checked_at}`:'아직 check 를 안 돌렸다';
+
+  const newCard=`<div class="card"><h3>① 신규 페이지</h3>
+    <p class="mut" style="font-size:12px;margin:0 0 8px">사이트 메뉴에는 있는데 인벤토리에 없는 페이지.
+      미리보기로 확인하고 적재한다. (<b>신규 페이지 탐색</b> 버튼은 같은 검사를 파이프라인 로그로 흘린다)</p>
+    <div class="row"><button class="btn sec" id="loadMiss">미수집 목록 불러오기</button>
+      <span class="mut">사이트를 다시 훑는다 — 수십 초~수 분</span></div><div id="missOut"></div></div>`;
+
+  const pagesBox=`<table><thead><tr><th>page_id</th><th>제목</th><th>URL</th></tr></thead><tbody>
+    ${d.pages.map(p=>`<tr><td class="mono">${esc(p.page_id)}</td><td>${esc(p.title)}</td>
+      <td class="mut mono" style="font-size:11px">${esc(p.url)}</td></tr>`).join('')}</tbody></table>
+    <div class="row" style="margin-top:8px"><button class="btn" data-a="apply">반영 (apply)</button>
+      <span class="mut">재수집 → 재청킹 → 벡터 인덱스 재구축 → baseline 갱신</span></div>`;
+
+  const goneBox=`<table><thead><tr><th>page_id</th><th>제목</th><th>URL</th><th></th></tr></thead><tbody>
+    ${d.gone.map(p=>`<tr><td class="mono">${esc(p.page_id)}</td><td>${esc(p.title)}</td>
+      <td class="mut mono" style="font-size:11px"><a href="${esc(p.url)}" target="_blank">${esc(p.url)}</a></td>
+      <td><button class="btn bad sm" data-gone="${esc(p.page_id)}">확인 후 삭제</button></td></tr>`).join('')}
+    </tbody></table>`;
+
+  const brokenBox=`<table><thead><tr><th>page_id</th><th>URL</th><th>확인 방법</th></tr></thead><tbody>
+    ${d.broken.map(p=>`<tr><td class="mono">${esc(p.page_id)}</td>
+      <td class="mut mono" style="font-size:11px"><a href="${esc(p.url)}" target="_blank">${esc(p.url)}</a></td>
+      <td class="mono">.venv/bin/python scripts/${esc(p.probe)}</td></tr>`).join('')}</tbody></table>`;
+
+  const flakyBox=`<table><thead><tr><th>page_id</th><th>제목</th><th>관측된 판본</th><th></th></tr></thead><tbody>
+    ${d.flaky.map(p=>`<tr><td class="mono">${esc(p.page_id)}</td><td>${esc(p.title)}</td>
+      <td class="mono mut">${esc(p.variants.join(', ')||'—')}</td>
+      <td><button class="btn sec sm" data-flaky="${esc(p.page_id)}">판본 diff 보기</button></td></tr>`).join('')}
+    </tbody></table>`;
+
+  const assetBox=`<table><thead><tr><th>종류</th><th>대상</th><th>행 변화</th></tr></thead><tbody>
+    ${d.assets.map(a=>`<tr><td><span class="tag">${esc(a.kind_label)}</span></td>
+      <td class="mono">${esc(a.id)}</td>
+      <td>${a.rows_before??'—'} → <b>${a.rows_after??'사라짐'}</b>
+      ${a.rows_before!=null&&a.rows_after!=null?`<span class="mut">(${a.rows_after-a.rows_before>=0?'+':''}${a.rows_after-a.rows_before})</span>`:''}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="row" style="margin-top:8px"><button class="btn" data-a="apply">반영 (apply)</button>
+      <span class="mut">자산은 이미 재수집됐다 — apply 는 재청킹 + 인덱스만 맞춘다</span></div>`;
+
+  $('#chgOut').innerHTML= newCard
+    + card('②','수정된 페이지',c.pages,pagesBox,'본문 해시가 바뀌었다(재확인 통과). apply 가 재수집한다.')
+    + card('③','사라진 페이지 (GONE)',c.gone,goneBox,
+        '이 사이트는 없는 페이지에 <b>200 + 오류 제목</b>(soft 404)을 준다. <b>자동으로 지우지 않는다</b> — 사이트 장애일 수도 있다.')
+    + card('④','확인 필요 (BROKEN)',c.broken,brokenBox,
+        '본문 컨테이너(div.contents)를 못 찾았다. 레이아웃 변경일 수 있다 — 셀렉터를 확인해 인벤토리의 <span class="mono">body_selector</span> 에 넣어라.')
+    + card('⑤','판본 불안정 (FLAKY)',c.flaky,flakyBox,
+        '같은 URL 로 판본 2종이 온다. 자동 재수집에서 제외했다 — diff 를 보고 사람이 채택한다.')
+    + card('⑥','자산 변경',c.assets,assetBox,
+        '동적표·FAQ·영상·첨부. 페이지 본문이 아니라 별도 파일이라 본문 해시로는 못 잡는다.');
+
+  $('#loadMiss').onclick=loadMissing;
+  $$('[data-gone]').forEach(b=>b.onclick=()=>goneModal(d.gone.find(p=>p.page_id===b.dataset.gone)));
+  $$('[data-flaky]').forEach(b=>b.onclick=()=>{
+    $('#vPage').value=b.dataset.flaky; $('#doVariants').click();
+    $('#flakyCard').scrollIntoView({behavior:'smooth'});});
+  $$('#chgOut [data-a]').forEach(b=>b.onclick=async()=>{
+    if(!confirm(ASK.apply))return;
+    try{ await post('/api/pipeline/apply'); pollPipe(); }catch(e){ alert(e.message); }});
+}
+
+// ① 신규 페이지 — coverage_check 를 돌려 미수집 목록을 받는다 (느리다)
+async function loadMissing(e){
+  busy(e.target,true,'사이트 훑는 중');
+  try{
+    const d=await api('/api/coverage/missing');
+    $('#missOut').innerHTML=d.count?`
+      <table style="margin-top:8px"><thead><tr><th>제목</th><th>메뉴 경로</th><th>본문</th><th>URL</th><th></th></tr></thead>
+      <tbody>${d.missing.map((m,i)=>`<tr><td>${esc(m.title)}</td>
+        <td class="mut">${esc(m.breadcrumb)}</td><td>${m.chars}자</td>
+        <td class="mut mono" style="font-size:11px"><a href="${esc(m.url)}" target="_blank">${esc(m.url)}</a></td>
+        <td><button class="btn sm" data-miss="${i}">미리보기</button></td></tr>`).join('')}</tbody></table>
+      <p class="mut" style="font-size:12px">제목은 coverage_check 이 26자로 잘라 출력한다 — 미리보기 화면에서 확인하고 고쳐라.</p>`
+      : '<div class="msg ok" style="margin-top:8px">업무 구역 안 미수집 0 — 다 가져왔다.</div>';
+    $$('[data-miss]').forEach(b=>b.onclick=()=>{
+      const m=d.missing[+b.dataset.miss];
+      $('#nUrl').value=m.url; $('#nTitle').value=m.title; $('#nSub').value=m.breadcrumb;
+      $('#nPid').value=''; $('#nSum').value='';
+      $('nav button[data-t=prev]').click();
+      $('#doPreview').click();                       // 기존 미리보기 → 적재 흐름을 그대로 탄다
+    });
+  }catch(err){$('#missOut').innerHTML=`<div class="msg bad">${esc(err.message)}</div>`;}
+  busy(e.target,false);
+}
+
+// ③ GONE 삭제 — 되돌릴 수 없다. 확인 모달 없이는 못 지운다.
+function goneModal(p){
+  $('#dlgT').textContent=`사라진 페이지 삭제 — ${p.page_id}`;
+  $('#dlgB').innerHTML=`
+    <div class="msg warn"><b>사이트 장애일 수도 있습니다. 며칠 뒤 다시 확인하는 것을 권장합니다.</b><br>
+      이 사이트는 없는 페이지에 HTTP 200 + <span class="mono">&lt;title&gt;오류 | KDIC…&lt;/title&gt;</span>
+      (soft 404)을 준다. 점검·장애 중에도 같은 화면이 나올 수 있다 —
+      멀쩡한 페이지를 지우면 챗봇이 그 업무에 답할 근거를 잃는다.</div>
+    <div class="msg bad"><b>지금 삭제하면</b> 청크·벡터·corpus·meta·원문·첨부·<b>인벤토리 항목</b>이 함께 지워진다.
+      (삭제 전 <span class="mono">data/backup/</span> 에 백업이 만들어진다 — 대시보드에서 되돌릴 수 있다)</div>
+    <p>대상: <b>${esc(p.title||p.page_id)}</b><br>
+      <a href="${esc(p.url)}" target="_blank" class="mono">${esc(p.url)}</a>
+      <span class="mut">← 브라우저로 직접 열어 확인하라</span></p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn sec" id="goneNo">취소 — 며칠 뒤 다시 확인</button>
+      <button class="btn bad" id="goneYes">직접 확인했다 — 삭제</button></div>`;
+  $('#goneNo').onclick=()=>dlg.close();
+  $('#goneYes').onclick=async e=>{
+    busy(e.target,true,'삭제 중');
+    try{
+      const r=await post(`/api/pages/${p.page_id}/confirm-gone`,{confirm:true});
+      dlg.close();
+      alert(`삭제 완료 — ${p.page_id}\n\n청크 ${r.deleted.chunks} · 벡터 ${r.deleted.vectors} · corpus ${r.deleted.corpus}\n`+
+        `인벤토리 제거: ${r.deleted.inventory}\n정합성: ${r.integrity.ok?'OK':'실패!'}\n\n백업: ${r.backup}`);
+      loadStats(); loadChanges(); reload();
+    }catch(err){ busy(e.target,false); alert('삭제 실패: '+err.message); }
+  };
+  dlg.showModal();
+}
+$('#reloadChg').onclick=loadChanges;
+$('#doVariants').onclick=async e=>{
+  const pid=$('#vPage').value; if(!pid)return;
+  busy(e.target,true);
+  try{
+    const d=await api('/api/variants/'+pid);
+    if(d.count<2){ $('#vOut').innerHTML=`<div class="msg ok">${esc(pid)}: 판본 ${d.count}종 — 갈리지 않았다.</div>`; }
+    else{
+      const dl=d.diff.map(l=>{
+        const c=l.startsWith('+')?'add':l.startsWith('-')?'del':l.startsWith('@')||l.startsWith('+++')||l.startsWith('---')?'hdr':'';
+        return `<span class="${c}">${esc(l)}</span>`;}).join('');
+      $('#vOut').innerHTML=`
+        <div class="msg warn" style="margin-top:10px">현재 expect:
+          <span class="mono">${d.expect?esc(d.expect):'없음 — 채택되지 않았다'}</span></div>
+        <div class="card"><h3>두 판본 diff</h3><pre class="diff">${dl}</pre></div>
+        <div class="grid g2">${d.variants.map(v=>`<div class="card">
+          <h3>${esc(v.hash8)} ${v.has_expect?'<span class="tag ok">expect 일치</span>':''}
+            ${v.is_current?'<span class="tag">현재 저장본</span>':''}</h3>
+          <div class="mut" style="font-size:12px">${v.chars}자 · ${esc(v.mtime)}</div>
+          <div style="margin:8px 0"><b style="font-size:12px">이 판본에만 있는 문장</b>
+            ${v.unique_lines.map(l=>`<div class="chunk mono">${esc(l)}</div>`).join('')||'<div class="mut">없음</div>'}</div>
+          <button class="btn" data-adopt="${esc(v.hash8)}" ${v.unique_lines.length?'':'disabled'}>이 판본 채택</button>
+          </div>`).join('')}</div>`;
+      $$('[data-adopt]').forEach(b=>b.onclick=async()=>{
+        if(!confirm(`${b.dataset.adopt} 판본을 채택한다.\ninventory 의 expect 가 갱신되고, 크롤러는 이 판본만 받아들인다.\n\n계속?`))return;
+        try{ const r=await post(`/api/variants/${pid}/adopt`,{hash8:b.dataset.adopt});
+          alert(`채택 완료\n\nexpect: ${r.expect}\n\n${r.next}\n백업: ${r.backup}`);
+          $('#doVariants').click(); }
+        catch(err){ alert('채택 실패: '+err.message); }});
+    }
+  }catch(err){$('#vOut').innerHTML=`<div class="msg bad">${esc(err.message)}</div>`;}
+  busy(e.target,false);
+};
+
+loadStats().then(reload);
+
+// ------------------------------------------------------------ 스케줄러
+async function loadSched(){
+  const d = await api('/api/schedule');
+  $('#schedOn').checked = d.enabled;
+  $('#schedHours').value = String(d.interval_hours);
+  $('#schedAction').value = d.action;
+  const last = d.last_run ? `마지막 실행 ${d.last_run}` : '실행 기록 없음';
+  const badge = d.current && d.current.attention_needed ? ' · <b style="color:#c0392b">확인 필요한 변경 있음</b>' : '';
+  $('#schedInfo').innerHTML = last + badge;
+}
+$('#schedSave').onclick = async () => {
+  const body = {enabled: $('#schedOn').checked,
+                interval_hours: +$('#schedHours').value,
+                action: $('#schedAction').value};
+  const r = await fetch('/api/schedule', {method:'POST',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  if(!r.ok){ alert((await r.json()).error || '저장 실패'); return; }
+  loadSched();
+};
+loadSched();
+
+</script>
+</body>
+</html>

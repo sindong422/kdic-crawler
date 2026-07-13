@@ -1,0 +1,30 @@
+{
+  "page_id": "ms_agent_inq",
+  "parent_doc_id": "ms_agent_inq",
+  "business_function": "예금보험금 안내",
+  "sub_category": "예금보험금 안내 > 예금보험금 신청 절차 > 지급대행점 조회",
+  "title": "지급대행점 조회",
+  "summary": "예금보험금·파산배당금 등을 실제로 수령할 지급대행점을 지급구분(예금보험금 등 / 파산배당금·개산지급금 정산금)·은행명·지역(시/도, 구/군)으로 검색하는 화면이다. 상단에 예금보험금·가지급금·개산지급금·파산배당금·개산지급금 정산금의 정의를 싣고, '24년 10월 기준 지급대행점의 은행명·지점명·주소·전화번호·지도를 표로 제공한다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystBamtGiveInq.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "예금보험금 안내",
+    "예금보험금 신청 절차",
+    "지급대행점 조회"
+  ],
+  "required": true,
+  "note": "'어디서 받나요' 에 답할 유일한 근거. 다른 페이지가 이 화면을 참조한다",
+  "content_type": "search_ui",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:53:30+09:00",
+  "http_status": 200,
+  "raw_sha1": "0b436c2be5b231b75fbae6ed614bfa0f6538fe50",
+  "content_sha1": "47877d93fc219d8d492bcf5e7786bff8f8730ba0",
+  "char_count": 1493,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}

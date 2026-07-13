@@ -1,0 +1,29 @@
+{
+  "page_id": "dp_gudn",
+  "parent_doc_id": "dp_gudn",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 표시·설명·확인 제도 > 표시·설명·확인 제도 안내",
+  "title": "표시·설명·확인 제도 안내",
+  "summary": "부보금융회사가 금융상품의 예금보험 여부와 보호한도(원금+소정이자 1인당 최고 1억원)를 홍보물 등에 표시하고, 계약 체결 시 직접 설명한 뒤 서명 등으로 확인받아 불완전판매를 방지하는 제도를 설명한다. 표시제도(예금자보호안내문 표시, 보호금융상품등록부 작성·비치, 안내자료 비치, 예금보호 로고, 신상품 보호여부 사전·사후 확인), 설명제도(문서·구두 설명, 만 65세 이상·은퇴자·주부 등 금융정보취약계층 우선설명), 확인제도(서명·기명날인·녹취·전자서명 등)의 주요 업무와, 공사의 현장조사 및 미이행 시 과태료 부과를 담는다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/ProtSystProtGudn/selectScrn.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "표시·설명·확인 제도",
+    "표시·설명·확인 제도 안내"
+  ],
+  "required": true,
+  "note": "금융회사가 예금자에게 보호 여부를 알려야 하는 제도 — 예금자도 알 권리가 있다",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:53:53+09:00",
+  "http_status": 200,
+  "raw_sha1": "af0efc2e0076bd72eb9adbd13c0d36e33fd4127b",
+  "content_sha1": "f277ff8261dba25e43a1b393a8d561a6c449ee31",
+  "char_count": 1562,
+  "table_count": 0,
+  "image_count": 2,
+  "attachments": [],
+  "external_links": []
+}

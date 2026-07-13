@@ -42,12 +42,24 @@ def naive_text(html, selector="div.contents"):
 
 
 def stored_units(text):
-    """저장 텍스트를 검사 단위로 분해. 마크다운 표는 셀 단위로 푼다."""
+    """저장 텍스트를 검사 단위로 분해. 마크다운 표는 셀 단위로 푼다.
+
+    파서가 '붙인 표식'은 대조 대상에서 뺀다. 안 빼면 우리가 만든 마커를
+    "라이브에 없는 문장"으로 오탐한다(실측 221건 전부 이것이었다).
+
+      '## 제목'      → 마커만 떼고 '제목' 을 본다. 제목 글자는 원문에 실재한다.
+      '[그림: …]'    → alt 속성에서 온 것. 원시 추출(get_text)은 속성을 안 읽으므로 대조 불가 → 건너뛴다.
+      '[영상: …]'    → src 속성. 위와 같다.
+    """
     units = []
     for line in text.split("\n"):
         line = line.strip()
         if not line or re.fullmatch(r"\|(---\|)+", line):
             continue
+        if line.startswith(("[그림:", "[영상")):   # HTML 속성 유래 — 텍스트 대조 대상 아님
+            continue
+        if line.startswith("## "):                 # 우리가 붙인 절 경계 마커
+            line = line[3:].strip()
         if line.startswith("|"):
             for cell in line.strip("|").split("|"):
                 cell = norm(cell.replace("\\|", "|"))
@@ -119,10 +131,18 @@ def main():
         a_ok, missing, dropped = check_page(p, session)
         print(f"\n=== {p['id']} ===")
         print(f"  [A] 라이브 == 저장본 (content_sha1): {'PASS' if a_ok else 'CHANGED — 원본이 바뀜, update_pipeline 로 확인'}")
-        print(f"  [B] 무오염 (저장 내용 ⊆ 라이브 원시): {'PASS' if not missing else f'FAIL {len(missing)}건'}")
-        for u in missing[:5]:
-            print(f"        !! 라이브에 없음: {u[:80]}")
-        total_missing += len(missing)
+
+        # [A] 가 CHANGED 면 지금 받은 라이브가 저장본과 '다른 판본' 이다.
+        # 그 상태에서 [B](저장 내용 ⊆ 라이브)를 판정하면 당연히 어긋난다 — 파서 결함이 아니다.
+        # 이 사이트는 같은 URL 로 판본 2종을 번갈아 주므로(데이터_품질_이슈 Q-2) 실제로 자주 걸린다.
+        if not a_ok:
+            print("  [B] 무오염: 판정 보류 — 라이브가 저장본과 다른 판본입니다 "
+                  "(파서 문제 아님). update_pipeline check 로 진짜 변경인지 확인하세요")
+        else:
+            print(f"  [B] 무오염 (저장 내용 ⊆ 라이브 원시): {'PASS' if not missing else f'FAIL {len(missing)}건'}")
+            for u in missing[:5]:
+                print(f"        !! 라이브에 없음: {u[:80]}")
+            total_missing += len(missing)
         print(f"  [C] 파서가 버린 라인 {len(dropped)}건 (전부 크롬이어야 정상):")
         for d in dropped:
             print(f"        - {d[:90]}")

@@ -1,0 +1,30 @@
+{
+  "page_id": "dp_svbk_hist",
+  "parent_doc_id": "dp_svbk_hist",
+  "business_function": "예금자보호제도",
+  "sub_category": "예금자보호제도 > 보호대상 > 금융회사 > 저축은행변경이력",
+  "title": "저축은행변경이력",
+  "summary": "저축은행의 상호 변경이력을 현 회사명·변경일자·구명칭(또는 저축은행명) 표로 제공한다(2022/4/20 기준, 엑셀 다운로드 가능). 상상인←공평(2018-06-04), 애큐온←HK(2017-12-18), 다올←유진(2022-03-21) 등 옛 이름으로 거래하던 저축은행의 현재 상호를 확인할 수 있다.",
+  "source_url": "https://www.kdic.or.kr/sp/dpstrprot/selectProtSystSvbkChgHstry.do",
+  "host": "www.kdic.or.kr",
+  "breadcrumb": [
+    "제도·정책",
+    "예금자보호제도",
+    "보호대상",
+    "금융회사",
+    "저축은행변경이력"
+  ],
+  "required": false,
+  "note": "상호가 바뀐 저축은행 추적 — 미수령금 조회와 연결된다",
+  "content_type": "content",
+  "ingest": true,
+  "collected_at": "2026-07-12T23:53:51+09:00",
+  "http_status": 200,
+  "raw_sha1": "e8176b230ab2446a30cab22c3420bed7ed59db98",
+  "content_sha1": "dc68c7cda938c7dcd91ce7d2ee1678e6e46a1c93",
+  "char_count": 2091,
+  "table_count": 1,
+  "image_count": 0,
+  "attachments": [],
+  "external_links": []
+}
