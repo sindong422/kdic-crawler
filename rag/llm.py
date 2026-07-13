@@ -8,16 +8,21 @@
   LLM 이 없으니 **구조적으로 환각이 불가능하다** — 원문 문장만 인용하기 때문이다.
   대신 말이 매끄럽지 않다. 그게 정확히 이 모드의 성격이다: 사실성 상한, 유창성 하한.
 
-키를 넣으면 그대로 생성형으로 바뀐다:
-  export KDIC_LLM=openai     OPENAI_API_KEY=...
-  export KDIC_LLM=anthropic  ANTHROPIC_API_KEY=...
-  export KDIC_LLM=ollama     (localhost:11434, KDIC_LLM_MODEL 로 모델 지정)
-  export KDIC_LLM=extractive (기본값, 키 불필요)
+키를 넣으면 그대로 생성형으로 바뀐다 (repo 루트 .env 또는 export):
+  KDIC_LLM=openai     OPENAI_API_KEY=...
+  KDIC_LLM=anthropic  ANTHROPIC_API_KEY=...
+  KDIC_LLM=ollama     (localhost:11434, KDIC_LLM_MODEL 로 모델 지정)
+  KDIC_LLM=extractive (기본값, 키 불필요)
 """
 import json
 import os
 import re
 import urllib.request
+
+from dotenv import load_dotenv
+
+# repo 루트의 .env 를 읽는다. 이미 export 된 값이 우선한다(override=False 기본).
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 PROVIDER = os.environ.get("KDIC_LLM", "extractive")
 MODEL = os.environ.get("KDIC_LLM_MODEL", "")
