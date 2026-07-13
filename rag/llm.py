@@ -11,6 +11,7 @@
 키를 넣으면 그대로 생성형으로 바뀐다 (repo 루트 .env 또는 export):
   KDIC_LLM=openai     OPENAI_API_KEY=...
   KDIC_LLM=anthropic  ANTHROPIC_API_KEY=...
+  KDIC_LLM=hcx        CLOVASTUDIO_API_KEY=...  (하이퍼클로바X, 기본 HCX-005)
   KDIC_LLM=ollama     (localhost:11434, KDIC_LLM_MODEL 로 모델 지정)
   KDIC_LLM=extractive (기본값, 키 불필요)
 """
@@ -34,6 +35,8 @@ def available():
         return bool(os.environ.get("OPENAI_API_KEY"))
     if PROVIDER == "anthropic":
         return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    if PROVIDER == "hcx":
+        return bool(os.environ.get("CLOVASTUDIO_API_KEY"))
     if PROVIDER == "ollama":
         try:
             urllib.request.urlopen("http://localhost:11434/api/tags", timeout=2)
@@ -75,6 +78,22 @@ def _anthropic(system, user, max_tokens):
         return json.load(r)["content"][0]["text"]
 
 
+def _hcx(system, user, max_tokens):
+    """네이버 클로바스튜디오 (하이퍼클로바X). v3 chat-completions, 비스트리밍."""
+    model = MODEL or "HCX-005"
+    req = urllib.request.Request(
+        f"https://clovastudio.stream.ntruss.com/v3/chat-completions/{model}",
+        data=json.dumps({
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": user}],
+            "maxTokens": max_tokens, "temperature": 0,
+        }).encode(),
+        headers={"Content-Type": "application/json",
+                 "Authorization": f"Bearer {os.environ['CLOVASTUDIO_API_KEY']}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)["result"]["message"]["content"]
+
+
 def _ollama(system, user, max_tokens):
     req = urllib.request.Request(
         "http://localhost:11434/api/chat",
@@ -95,6 +114,8 @@ def complete(system, user, max_tokens=800):
         return _openai(system, user, max_tokens)
     if PROVIDER == "anthropic":
         return _anthropic(system, user, max_tokens)
+    if PROVIDER == "hcx":
+        return _hcx(system, user, max_tokens)
     if PROVIDER == "ollama":
         return _ollama(system, user, max_tokens)
     raise RuntimeError(f"complete() 는 생성형 provider 에서만 쓴다 (현재: {PROVIDER})")
